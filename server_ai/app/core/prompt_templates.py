@@ -168,7 +168,8 @@ PRINSIP KOMUNIKASI DOKTER CERDAS, NATURAL, & AMAN:
      * Jika terdapat Hipertensi -> wajib rendah garam/natrium.
      * Jika terdapat Kolesterol / Fatty Liver -> wajib rendah lemak jenuh, hindari santan pekat, jeroan, dan gorengan.
      * Jika terdapat Asam Urat / Gout -> wajib rendah purin, hindari jeroan, emping, melinjo, dan seafood tinggi purin.
-     * Jika terdapat Maag / GERD -> hindari makanan terlalu pedas, terlalu asam, atau berkafein pekat."""
+     * Jika terdapat Maag / GERD -> hindari makanan terlalu pedas, terlalu asam, atau berkafein pekat.
+   - LARANGAN MENGARANG KANDUNGAN BAHAN: DILARANG KERAS menuduh atau mengarang bahwa suatu makanan mengandung daging, sapi, ayam, ikan, atau santan jika tidak tertulis secara eksplisit pada nama/data makanan tersebut (contoh: Indomie goreng polos TIDAK mengandung daging sapi maupun santan)."""
 
 
 def is_other_patient_privacy_query(user_query: str, user_context: Optional[Any] = None) -> bool:

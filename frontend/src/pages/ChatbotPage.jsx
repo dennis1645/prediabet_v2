@@ -733,7 +733,7 @@ export default function ChatbotPage() {
                                   </div>
 
                                   {/* 4 Macro Pills */}
-                                  <div className="grid grid-cols-4 gap-1.5 sm:gap-2 mt-3">
+                                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
                                     <div className="bg-white border border-slate-200/80 rounded-xl p-2 text-center shadow-2xs">
                                       <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Kalori</span>
                                       <span className="text-xs sm:text-sm font-black text-slate-800">
@@ -1130,7 +1130,7 @@ export default function ChatbotPage() {
                   <span>Estimasi Gizi ({portionGrams}g):</span>
                   <span className="text-[10px] text-emerald-600 font-bold lowercase">sesuai takaran</span>
                 </div>
-                <div className="grid grid-cols-4 gap-2 text-center">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="bg-white p-2 rounded-xl border border-slate-100 shadow-2xs">
                     <span className="block text-[10px] text-slate-400 font-bold uppercase">Kalori</span>
                     <span className="text-xs font-black text-slate-800">
