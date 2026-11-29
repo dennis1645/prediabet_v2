@@ -863,6 +863,54 @@ class Neo4jClinicalGraphManager:
             if re.search(pattern, q, re.IGNORECASE) and alias_key not in search_terms:
                 search_terms.append(alias_key)
 
+        # Jika hanya cocok alias generik 1-kata (misal 'ikan' pada 'ikan bawal' atau 'ayam' pada 'bihun rasa soto ayam'),
+        # cek apakah ada kecocokan nama makanan multi-kata langsung di dataset agar makanan spesifik tidak ketarik ke 'ikan mas' / 'dada ayam'!
+        if search_terms and all(" " not in st for st in search_terms):
+            stop_q_pre = {
+                "berapa", "kalori", "makro", "protein", "karbo", "karbohidrat", "lemak", "gula", "serat",
+                "gizi", "nilai", "kandungan", "nutrisi", "dari", "pada", "dalam", "untuk", "buat",
+                "apakah", "boleh", "bisa", "aman", "sehat", "makan", "dimakan", "konsumsi", "saya", "aku",
+                "kamu", "anda", "yang", "dan", "atau", "ini", "itu", "ada", "ngga", "tidak", "gak", "kah",
+                "cek", "info", "tolong", "dong", "ya", "nih", "sih", "tentang", "seputar", "menu", "makanan"
+            }
+            tokens_pre = [t for t in re.findall(r"[a-zA-Z0-9]+", q) if len(t) >= 3 and t not in stop_q_pre and t not in negated_terms]
+            if len(tokens_pre) >= 2:
+                phrase_pre = " ".join(tokens_pre)
+                best_pre = None
+                best_pre_score = (9999, 9999)
+                for f in foods:
+                    fn = (f.get("nama") or "").lower().strip()
+                    if not fn:
+                        continue
+                    if fn == phrase_pre:
+                        sc = (0, len(fn))
+                    elif re.search(rf"\b{re.escape(phrase_pre)}\b", fn):
+                        sc = (1, len(fn))
+                    elif all(re.search(rf"\b{re.escape(t)}\b", fn) for t in tokens_pre):
+                        sc = (2, len(fn))
+                    else:
+                        continue
+                    if sc < best_pre_score:
+                        best_pre_score = sc
+                        best_pre = f
+                if best_pre:
+                    fn_disp = best_pre.get("nama", "")
+                    return {
+                        "nama": fn_disp,
+                        "nama_makanan": fn_disp,
+                        "kalori": best_pre.get("kalori", 0),
+                        "karbohidrat": best_pre.get("karbohidrat", 0),
+                        "protein": best_pre.get("protein", 0),
+                        "lemak": best_pre.get("lemak", 0),
+                        "serat": best_pre.get("serat", 0),
+                        "gula": best_pre.get("gula", 0),
+                        "sodium_mg": best_pre.get("sodium_mg", 0),
+                        "gi": best_pre.get("gi"),
+                        "kategori": best_pre.get("kategori", "Bahan Makanan"),
+                        "cara_olah": best_pre.get("cara_olah", "Kukus/Rebus"),
+                        "gambar": resolve_food_image(fn_disp),
+                    }
+
         # 2. HANYA JIKA TIDAK ADA MAKANAN DI QUERY, periksa apakah ini follow-up atau pertanyaan profil/tubuh murni
         if not search_terms:
             # Cegah follow-up jika pertanyaan saat ini berkaitan dengan tubuh / profil medis (tensi, gula darah, berat badan)

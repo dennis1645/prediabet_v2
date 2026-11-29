@@ -255,8 +255,9 @@ class ClinicalAllergenGuardrail:
             r"\b(laptop|hp|handphone|komputer|tv|kulkas|kompor|meja|kursi|krusi|sofa|kasur|bantal|lemari|sepatu|sandal|sendal|baju|celana|tas|buku|pensil|pulpen|uang|koin|helm|gembok|kunci|gunting|pisau|sendok|garpu|piring|gelas|mangkok|botol|kaleng|mobil|motor|sepeda|ban\s*motor|ban\s*mobil|ban|velg|knalpot|roda)\b"
         ]
         is_eating_query = any(k in ql for k in ["makan", "memakan", "konsumsi", "menelan", "minum", "santap", "icip", "kunyah", "gigit"])
+        ql_nonfood = re.sub(r"\b(?:sohun|bihun|mie|mi)\s+kaca\b", "sohun", ql)
         for non_food_pat in NON_FOOD_ENTITIES:
-            match = re.search(non_food_pat, ql, re.IGNORECASE)
+            match = re.search(non_food_pat, ql_nonfood, re.IGNORECASE)
             if match:
                 entity = match.group(0).title()
                 if is_eating_query:
