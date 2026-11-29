@@ -273,14 +273,13 @@ export function logFoodDirect(req, res) {
     }
 
     // Guardrail Alergi: Cegah pencatatan makanan yang mengandung alergen/pantangan user
-    const profRow = db.prepare("SELECT pantangan_alergi FROM profiles WHERE user_id = ?").get(userId);
+    const profRow = db.prepare("SELECT full_profile_data FROM profiles WHERE user_id = ?").get(userId);
     let userAllergies = [];
-    if (profRow?.pantangan_alergi) {
+    if (profRow?.full_profile_data) {
       try {
-        const parsed = JSON.parse(profRow.pantangan_alergi);
-        userAllergies = Array.isArray(parsed) ? parsed : [String(parsed)];
+        userAllergies = extractAllergies(JSON.parse(profRow.full_profile_data));
       } catch {
-        userAllergies = String(profRow.pantangan_alergi).split(",").map((s) => s.trim()).filter(Boolean);
+        userAllergies = [];
       }
     }
     if (userAllergies.length > 0 && containsAllergen(food_name, userAllergies)) {
@@ -292,7 +291,7 @@ export function logFoodDirect(req, res) {
 
     const targetDate = tanggal && /^\d{4}-\d{2}-\d{2}$/.test(String(tanggal))
       ? String(tanggal)
-      : new Date().toISOString().split("T")[0];
+      : new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
     const now = new Date().toISOString();
     const timeLabel = meal_time || "Makan Siang";
     const calVal = Math.round(parseFloat(calories) || 0);

@@ -145,7 +145,9 @@ export default function MenuListPage() {
               gi: giVal,
               is_recommended: isSafeRecommended,
               alasan: reasonText,
-              gambar: item.gambar ? `/food-images/${item.gambar}` : resolveMenuImage(item.nama, item.kelompok),
+              gambar: item.gambar
+                ? (/^(https?:|\/)/.test(item.gambar) ? item.gambar : `/food-images/${item.gambar}`)
+                : resolveMenuImage(item.nama, item.kelompok),
             };
           });
           setFoods(mapped);
