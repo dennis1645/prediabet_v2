@@ -798,7 +798,7 @@ class Neo4jClinicalGraphManager:
         q_tokens = re.findall(r"[a-zA-Z]+", q)
         for idx in range(len(q_tokens) - 1):
             w1, w2 = q_tokens[idx], q_tokens[idx + 1]
-            if w1 in DISH_BASES and w2 not in NON_MODIFIERS and len(w2) >= 3:
+            if w1 in DISH_BASES and w2 not in NON_MODIFIERS and w2 not in DISH_BASES and len(w2) >= 3:
                 phrase = f"{w1} {w2}"
                 # Lewati jika frasa sudah punya alias resmi atau memang ada item yang cocok di dataset
                 if phrase in COMMON_FOOD_ALIASES:
@@ -863,9 +863,11 @@ class Neo4jClinicalGraphManager:
             if re.search(pattern, q, re.IGNORECASE) and alias_key not in search_terms:
                 search_terms.append(alias_key)
 
-        # Jika hanya cocok alias generik 1-kata (misal 'ikan' pada 'ikan bawal' atau 'ayam' pada 'bihun rasa soto ayam'),
-        # cek apakah ada kecocokan nama makanan multi-kata langsung di dataset agar makanan spesifik tidak ketarik ke 'ikan mas' / 'dada ayam'!
-        if search_terms and all(" " not in st for st in search_terms):
+        # Jika hanya cocok alias generik / pendek sementara query punya frasa lebih spesifik di dataset
+        # (misal 'ayam bakar taliwang' > 'ayam bakar', 'ikan bawal' > 'ikan', 'bihun rasa soto ayam' > 'ayam'),
+        # prioritaskan kecocokan multi-kata langsung di dataset!
+        max_alias_words = max((len(st.split()) for st in search_terms), default=0) if search_terms else 0
+        if search_terms:
             stop_q_pre = {
                 "berapa", "kalori", "makro", "protein", "karbo", "karbohidrat", "lemak", "gula", "serat",
                 "gizi", "nilai", "kandungan", "nutrisi", "dari", "pada", "dalam", "untuk", "buat",
@@ -874,7 +876,7 @@ class Neo4jClinicalGraphManager:
                 "cek", "info", "tolong", "dong", "ya", "nih", "sih", "tentang", "seputar", "menu", "makanan"
             }
             tokens_pre = [t for t in re.findall(r"[a-zA-Z0-9]+", q) if len(t) >= 3 and t not in stop_q_pre and t not in negated_terms]
-            if len(tokens_pre) >= 2:
+            if len(tokens_pre) >= 2 and len(tokens_pre) > max_alias_words:
                 phrase_pre = " ".join(tokens_pre)
                 best_pre = None
                 best_pre_score = (9999, 9999)

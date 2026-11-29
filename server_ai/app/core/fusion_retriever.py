@@ -118,7 +118,8 @@ class HybridGraphVectorFusion:
 
         # JIKA PENGGUNA MENCERITAKAN KONSUMSI MAKANAN (STORY FOODS):
         # SUPPRESS specific_food mentah agar tidak menimpa menu konsumsi nyata (misal 'ayam goreng + nasi')
-        if story_foods and story_foods.get("items"):
+        # KECUALI jika user sedang menanyakan makro/gizi/keamanan suatu makanan!
+        if story_foods and story_foods.get("items") and not user_asks_nutrient_only and not is_dietary_safety_inquiry and not any(k in ql for k in ["makro", "kalori", "nilai gizi", "kandungan gizi"]):
             specific_food = None
 
         # JIKA PENGGUNA MENANYAKAN MEAL PLAN ATAU PROGRESS TRACKER:
