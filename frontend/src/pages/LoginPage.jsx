@@ -67,7 +67,7 @@ export default function LoginPage() {
 
   // Demo auto-fill helper for convenience
   const handleQuickDemo = () => {
-    setUsername("budi_santoso");
+    setUsername("budi@prediabeat.id");
     setPassword("PrediaBeat2026!");
     setError("");
   };
@@ -231,7 +231,7 @@ export default function LoginPage() {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="Contoh: budi_santoso atau nama@email.com"
+                  placeholder="Contoh: Budi Santoso atau budi@prediabeat.id"
                   className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
                 />
               </div>
