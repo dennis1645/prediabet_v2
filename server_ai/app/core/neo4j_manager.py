@@ -584,6 +584,17 @@ class Neo4jClinicalGraphManager:
         kandungan gizi (protein, kalori, karbohidrat, gram, dsb.) secara spesifik.
         """
         q = (query or "").lower().strip()
+        # Normalisasi typo umum pada nama makanan Indonesia
+        typo_map = {
+            "sappi": "sapi",
+            "gilong": "giling",
+            "yoghurt": "yogurt",
+            "buntutt": "buntut",
+            "kambng": "kambing",
+            "tempee": "tempe",
+        }
+        for typo, fix in typo_map.items():
+            q = re.sub(rf"\b{typo}\b", fix, q)
 
         COMMON_FOOD_ALIASES = {
             # Hidangan Olahan Populer & Porsi Lengkap (Diprioritaskan sebelum kata tunggal)
@@ -622,7 +633,16 @@ class Neo4jClinicalGraphManager:
             "cimory low fat": ["Cimory, yogurt set low fat"],
             "yogurt cimory": ["Cimory, yogurt", "Cimory, yogurt original", "Cimory, yogurt plain", "Cimory, yoghurt"],
             "cimory": ["Cimory, yogurt", "Cimory, yogurt original", "Cimory, yogurt plain", "Cimory, yoghurt"],
-            "sop daging sapi": ["Sop daging", "Sup daging sapi", "Soto daging"],
+            "sop kaki sapi": ["Sop kaki sapi, masakan", "Sop kaki sapi"],
+            "sup kaki sapi": ["Sop kaki sapi, masakan", "Sop kaki sapi"],
+            "sop buntut": ["Sop buntut, masakan", "Sop Buntut"],
+            "sup buntut": ["Sop buntut, masakan", "Sop Buntut"],
+            "sop iga sapi": ["Sop Iga Sapi (Bening)"],
+            "sop iga": ["Sop Iga Sapi (Bening)"],
+            "sop konro": ["Sop konro, masakan", "Sop Konro"],
+            "sop saudara": ["Sop saudara, masakan"],
+            "sop kambing": ["Sop kambing, masakan"],
+            "sop daging sapi": ["Sop daging sapi, masakan", "Sop daging", "Sup daging sapi"],
             "sup daging sapi": ["Sop daging", "Sup daging sapi", "Soto daging"],
             "sop daging": ["Sop daging", "Soto daging"],
             "sup daging": ["Sop daging", "Soto daging"],
@@ -788,7 +808,7 @@ class Neo4jClinicalGraphManager:
         # 1. PRIORITAS UTAMA: Cari kecocokan frasa makanan langsung di query pasien saat ini!
         # Deteksi negasi/koreksi pasien: contoh 'itu mah nasi putih bukan nasi padang' -> abaikan 'nasi putih'
         negated_terms = set()
-        for neg_match in re.finditer(r"(?:bukan|jangan|bukanlah|itu mah|itu kan)\s+([a-zA-Z\s]{2,20})", q, re.IGNORECASE):
+        for neg_match in re.finditer(r"(?:bukan|jangan|bukanlah|itu mah|itu kan)\s+([a-zA-Z\s]{2,25}?)(?=\s+(?:tapi|melainkan|tetapi)|[,.;!?]|$)", q, re.IGNORECASE):
             neg_chunk = neg_match.group(1).strip()
             for ak in COMMON_FOOD_ALIASES.keys():
                 if ak in neg_chunk:

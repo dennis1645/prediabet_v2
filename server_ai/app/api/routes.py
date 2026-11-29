@@ -300,6 +300,51 @@ async def chat_endpoint(request: ChatRequest):
                 telemetry={"latency_ms": 8, "tokens_per_second": 0, "vllm_connected": False}
             )
 
+        # 2.2. Short-circuit deterministik untuk pertanyaan nutrisi/kalori/makro murni pada makanan yang ada di dataset (anti-halu 100%)
+        if specific_food and not specific_food.get("is_comparison") and not specific_food.get("multi_menu_candidates") and not specific_food.get("ambiguous_choices"):
+            ql_nutri = (request.message or "").lower().strip()
+            asks_pure_nutrition = any(k in ql_nutri for k in [
+                "berapa kalori", "berapa makro", "berapa protein", "berapa karbo", "berapa lemak", "berapa gula",
+                "nutrisi", "nilai gizi", "kandungan gizi", "cek kalori", "cek makro", "makronya", "kalorinya"
+            ]) and not any(k in ql_nutri for k in [
+                "resep", "cara masak", "cara buat", "langkah", "boleh", "aman", "kategori",
+                "bisa dimakan", "bisa di makan", "saran", "rekomendasi", "menu", "bandingkan"
+            ])
+            if asks_pure_nutrition:
+                f_name = specific_food.get("nama_makanan") or specific_food.get("nama") or "Makanan"
+                p_label = specific_food.get("porsi_label") or f"{f_name} (per 100 gram)"
+                raw_gi = specific_food.get("gi")
+                if raw_gi is not None and isinstance(raw_gi, (int, float)) and raw_gi > 0:
+                    gi_cat = "GI Rendah" if raw_gi < 55 else ("GI Sedang" if raw_gi < 70 else "GI Tinggi - Batasi Porsi")
+                    gi_line = f"{raw_gi} ({gi_cat})"
+                else:
+                    gi_line = "Opsional / Tidak tersedia"
+                nutri_msg = (
+                    f"Halo {display_name}! Berikut data nutrisi resmi dari dataset PrediaBeat untuk **{p_label}**:\n\n"
+                    f"• **1. Makronutrisi:** Energi **{specific_food.get('kalori', 0)} kkal** | "
+                    f"Karbohidrat **{specific_food.get('karbohidrat', 0)}g** | "
+                    f"Protein **{specific_food.get('protein', 0)}g** | "
+                    f"Lemak **{specific_food.get('lemak', 0)}g**\n"
+                    f"• **2. Kadar Gula:** **{specific_food.get('gula', 0)}g**\n"
+                    f"• **3. Indeks Glikemik (Opsional):** {gi_line}\n\n"
+                    f"💡 **Cara Olah Sehat:** {specific_food.get('cara_olah', 'Kukus/Rebus tanpa minyak jelantah')}."
+                )
+                return ChatResponse(
+                    success=True,
+                    response=nutri_msg,
+                    user_id=user_context.userId,
+                    safe_foods_recommended=safe_food_names,
+                    food_card=specific_food,
+                    guardrail=GuardrailReport(
+                        zero_allergen_verified=True,
+                        allergens_checked=user_allergens,
+                        allergens_detected_and_blocked=[],
+                        deterministic_graph_used=True,
+                        safety_message="Data Nutrisi Resmi Dataset PrediaBeat"
+                    ),
+                    telemetry={"latency_ms": 8, "tokens_per_second": 0, "vllm_connected": False}
+                )
+
         # 3. Format prompt sesuai template resmi Qwen/vLLM
         messages = build_vllm_messages(
             request.message, dossier_text, request.chat_history or [], specific_food=specific_food, user_context=user_context

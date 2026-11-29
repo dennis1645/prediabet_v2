@@ -103,12 +103,17 @@ class HybridGraphVectorFusion:
             "resep", "cara buat", "cara masak", "bikin", "langkah", "basis", "bahan dasar", "olahan", "masak apa", "dimasak apa", "menu", "saran"
         ])
 
-        # Pertanyaan keamanan / pantangan alergi (misal: "Gado-gado kalau alergi kacang bisa gak?", "apakah saya boleh makan sop daging sapi?") bukan permintaan resep
+        # Pertanyaan keamanan / pantangan alergi atau koreksi nama makanan bukan permintaan resep acak
+        from app.core.prompt_templates import is_clarification_or_correction, is_meal_plan_query, is_progress_tracker_query
         is_dietary_safety_inquiry = any(k in ql for k in [
             "alergi", "pantangan", "boleh", "bolehkah", "diperbolehkan",
-            "bisa gak", "bisa makan", "aman", "bahaya"
+            "bisa gak", "bisa makan", "bisa dimakan", "bisa di makan", "termasuk kategori", "aman", "bahaya"
         ]) and not any(k in ql for k in ["resep", "cara masak", "cara buat", "langkah masak", "bumbu"])
-        if is_dietary_safety_inquiry:
+        explicit_recipe_or_suggestion = any(k in ql for k in [
+            "resep", "cara buat", "cara masak", "langkah", "saran", "rekomendasi",
+            "menu", "ide makan", "selain itu", "yang lain", "ada lagi", "opsi lain", "pilihan lain"
+        ])
+        if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or (specific_food and not explicit_recipe_or_suggestion):
             user_wants_recipe = False
 
         # JIKA PENGGUNA MENCERITAKAN KONSUMSI MAKANAN (STORY FOODS):
@@ -118,7 +123,6 @@ class HybridGraphVectorFusion:
 
         # JIKA PENGGUNA MENANYAKAN MEAL PLAN ATAU PROGRESS TRACKER:
         # SUPPRESS specific_food agar tidak terdistraksi oleh resep acak
-        from app.core.prompt_templates import is_meal_plan_query, is_progress_tracker_query
         if is_meal_plan_query(user_query) or is_progress_tracker_query(user_query):
             specific_food = None
             user_wants_recipe = False

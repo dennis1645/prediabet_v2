@@ -508,26 +508,40 @@ def build_vllm_messages(
             f"[Instruksi Khusus]:\n"
             f"{resp_instruction}"
         )
-    # 5. Jika pasien melakukan klarifikasi atau koreksi (misal: 'itu mah nasi putih bukan nasi padang')
+    # 5. Jika pasien melakukan klarifikasi atau koreksi (misal: 'itu mah nasi putih bukan nasi padang', 'bukan sop buntut tapi sop kaki sapi')
     elif is_clarification_or_correction(user_query):
         ql = (user_query or "").lower().strip()
-        corrected_topic = "Nasi Padang" if any(p in ql for p in ["padang", "nasi padang", "ansi padang"]) else "makanan yang Anda maksud"
-        current_user_content = (
-            f"{clinical_dossier}\n\n"
-            f"Pesan Pasien: \"{user_query}\"\n\n"
-            f"[Instruksi Respon Koreksi Pasien]:\n"
-            f"- Pasien mengoreksi kekeliruan pemahaman: pasien TIDAK bermaksud membahas nasi putih, melainkan sedang mengonfirmasi {corrected_topic}!\n"
-            f"- Tanggapi dengan santun, luwes, dan bersahabat (misal: 'Wah mohon maaf {salutation}! Betul sekali, maksud {salutation} tadi {corrected_topic} ya, bukan nasi putih polos. Mari kita bahas {corrected_topic}!').\n"
-            f"- Langsung berikan edukasi klinis dan strategi makan {corrected_topic} yang ramah prediabetes:\n"
-            f"  • **Prinsip Utama:** Penderita prediabetes **TETAP BOLEH** menikmati {corrected_topic}! Kuncinya adalah kontrol porsi karbohidrat dan pemilihan lauk.\n"
-            f"  • **Atur Porsi Nasi:** Minta 1/2 porsi nasi putih saja.\n"
-            f"  • **Pilihan Lauk:** Pilih Ayam Pop (tanpa kulit), Ikan Bakar, atau Telur dibanding olahan santan jenuh tinggi.\n"
-            f"  • **Perbanyak Serat:** Minta ekstra sayur daun singkong rebus atau lalap timun tanpa siraman kuah santan.\n"
-            f"  • **Trik Kuah Santan:** Minta kuah gulai/rendang dipisah di mangkok kecil untuk aroma rasa saja, jangan disiram banjir ke nasi.\n"
-            f"  • **Urutan Makan:** Santap serat sayur dan protein lauk terlebih dahulu sebelum nasi putih.\n"
-            f"- DILARANG KERAS mengulang penjelasan nasi putih polos lagi!\n"
-            f"- DILARANG menutup dengan kalimat klise AI robotik."
-        )
+        if specific_food and not specific_food.get("not_found_item"):
+            sf_name = specific_food.get("nama_makanan") or specific_food.get("nama") or "makanan tersebut"
+            sf_porsi = specific_food.get("porsi_label") or f"{sf_name} (per 100 gram)"
+            sf_cal = specific_food.get("kalori", 0)
+            sf_carb = specific_food.get("karbohidrat", 0)
+            sf_prot = specific_food.get("protein", 0)
+            sf_fat = specific_food.get("lemak", 0)
+            sf_gula = specific_food.get("gula", 0)
+            sf_gi = specific_food.get("gi")
+            gi_info = f"{sf_gi}" if sf_gi else "Opsional / Tidak tersedia"
+            current_user_content = (
+                f"Pesan Pasien: \"{user_query}\"\n\n"
+                f"[DATA GIZI RESMI DATASET UNTUK {sf_name.upper()}]:\n"
+                f"- Nama/Porsi: {sf_porsi}\n"
+                f"- Energi: {sf_cal} kkal | Karbohidrat: {sf_carb}g | Protein: {sf_prot}g | Lemak: {sf_fat}g | Gula: {sf_gula}g | GI: {gi_info}\n\n"
+                f"[Instruksi Respon Koreksi Pasien]:\n"
+                f"- Pasien mengoreksi bahwa yang dimaksud adalah **{sf_name}**.\n"
+                f"- Akui koreksi dengan santun dan langsung bahas **{sf_name}** menggunakan ANGKA PERSIS di atas.\n"
+                f"- JELASKAN apakah aman/boleh dikonsumsi penderita prediabetes beserta tips porsi 3J.\n"
+                f"- DILARANG KERAS mengarang angka kalori/makro lain atau menyalin angka dari makanan lain seperti Sop Buntut/Sop Ayam!"
+            )
+        else:
+            corrected_topic = "Nasi Padang" if any(p in ql for p in ["padang", "nasi padang", "ansi padang"]) else "makanan yang Anda maksud"
+            current_user_content = (
+                f"{clinical_dossier}\n\n"
+                f"Pesan Pasien: \"{user_query}\"\n\n"
+                f"[Instruksi Respon Koreksi Pasien]:\n"
+                f"- Pasien mengoreksi kekeliruan pemahaman: maksud pasien adalah {corrected_topic}.\n"
+                f"- Tanggapi dengan santun, bahas {corrected_topic} secara praktis sesuai pola 3J (Jadwal, Jumlah, Jenis).\n"
+                f"- DILARANG KERAS mengarang angka kalori/makro jika tidak tercantum di dossier!"
+            )
     # 6. Jika pertanyaan konseling edukasi pola makan (Boleh gak penderita prediabetes makan nasi padang / durian / mie / dll)
     elif is_dietary_counseling_query(user_query):
         ql = (user_query or "").lower().strip()
