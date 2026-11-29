@@ -621,7 +621,6 @@ class Neo4jClinicalGraphManager:
         typo_map = {
             "sappi": "sapi",
             "gilong": "giling",
-            "yoghurt": "yogurt",
             "buntutt": "buntut",
             "kambng": "kambing",
             "tempee": "tempe",
@@ -868,20 +867,24 @@ class Neo4jClinicalGraphManager:
         # prioritaskan kecocokan multi-kata langsung di dataset!
         max_alias_words = max((len(st.split()) for st in search_terms), default=0) if search_terms else 0
         if search_terms:
+            q_stripped = re.sub(
+                r"^(?:halo\s+)?(?:berapa\s+(?:kalori|makro|protein|karbo(?:hidrat)?|lemak|gula|serat|nilai\s+gizi|kandungan\s+gizi)\s+(?:dari|pada)?|apakah\s+(?:saya\s+)?(?:boleh|bisa|aman)\s+(?:makan|konsumsi)\s+|boleh\s+(?:gak|tidak|kah)?\s*(?:makan|konsumsi)\s+|cek\s+(?:kalori|makro|gizi)\s+)",
+                "",
+                q
+            ).strip()
             stop_q_pre = {
-                "berapa", "kalori", "makro", "protein", "karbo", "karbohidrat", "lemak", "gula", "serat",
-                "gizi", "nilai", "kandungan", "nutrisi", "dari", "pada", "dalam", "untuk", "buat",
+                "berapa", "kalori", "makro", "nilai", "kandungan", "nutrisi", "gizi", "dari", "pada", "dalam", "untuk", "buat",
                 "apakah", "boleh", "bisa", "aman", "sehat", "makan", "dimakan", "konsumsi", "saya", "aku",
                 "kamu", "anda", "yang", "dan", "atau", "ini", "itu", "ada", "ngga", "tidak", "gak", "kah",
                 "cek", "info", "tolong", "dong", "ya", "nih", "sih", "tentang", "seputar", "menu", "makanan"
             }
-            tokens_pre = [t for t in re.findall(r"[a-zA-Z0-9]+", q) if len(t) >= 3 and t not in stop_q_pre and t not in negated_terms]
+            tokens_pre = [t.replace("yoghurt", "yogurt") for t in re.findall(r"[a-zA-Z0-9]+", q_stripped or q) if len(t) >= 3 and t not in stop_q_pre and t not in negated_terms]
             if len(tokens_pre) >= 2 and len(tokens_pre) > max_alias_words:
                 phrase_pre = " ".join(tokens_pre)
                 best_pre = None
                 best_pre_score = (9999, 9999)
                 for f in foods:
-                    fn = (f.get("nama") or "").lower().strip()
+                    fn = (f.get("nama") or "").lower().strip().replace("yoghurt", "yogurt")
                     if not fn:
                         continue
                     if fn == phrase_pre:
