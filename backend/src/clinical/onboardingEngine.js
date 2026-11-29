@@ -97,7 +97,7 @@ const GENZ_PROMPTS = {
 };
 
 const FORMAL_PROMPTS = {
-  nama: "Perkenalkan, saya Dr. Predi. Boleh saya ketahui nama panggilan Anda?",
+  nama: "Perkenalkan, saya Asisten Predi. Boleh saya ketahui nama panggilan Anda?",
   phone_number: "Berapa nomor WhatsApp aktif Anda? (Opsional, untuk pengingat jadwal makan & kesehatan harian)",
   jenis_kelamin: "Apa jenis kelamin Anda? (Diperlukan untuk perhitungan metabolisme basal / BMR Anda)",
   usia: "Berapa usia Anda saat ini dalam tahun? (Ketik angkanya saja, misalnya: 35)",
@@ -191,7 +191,7 @@ export function handleSpecialConversationalIntent(userMessage, currentQuestion, 
       is_special: true,
       bot_response: isFormal
         ? `Mohon maaf atas ketidaknyamanannya. Pertanyaan mengenai **${currentQuestion.question}** diperlukan semata-mata untuk menghitung sensitivitas insulin dan kebutuhan gizi Anda secara presisi. Seluruh data Anda terenkripsi aman dan hanya digunakan untuk evaluasi klinis pribadi Anda.`
-        : "Tenang ya, Dr. Predi gak berniat kepo kok! 😉 " +
+        : "Tenang ya, Asisten Predi gak berniat kepo kok! 😉 " +
           `Pertanyaan soal **${currentQuestion.question}** ini penting banget untuk menghitung sensitivitas insulin dan batas toleransi glukosa tubuh kamu. ` +
           "Semua data medis kamu terenkripsi aman dan cuma dipakai supaya rekomendasi makanan kamu beneran pas. Yuk diisi pelan-pelan ya! ✨",
       repeat_question: true
@@ -513,7 +513,7 @@ export function submitAnswerAndAdvance(userId, rawAnswer, textMessage = "", user
   const updatedState = getUserOnboardingState(userId, userObj);
   const nextFormal = updatedState.tone_mode === "formal";
 
-  // Buat respon feedback suportif dari Dr. Predi sesuai usia
+  // Buat respon feedback suportif dari Asisten Predi sesuai usia
   let feedback = nextFormal
     ? "Baik, jawaban Anda telah saya catat dengan baik. 👍"
     : "Sip, jawaban kamu udah Predi catat ya! 👍";

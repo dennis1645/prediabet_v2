@@ -526,7 +526,7 @@ export default function ProgressTrackerPage() {
                   ) : foodLogs.length === 0 ? (
                     <div className="py-7 text-center text-xs text-stone-500 font-semibold bg-white/75 rounded-2xl border border-dashed border-stone-300">
                       Halaman masih kosong untuk {dateInfo.tanggal} {dateInfo.bulan}.<br />
-                      {isToday ? "Tulis catatan makan di halaman kanan atau lapor ke Dr. Predi!" : "Tidak ada catatan yang tersimpan pada tanggal ini."}
+                      {isToday ? "Tulis catatan makan di halaman kanan atau lapor ke Asisten Predi!" : "Tidak ada catatan yang tersimpan pada tanggal ini."}
                     </div>
                   ) : (
                     <div className="space-y-2 max-h-60 overflow-y-auto pr-1">

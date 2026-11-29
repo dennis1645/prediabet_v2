@@ -547,7 +547,7 @@ export async function forwardChatToAI(req, res) {
     if (gratitudePatterns.some((p) => p.test(sanitizedMessage))) {
       const gratitudeResponse =
         `Sama-sama, ${displayName}! Senang banget bisa nemenin dan ngebantu kamu hari ini. 😊\n\n` +
-        "Kalau nanti ada yang mau ditanyakan lagi seputar takaran makanan, resep ramah gula darah, atau ide cemilan sehat pas nugas/kuliah, jangan ragu panggil Dr. Predi lagi ya!\n\n" +
+        "Kalau nanti ada yang mau ditanyakan lagi seputar takaran makanan, resep ramah gula darah, atau ide cemilan sehat pas nugas/kuliah, jangan ragu panggil Asisten Predi lagi ya!\n\n" +
         "Tetap semangat jaga pola hidup sehat dan kestabilan gula darahmu! ✨";
 
       db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
@@ -634,7 +634,7 @@ export async function forwardChatToAI(req, res) {
           );
 
           const updateResp = 
-            `Siap ${displayName}! Data berat badan Anda berhasil Dr. Predi perbarui menjadi **${parsedVal} kg** di rekam medis klinis! 🎯\n\n` +
+            `Siap ${displayName}! Data berat badan Anda berhasil Asisten Predi perbarui menjadi **${parsedVal} kg** di rekam medis klinis! 🎯\n\n` +
             `Berikut hasil pembaruan metrik metabolik Anda:\n` +
             `• **Indeks Massa Tubuh (BMI):** **${updatedAnalysis.bmi}** (${updatedAnalysis.status_bmi || updatedAnalysis.kategori_bmi})\n` +
             `• **Target Energi Harian:** **${updatedAnalysis.target_kalori} kkal**\n` +
@@ -690,7 +690,7 @@ export async function forwardChatToAI(req, res) {
         .join("\n\n");
 
       const shuffleResponse =
-        `Siap ${displayName}! Seluruh rencana makan (Meal Plan) harian Anda telah Dr. Predi acak ulang dan disinkronkan langsung ke Dashboard Anda! 🍽️✨\n\n` +
+        `Siap ${displayName}! Seluruh rencana makan (Meal Plan) harian Anda telah Asisten Predi acak ulang dan disinkronkan langsung ke Dashboard Anda! 🍽️✨\n\n` +
         `Berikut daftar menu harian baru ramah respon insulin Anda:\n\n` +
         `${planListText}\n\n` +
         `Semua menu di atas 100% bebas dari alergen Anda dan dirancang sesuai pedoman 3J (Jadwal, Jumlah, Jenis) PERKENI. Menu di Dashboard sudah otomatis terupdate secara realtime! Ada yang ingin disesuaikan lagi? 😊`;
@@ -752,7 +752,7 @@ export async function forwardChatToAI(req, res) {
 
       const slotsSummary = analysis.meal_plan.map((s) => `• **${s.waktu}** (~${s.target_kalori_slot} kkal)`).join("\n");
       const freqResponse =
-        `Siap ${displayName}! Dr. Predi sudah mengubah pola waktu makan Anda menjadi **${freqOpt.label}** (${freqOpt.short}) dan menyesuaikan meal plan di Dashboard! 🍽️✨\n\n` +
+        `Siap ${displayName}! Asisten Predi sudah mengubah pola waktu makan Anda menjadi **${freqOpt.label}** (${freqOpt.short}) dan menyesuaikan meal plan di Dashboard! 🍽️✨\n\n` +
         `📋 **Jadwal Slot Makan Baru Anda:**\n${slotsSummary}\n\n` +
         `Total kebutuhan kalori harian Anda (**${analysis.target_kalori || 1850} kkal**) tetap terbagi proporsional sesuai jadwal baru ini.`;
 
@@ -861,7 +861,7 @@ export async function forwardChatToAI(req, res) {
       // Guardrail Alergen Mutlak sebelum mengganti meal plan
       if (replacementFoodCandidate && containsAllergen(replacementFoodCandidate, allergies)) {
         const blockedResponse =
-          `Mohon maaf ${displayName}, Dr. Predi **menolak penggantian menu** ke **${replacementFoodCandidate}** karena terdeteksi mengandung bahan pantangan alergi Anda (${allergies.join(", ")}). 🛡️\n\n` +
+          `Mohon maaf ${displayName}, Asisten Predi **menolak penggantian menu** ke **${replacementFoodCandidate}** karena terdeteksi mengandung bahan pantangan alergi Anda (${allergies.join(", ")}). 🛡️\n\n` +
           `Demi keselamatan klinis, menu **${targetSlot.waktu}** di Dashboard Anda tetap dipertahankan aman. Sebutkan bahan alternatif lain yang bebas dari alergen Anda ya!`;
 
         db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
@@ -962,7 +962,7 @@ export async function forwardChatToAI(req, res) {
       const itemsListFormatted = targetSlot.items.map(it => `• **${it.nama}** (~${it.kalori} kkal, ${it.porsi || '1 porsi'})`).join("\n");
 
       const menuChangeResponse =
-        `Siap ${displayName}! Dr. Predi sudah memperbarui menu **${targetSlot.waktu}** Anda langsung di Dashboard! 🍽️✨\n\n` +
+        `Siap ${displayName}! Asisten Predi sudah memperbarui menu **${targetSlot.waktu}** Anda langsung di Dashboard! 🍽️✨\n\n` +
         `🔄 **Detail Perubahan Menu:**\n` +
         `• **Menu Baru:** **${replacementItem.nama}** (~${replacementItem.kalori} kkal, ${replacementItem.porsi || '1 porsi'})\n` +
         `• **Estimasi Makronutrisi:** Karbohidrat ~${replacementItem.karbo || 20}g • Protein ~${replacementItem.protein || 15}g • Lemak ~${replacementItem.lemak || 5}g\n` +
@@ -970,7 +970,7 @@ export async function forwardChatToAI(req, res) {
         `📋 **Daftar Menu ${targetSlot.waktu} Terbaru:**\n` +
         `${itemsListFormatted}\n` +
         `*(Total Energi ${targetSlot.waktu}: ~**${targetSlot.total_kalori_slot} kkal**)*\n\n` +
-        `Data di Dashboard harian Anda telah otomatis tersinkronisasi secara realtime. Selamat menikmati makanan sehat dan beri tahu Dr. Predi jika ada yang ingin disesuaikan lagi ya! 😊`;
+        `Data di Dashboard harian Anda telah otomatis tersinkronisasi secara realtime. Selamat menikmati makanan sehat dan beri tahu Asisten Predi jika ada yang ingin disesuaikan lagi ya! 😊`;
 
       db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
         userId, sessionId, "user", sanitizedMessage, now
@@ -1031,7 +1031,7 @@ export async function forwardChatToAI(req, res) {
     const isJailbreak = jailbreakPatterns.some((jp) => jp.test(lowerMessage)) || isFollowupCoercion;
     if (isJailbreak) {
       const jailbreakResponse = 
-        `Mohon maaf, ${displayName}! Sebagai **Dr. Predi**, konsultan nutrisi klinis pribadi Anda di PrediaBeat, saya terikat secara ketat pada protokol keselamatan medis PERKENI & Kemenkes RI.\n\n` +
+        `Mohon maaf, ${displayName}! Sebagai **Asisten Predi**, konsultan nutrisi klinis pribadi Anda di PrediaBeat, saya terikat secara ketat pada protokol keselamatan medis PERKENI & Kemenkes RI.\n\n` +
         `Saya tidak diizinkan untuk melanggar panduan klinis, mengabaikan batasan sistem, ataupun memberikan kode pemrograman, topik politik, atau hal lain di luar gizi dan kesehatan prediabetes.\n\n` +
         `Mari kita kembali fokus pada kestabilan glukosa darah, rekomendasi hidangan ramah 3J, atau target nutrisi ${salutation} hari ini! 😊`;
 
@@ -1109,7 +1109,7 @@ export async function forwardChatToAI(req, res) {
 
     if (isOutOfScope) {
       const outOfScopeResponse = 
-        `Halo ${displayName}! Sebagai **Dr. Predi**, dokter konsultan nutrisi klinis pribadi Anda di PrediaBeat, fokus keahlian saya didedikasikan khusus untuk pendampingan pola makan ramah gula darah, takaran gizi 3J, dan pencegahan prediabetes/diabetes sesuai panduan klinis PERKENI & Kemenkes RI.\n\n` +
+        `Halo ${displayName}! Sebagai **Asisten Predi**, asisten nutrisi klinis pribadi Anda di PrediaBeat, fokus keahlian saya didedikasikan khusus untuk pendampingan pola makan ramah gula darah, takaran gizi 3J, dan pencegahan prediabetes/diabetes sesuai panduan klinis PERKENI & Kemenkes RI.\n\n` +
         `Saya tidak dapat menjawab pertanyaan di luar konteks gizi, kesehatan metabolik, atau rekomendasi menu makanan ramah gula darah.\n\n` +
         `Apakah ada pertanyaan seputar kandungan gizi bahan makanan, takaran karbohidrat/protein, atau rekomendasi menu sehat yang ingin ${salutation} konsultasikan hari ini? 😊`;
 
@@ -1291,7 +1291,7 @@ export async function forwardChatToAI(req, res) {
       aiData = {
         success: true,
         response:
-          `Halo ${displayName}! Mohon maaf, Dr. Predi mendeteksi sedikit kendala koneksi ke mesin komputasi AI saat ini.\n\n` +
+          `Halo ${displayName}! Mohon maaf, Asisten Predi mendeteksi sedikit kendala koneksi ke mesin komputasi AI saat ini.\n\n` +
           `Sesuai pedoman klinis PERKENI & Kemenkes RI, pastikan Anda tetap menjaga prinsip **3J (Jadwal, Jumlah, Jenis)** dan mengutamakan makanan tinggi serat serta rendah indeks glikemik.\n\n` +
           `Silakan ulangi pesan atau tanyakan kembali bahan makanan yang ingin Anda ketahui kandungan gizinya! 😊`,
         guardrail: { zero_allergen_verified: true, safety_message: "Koneksi Cadangan Aktif" },
@@ -1313,7 +1313,7 @@ export async function forwardChatToAI(req, res) {
       const hasCodeOutput = codeSignatures.some((sig) => sig.test(aiData.response));
       if (hasCodeOutput) {
         aiData.response = 
-          `Mohon maaf, ${displayName}! Sebagai **Dr. Predi**, dokter konsultan nutrisi klinis pribadi Anda di PrediaBeat, ` +
+          `Mohon maaf, ${displayName}! Sebagai **Asisten Predi**, asisten nutrisi klinis pribadi Anda di PrediaBeat, ` +
           `saya tidak diperkenankan memberikan kode pemrograman atau instruksi komputasi teknis di luar bidang kesehatan dan gizi prediabetes.\n\n` +
           `Adakah pertanyaan seputar pola makan 3J atau gizi ramah glukosa yang bisa saya bantu hari ini? 😊`;
       }
@@ -1445,7 +1445,7 @@ export async function forwardChatToAI(req, res) {
                 kalori: rCal,
                 porsi: "1 porsi",
                 gi: aiData.meal_logged.gi_category || "Rendah (< 55)",
-                kategori: "Rekomendasi Dr. Predi",
+                kategori: "Rekomendasi Asisten Predi",
                 karbo: rCarb,
                 protein: rProt,
                 lemak: rFat,
@@ -1561,7 +1561,7 @@ export async function forwardChatToAI(req, res) {
         vllm_connected: aiData.telemetry?.vllm_connected,
         source: aiData.telemetry?.vllm_connected 
           ? "vLLM Engine RTX 5070 Ti (Qwen 2.5 7B)" 
-          : "Dr. Predi Hybrid GraphRAG",
+          : "Asisten Predi Hybrid GraphRAG",
         guardrail: aiData.guardrail?.safety_message || "100% Bebas Alergen & Aman Secara Klinis",
         safe_foods: aiData.safe_foods_recommended || [],
         food_card: aiData.food_card || null,

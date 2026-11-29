@@ -61,7 +61,7 @@ const JOURNAL_CHAPTERS = [
     num: "04",
     tab: "Alergi & Komorbid",
     title: "Alergi & Kondisi Klinis",
-    subtitle: "Catat pantangan alergi dan riwayat penyakit penyerta agar Dr. Predi & Meal Plan 100% aman.",
+    subtitle: "Catat pantangan alergi dan riwayat penyakit penyerta agar Asisten Predi & Meal Plan 100% aman.",
     icon: ShieldAlert,
   },
   {
@@ -517,7 +517,7 @@ export default function ProfileJournalPage() {
       await updateProfileAndAnalysis(updatedPayload);
       await showSuccessAlert(
         "Catatan Klinis Tersimpan!",
-        "Alergi/pantangan dan komorbiditas Anda berhasil diperbarui. Dr. Predi dan Meal Plan langsung menyesuaikannya."
+        "Alergi/pantangan dan komorbiditas Anda berhasil diperbarui. Asisten Predi dan Meal Plan langsung menyesuaikannya."
       );
     } catch (err) {
       showErrorAlert("Gagal Menyimpan", err.message || "Gagal menyimpan alergi & komorbiditas.");
@@ -687,7 +687,7 @@ export default function ProfileJournalPage() {
 
               <div className="mt-6 pt-4 border-t border-stone-300/60 flex items-center gap-2 text-xs text-stone-500 font-semibold">
                 <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-                <span>Tersimpan aman &amp; langsung tersinkron ke Dr. Predi</span>
+                <span>Tersimpan aman &amp; langsung tersinkron ke Asisten Predi</span>
               </div>
             </div>
 
@@ -698,7 +698,7 @@ export default function ProfileJournalPage() {
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Ubah Identitas Akun</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Perubahan nama, email, dan WhatsApp akan langsung tampil di Dashboard &amp; Dr. Predi.
+                      Perubahan nama, email, dan WhatsApp akan langsung tampil di Dashboard &amp; Asisten Predi.
                     </p>
                   </div>
 
@@ -958,7 +958,7 @@ export default function ProfileJournalPage() {
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Alergi &amp; Penyakit Komorbiditas</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Ubah pantangan alergi atau riwayat penyakit penyerta kapan saja. Dr. Predi otomatis memblokir makanan pemicu.
+                      Ubah pantangan alergi atau riwayat penyakit penyerta kapan saja. Asisten Predi otomatis memblokir makanan pemicu.
                     </p>
                   </div>
 

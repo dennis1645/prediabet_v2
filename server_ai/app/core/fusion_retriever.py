@@ -274,7 +274,7 @@ class HybridGraphVectorFusion:
         if db_cache and isinstance(db_cache, str) and db_cache.strip():
             dossier_lines.append(db_cache.strip())
 
-        # Rekam medis resmi pasien dimasukkan secara konsisten sebagai acuan klinis Dr. Predi:
+        # Rekam medis resmi pasien dimasukkan secara konsisten sebagai acuan klinis Asisten Predi:
         user_bb = f"{user_context.berat_badan} kg" if getattr(user_context, "berat_badan", None) else "belum tercatat"
         user_tb = f"{user_context.tinggi_badan} cm" if getattr(user_context, "tinggi_badan", None) else "belum tercatat"
         user_age = f"{user_context.usia} tahun" if getattr(user_context, "usia", None) else "belum tercatat"

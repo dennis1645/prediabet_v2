@@ -95,7 +95,7 @@ export function register(req, res) {
 
     res.status(201).json({
       success: true,
-      message: "Registrasi berhasil! Silakan ikuti sesi wawancara klinis bersama Dr. Predi.",
+      message: "Registrasi berhasil! Silakan ikuti sesi wawancara klinis bersama Asisten Predi.",
       data: {
         token,
         user: {

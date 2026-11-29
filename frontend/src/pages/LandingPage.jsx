@@ -27,7 +27,7 @@ export default function LandingPage() {
 
   // Typewriter Effect: Kata dinamis yang nyambung 100% dengan "Cegah Diabetes Bersama"
   const dynamicWords = [
-    "Dr. Predi AI",
+    "Asisten Predi AI",
     "Panduan Nutrisi 3J",
     "Pola Hidup Sehat",
     "PrediaBeat",
@@ -78,7 +78,7 @@ export default function LandingPage() {
     },
     {
       q: "Bagaimana cara PrediaBeat membantu saya setiap hari?",
-      a: "PrediaBeat menghitung kebutuhan kalori harian Anda, menyusun jadwal dan jenis menu ramah gula darah menggunakan metode 3J, serta menyediakan asisten cerdas Dr. Predi AI untuk konsultasi makanan kapan saja.",
+      a: "PrediaBeat menghitung kebutuhan kalori harian Anda, menyusun jadwal dan jenis menu ramah gula darah menggunakan metode 3J, serta menyediakan asisten cerdas Asisten Predi AI untuk konsultasi makanan kapan saja.",
     },
   ];
 
@@ -428,7 +428,7 @@ export default function LandingPage() {
                   Konsultasi AI & Pantau Progres
                 </h3>
                 <p className="text-slate-500 text-sm leading-relaxed">
-                  Tanyakan keamanan makanan kepada Dr. Predi AI dan catat log asupan harian Anda untuk memperoleh evaluasi skor kepatuhan (Health Score) mingguan.
+                  Tanyakan keamanan makanan kepada Asisten Predi AI dan catat log asupan harian Anda untuk memperoleh evaluasi skor kepatuhan (Health Score) mingguan.
                 </p>
               </div>
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold text-cyan-600">
@@ -807,7 +807,7 @@ export default function LandingPage() {
                 </li>
                 <li>
                   <Link to="/register" className="hover:text-emerald-400 transition-colors">
-                    Konsultasi Dr. Predi AI
+                    Konsultasi Asisten Predi AI
                   </Link>
                 </li>
                 <li>

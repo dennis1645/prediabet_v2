@@ -376,7 +376,7 @@ export default function DashboardPage() {
                   to="/chatbot"
                   className="inline-flex justify-center items-center gap-2 bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-700 font-black px-5 py-3 rounded-2xl transition-all hover:-translate-y-0.5 text-sm"
                 >
-                  <span>Tanya Dr. Predi</span>
+                  <span>Tanya Asisten Predi</span>
                 </Link>
               </div>
             </div>
@@ -741,10 +741,10 @@ export default function DashboardPage() {
                 <div className="relative">
                   <img
                     src="/WajahMaskot2.png"
-                    alt="Dr. Predi"
+                    alt="Asisten Predi"
                     className="w-32 h-32 object-contain mx-auto drop-shadow-2xl"
                   />
-                  <h3 className="text-xl font-black mt-2">Dr. Predi AI</h3>
+                  <h3 className="text-xl font-black mt-2">Asisten Predi AI</h3>
                   <p className="text-xs sm:text-sm text-emerald-50 mt-2 leading-relaxed">
                     Sebagai pendamping nutrisi pribadimu, aku siap bantu evaluasi menu harian dan menjaga gula darah tetap stabil.
                   </p>

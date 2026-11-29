@@ -112,14 +112,14 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
               ? `Selamat datang kembali, **${user?.username || "Bapak/Ibu"}**. 👋\n\nMari kita lanjutkan sesi wawancara rekam medis awal Anda.\n\n**${displayPrompt}**`
               : `Halo lagi, **${user?.username || "Sobat Predi"}**! 👋 Senang kamu kembali.\n\nYuk kita lanjutin sesi wawancara intake medis awal kamu. Sedikit lagi selesai kok!\n\n**${displayPrompt}**`
             : formal
-            ? `Halo **${user?.username || "Bapak/Ibu"}**, selamat datang di **PrediaBeat V2.0**. 🌟\n\nSaya **Dr. Predi**, asisten nutrisi klinis dan pencegahan prediabetes pribadi Anda.\n\nAgar rekomendasi menu harian dan program pencegahan prediabetes Anda akurat serta sesuai dengan kondisi tubuh Anda, mari kita lakukan wawancara singkat untuk menyusun **Rekam Medis Awal** Anda.\n\nSilakan jawab dengan santai dan jujur sesuai kondisi Anda saat ini. Kita mulai dari pertanyaan pertama:\n\n**${displayPrompt}**`
-            : `Halo **${user?.username || "Sobat Predi"}**! Selamat datang di **PrediaBeat V2.0**! 🌟\n\nSaya **Dr. Predi**, asisten nutrisi klinis & pencegahan prediabetes pribadi kamu.\n\nBiar rekomendasi menu harian dan program pencegahan prediabetes kamu beneran akurat dan pas di tubuh kamu, kita ngobrol santai dulu ya buat bikin **Rekam Medis Awal** kamu.\n\nGak usah tegang, jawab santai & jujur aja ya! Yuk mulai dari pertanyaan pertama:\n\n**${displayPrompt}**`;
+            ? `Halo **${user?.username || "Bapak/Ibu"}**, selamat datang di **PrediaBeat V2.0**. 🌟\n\nSaya **Asisten Predi**, asisten nutrisi klinis dan pencegahan prediabetes pribadi Anda.\n\nAgar rekomendasi menu harian dan program pencegahan prediabetes Anda akurat serta sesuai dengan kondisi tubuh Anda, mari kita lakukan wawancara singkat untuk menyusun **Rekam Medis Awal** Anda.\n\nSilakan jawab dengan santai dan jujur sesuai kondisi Anda saat ini. Kita mulai dari pertanyaan pertama:\n\n**${displayPrompt}**`
+            : `Halo **${user?.username || "Sobat Predi"}**! Selamat datang di **PrediaBeat V2.0**! 🌟\n\nSaya **Asisten Predi**, asisten nutrisi klinis & pencegahan prediabetes pribadi kamu.\n\nBiar rekomendasi menu harian dan program pencegahan prediabetes kamu beneran akurat dan pas di tubuh kamu, kita ngobrol santai dulu ya buat bikin **Rekam Medis Awal** kamu.\n\nGak usah tegang, jawab santai & jujur aja ya! Yuk mulai dari pertanyaan pertama:\n\n**${displayPrompt}**`;
 
           setMessages([
             {
               role: "assistant",
               content: introContent,
-              source: "Dr. Predi Intake AI Engine",
+              source: "Asisten Predi Intake AI Engine",
               guardrail: "Standar Klinis PERKENI 2021 & Kemenkes RI",
             },
           ]);
@@ -164,7 +164,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
             {
               role: "assistant",
               content: data.bot_reaction,
-              source: "Dr. Predi Guardrail AI",
+              source: "Asisten Predi Guardrail AI",
               guardrail: "Empati & Verifikasi Medis",
             },
           ]);
@@ -191,7 +191,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
             {
               role: "assistant",
               content: celebrationMsg,
-              source: "Dr. Predi Clinical Evaluator",
+              source: "Asisten Predi Clinical Evaluator",
               guardrail: "Pedoman Tata Laksana Prediabetes PERKENI 2021",
             },
           ]);
@@ -234,7 +234,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
           {
             role: "assistant",
             content: botReply,
-            source: "Dr. Predi Intake AI Engine",
+            source: "Asisten Predi Intake AI Engine",
             guardrail: "Standar Klinis PERKENI 2021",
           },
         ]);
@@ -294,7 +294,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
             {
               role: "assistant",
               content: `Sip! Kita ulangi sesi wawancara dari awal ya **${user?.username || "Sobat"}**.\n\nPertanyaan pertama:\n\n**${res.data.genz_prompt}**`,
-              source: "Dr. Predi Intake AI Engine",
+              source: "Asisten Predi Intake AI Engine",
               guardrail: "Standar Klinis PERKENI 2021",
             },
           ]);
@@ -318,7 +318,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
           Menyiapkan Wawancara Intake Medis...
         </h3>
         <p className="text-xs text-slate-400 mt-1 max-w-sm">
-          Menghubungkan ke Dr. Predi Clinical AI Engine untuk analisis prediabetes personal.
+          Menghubungkan ke Asisten Predi Clinical AI Engine untuk analisis prediabetes personal.
         </p>
       </div>
     );
@@ -339,7 +339,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-md shadow-emerald-600/10 overflow-hidden">
-                <img src="/WajahMaskot2.png" alt="Dr. Predi" className="w-full h-full object-contain p-1" />
+                <img src="/WajahMaskot2.png" alt="Asisten Predi" className="w-full h-full object-contain p-1" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
@@ -457,16 +457,16 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
           <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 mb-6">
             <h4 className="text-sm font-black text-slate-900 flex items-center gap-2 mb-2">
               <Sparkles className="w-4 h-4 text-emerald-600" />
-              Catatan Evaluasi Klinis Dr. Predi:
+              Catatan Evaluasi Klinis Asisten Predi:
             </h4>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
               {isFormalMode ? (
                 <>
-                  Halo <strong>{profileData.nama || user?.username}</strong>. Berdasarkan data rekam medis yang Anda sampaikan, sistem PrediaBeat V2.0 telah mengalibrasi target nutrisi harian serta skor risiko klinis Anda sesuai pedoman PERKENI 2021. Profil Anda kini tersimpan aman dan menjadi acuan utama bagi Dr. Predi dalam menyusun rekomendasi menu maupun konsultasi harian Anda.
+                  Halo <strong>{profileData.nama || user?.username}</strong>. Berdasarkan data rekam medis yang Anda sampaikan, sistem PrediaBeat V2.0 telah mengalibrasi target nutrisi harian serta skor risiko klinis Anda sesuai pedoman PERKENI 2021. Profil Anda kini tersimpan aman dan menjadi acuan utama bagi Asisten Predi dalam menyusun rekomendasi menu maupun konsultasi harian Anda.
                 </>
               ) : (
                 <>
-                  Halo <strong>{profileData.nama || user?.username}</strong>! Berdasarkan data yang kamu berikan, sistem PrediaBeat V2.0 telah mengalibrasi target nutrisi harian kamu sesuai pedoman PERKENI 2021. Profil kamu kini tersimpan rapi dan menjadi pedoman utama bagi Dr. Predi dalam menyusun rekomendasi menu dan konsultasi gula darah harian kamu.
+                  Halo <strong>{profileData.nama || user?.username}</strong>! Berdasarkan data yang kamu berikan, sistem PrediaBeat V2.0 telah mengalibrasi target nutrisi harian kamu sesuai pedoman PERKENI 2021. Profil kamu kini tersimpan rapi dan menjadi pedoman utama bagi Asisten Predi dalam menyusun rekomendasi menu dan konsultasi gula darah harian kamu.
                 </>
               )}
             </p>
@@ -530,7 +530,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
         <div className="mb-3 sm:mb-4 bg-white/90 backdrop-blur-xl border border-emerald-100 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs flex-shrink-0">
-              <img src="/WajahMaskot2.png" alt="Dr. Predi" className="w-full h-full object-contain p-1" />
+              <img src="/WajahMaskot2.png" alt="Asisten Predi" className="w-full h-full object-contain p-1" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
@@ -542,7 +542,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                 </span>
               </div>
               <h2 className="text-sm sm:text-lg font-black text-slate-800 mt-0.5 leading-snug">
-                Wawancara Rekam Medis Bersama Dr. Predi
+                Wawancara Rekam Medis Bersama Asisten Predi
               </h2>
               <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">
                 Tahap Aktif: <strong className="text-emerald-700">{currentSection}</strong>
@@ -662,7 +662,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                   {msg.role === "assistant" ? (
                     <img
                       src="/WajahMaskot.png"
-                      alt="Dr. Predi"
+                      alt="Asisten Predi"
                       className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-50 border border-emerald-100 object-contain drop-shadow-xs flex-shrink-0 mt-0.5"
                     />
                   ) : (
@@ -698,14 +698,14 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                 <div className="flex gap-3 self-start items-center text-xs text-slate-400 font-medium">
                   <img
                     src="/WajahMaskot.png"
-                    alt="Dr. Predi"
+                    alt="Asisten Predi"
                     className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-100 object-contain"
                   />
                   <div className="bg-white border border-slate-100 px-4 py-2 rounded-2xl flex items-center gap-1.5 shadow-2xs">
                     <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce" />
                     <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce [animation-delay:0.2s]" />
                     <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce [animation-delay:0.4s]" />
-                    <span className="ml-1 text-slate-500 font-semibold text-[11px]">Dr. Predi sedang mencatat...</span>
+                    <span className="ml-1 text-slate-500 font-semibold text-[11px]">Asisten Predi sedang mencatat...</span>
                   </div>
                 </div>
               )}
@@ -872,7 +872,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder={
                     options.length > 0
-                      ? "Pilih opsi di atas, atau ketik jawaban / tanya Dr. Predi..."
+                      ? "Pilih opsi di atas, atau ketik jawaban / tanya Asisten Predi..."
                       : isOptional
                       ? "Ketik jawabanmu, atau ketik 'skip' jika belum tahu..."
                       : "Ketik jawabanmu di sini (contoh: 65, atau ketik bebas)..."

@@ -628,7 +628,7 @@ export default function AdminDashboardPage() {
                     }`}
                   >
                     <div className="flex items-center justify-between text-[10px] opacity-75 mb-1 font-bold uppercase">
-                      <span>{log.role === "user" ? "Pasien" : "Dr. Predi AI"}</span>
+                      <span>{log.role === "user" ? "Pasien" : "Asisten Predi AI"}</span>
                       <span>{log.created_at}</span>
                     </div>
                     <div className="whitespace-pre-wrap leading-relaxed">{log.content}</div>

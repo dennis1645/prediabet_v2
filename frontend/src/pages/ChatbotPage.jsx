@@ -59,9 +59,9 @@ export default function ChatbotPage() {
     return {
       role: "assistant",
       content: isFormal
-        ? `Halo ${name}! Selamat datang di ruang konsultasi PrediaBeat. 👋\n\nSaya **Dr. Predi**, konsultan nutrisi klinis pribadi Anda.\n\nBagaimana kondisi tubuh Anda hari ini? Apakah ada makanan tertentu yang ingin Anda evaluasi nilai gizinya, atau Anda membutuhkan rekomendasi menu sehat yang ramah gula darah sesuai prinsip 3J?`
-        : `Halo ${name}! Selamat datang di ruang konsultasi PrediaBeat. 👋\n\nSaya **Dr. Predi**, konsultan nutrisi klinis pribadi kamu.\n\nGimana kondisi tubuh kamu hari ini? Lagi pengen makan sesuatu yang hangat, segar, atau mau cek keamanan makanan favorit kamu? Cerita aja ya, nanti saya bantu hitungkan gizi & rekomendasi menu ramah gula darahnya!`,
-      source: "Dr. Predi Clinical AI",
+        ? `Halo ${name}! Selamat datang di ruang konsultasi PrediaBeat. 👋\n\nSaya **Asisten Predi**, konsultan nutrisi klinis pribadi Anda.\n\nBagaimana kondisi tubuh Anda hari ini? Apakah ada makanan tertentu yang ingin Anda evaluasi nilai gizinya, atau Anda membutuhkan rekomendasi menu sehat yang ramah gula darah sesuai prinsip 3J?`
+        : `Halo ${name}! Selamat datang di ruang konsultasi PrediaBeat. 👋\n\nSaya **Asisten Predi**, konsultan nutrisi klinis pribadi kamu.\n\nGimana kondisi tubuh kamu hari ini? Lagi pengen makan sesuatu yang hangat, segar, atau mau cek keamanan makanan favorit kamu? Cerita aja ya, nanti saya bantu hitungkan gizi & rekomendasi menu ramah gula darahnya!`,
+      source: "Asisten Predi Clinical AI",
       guardrail: "100% Bebas Alergen & Sesuai Pedoman PERKENI",
     };
   };
@@ -223,7 +223,7 @@ export default function ChatbotPage() {
   const handleClearAll = async () => {
     const confirm = await Swal.fire({
       title: "Bersihkan Semua Riwayat?",
-      text: "Seluruh daftar percakapan dengan Dr. Predi akan dihapus dari akun Anda.",
+      text: "Seluruh daftar percakapan dengan Asisten Predi akan dihapus dari akun Anda.",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#ef4444",
@@ -290,7 +290,7 @@ export default function ChatbotPage() {
         const fullResponse = res.response;
         const source = res.telemetry?.vllm_connected
           ? "vLLM Engine RTX 5070 Ti (Qwen 2.5 7B)"
-          : "Dr. Predi Hybrid GraphRAG";
+          : "Asisten Predi Hybrid GraphRAG";
         const guardrail = res.guardrail?.safety_message || "100% Bebas Alergen & Aman Secara Klinis";
         const telemetry = res.telemetry;
         const safe_foods = res.safe_foods_recommended || [];

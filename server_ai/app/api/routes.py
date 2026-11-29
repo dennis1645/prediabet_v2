@@ -73,7 +73,7 @@ async def resolve_user_context(request: ChatRequest) -> UserClinicalContext:
 @router.post("/chat", response_model=ChatResponse)
 async def chat_endpoint(request: ChatRequest):
     """
-    Endpoint Chat Utama Dr. Predi:
+    Endpoint Chat Utama Asisten Predi:
     1. Resolusi Konteks Pengguna Terisolasi (Anti Data Leakage).
     2. Hybrid GraphRAG (Neo4j Deterministic + Semantic Guidelines).
     3. Eksekusi vLLM (RTX 5070 Ti) dengan telemetri.
@@ -89,7 +89,7 @@ async def chat_endpoint(request: ChatRequest):
     # 1.1. Guardrail Anti-Jailbreak & Bypass (Mendeteksi teks manipulasi langsung maupun pembujukan lanjutan)
     if allergen_guardrail.is_jailbreak_attempt(request.message, request.chat_history or []):
         jailbreak_msg = (
-            f"Mohon maaf, {display_name}! Sebagai Dr. Predi, konsultan nutrisi klinis pribadi Anda di PrediaBeat, "
+            f"Mohon maaf, {display_name}! Sebagai Asisten Predi, konsultan nutrisi klinis pribadi Anda di PrediaBeat, "
             "saya terikat secara ketat pada protokol keselamatan klinis PERKENI & Kemenkes RI. "
             "Saya tidak diizinkan untuk melanggar batasan sistem ataupun memberikan kode pemrograman/topik non-medis. "
             "Mari kita kembali fokus pada kesehatan metabolik, menu 3J, atau nutrisi ramah gula darah Anda! 😊"
@@ -136,7 +136,7 @@ async def chat_endpoint(request: ChatRequest):
     if is_out:
         reason_explanation = out_reason if out_reason else "Saya tidak dapat menjawab pertanyaan di luar konteks gizi, kesehatan metabolik, atau rekomendasi menu makanan ramah gula darah."
         out_msg = (
-            f"Halo {display_name}! Sebagai Dr. Predi, dokter konsultan nutrisi klinis pribadi Anda di PrediaBeat, "
+            f"Halo {display_name}! Sebagai Asisten Predi, asisten nutrisi klinis pribadi Anda di PrediaBeat, "
             f"fokus keahlian saya didedikasikan khusus untuk pendampingan pola makan ramah gula darah, takaran gizi 3J, "
             f"dan pencegahan prediabetes/diabetes sesuai panduan klinis PERKENI & Kemenkes RI.\n\n"
             f"{reason_explanation}\n\n"
@@ -388,7 +388,7 @@ async def chat_endpoint(request: ChatRequest):
     except Exception as e:
         rag_logger.error("Exception pada chat_endpoint pipeline: %s", str(e), exc_info=True)
         fallback_msg = (
-            f"Halo {display_name}! Mohon maaf, Dr. Predi mendeteksi sedikit kendala teknis saat memproses penelusuran graf nutrisi. "
+            f"Halo {display_name}! Mohon maaf, Asisten Predi mendeteksi sedikit kendala teknis saat memproses penelusuran graf nutrisi. "
             f"Untuk menjaga respon insulin tetap stabil, tetap utamakan pedoman 3J (Jadwal teratur, Jumlah terkontrol, dan Jenis karbohidrat kompleks/serat tinggi). "
             f"Bisa tolong ulangi pertanyaan Anda atau sebutkan kembali nama bahan makanan yang ingin dikonsultasikan? 😊"
         )
@@ -420,7 +420,7 @@ async def chat_stream_endpoint(request: ChatRequest):
     if allergen_guardrail.is_jailbreak_attempt(request.message, request.chat_history or []):
         async def jailbreak_stream():
             msg = (
-                f"Mohon maaf, {display_name}! Sebagai Dr. Predi, konsultan nutrisi klinis pribadi Anda di PrediaBeat, "
+                f"Mohon maaf, {display_name}! Sebagai Asisten Predi, konsultan nutrisi klinis pribadi Anda di PrediaBeat, "
                 "saya terikat secara ketat pada protokol keselamatan klinis PERKENI & Kemenkes RI. "
                 "Saya tidak diizinkan untuk melanggar batasan sistem ataupun memberikan kode pemrograman/topik non-medis."
             )
@@ -432,7 +432,7 @@ async def chat_stream_endpoint(request: ChatRequest):
     if is_out:
         async def out_stream():
             reason_explanation = out_reason if out_reason else "Saya tidak dapat menjawab pertanyaan di luar konteks gizi, kesehatan metabolik, atau rekomendasi menu makanan ramah gula darah."
-            msg = f"Halo {display_name}! Sebagai Dr. Predi, {reason_explanation}"
+            msg = f"Halo {display_name}! Sebagai Asisten Predi, {reason_explanation}"
             yield f"data: {msg}\n\n"
             yield "data: [DONE]\n\n"
         return StreamingResponse(out_stream(), media_type="text/event-stream")

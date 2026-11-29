@@ -75,8 +75,8 @@ export default function RegisterPage() {
       await showSuccessAlert(
         "Pendaftaran Berhasil!",
         usiaNum >= 30
-          ? "Akun Anda telah dibuat. Mari mulai sesi wawancara rekam medis awal bersama Dr. Predi."
-          : "Akun kamu berhasil dibuat! Yuk mulai obrolan santai bareng Dr. Predi untuk menyusun profil kesehatan kamu."
+          ? "Akun Anda telah dibuat. Mari mulai sesi wawancara rekam medis awal bersama Asisten Predi."
+          : "Akun kamu berhasil dibuat! Yuk mulai obrolan santai bareng Asisten Predi untuk menyusun profil kesehatan kamu."
       );
 
       navigate("/chatbot");

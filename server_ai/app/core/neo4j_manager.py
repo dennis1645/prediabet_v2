@@ -903,6 +903,56 @@ class Neo4jClinicalGraphManager:
                     if search_terms:
                         break
 
+            # 2.5. Pencarian langsung ke seluruh 6.249+ item dataset (agar makanan seperti 'martabak india', 'yangko', 'gendar goreng' selalu ketemu!)
+            if not search_terms:
+                stop_q = {
+                    "berapa", "kalori", "makro", "protein", "karbo", "karbohidrat", "lemak", "gula", "serat",
+                    "gizi", "nilai", "kandungan", "nutrisi", "dari", "pada", "dalam", "untuk", "buat",
+                    "apakah", "boleh", "bisa", "aman", "sehat", "makan", "dimakan", "konsumsi", "saya", "aku",
+                    "kamu", "anda", "yang", "dan", "atau", "ini", "itu", "ada", "ngga", "tidak", "gak", "kah",
+                    "cek", "info", "tolong", "dong", "ya", "nih", "sih", "tentang", "seputar", "menu", "makanan"
+                }
+                tokens_q = [t for t in re.findall(r"[a-zA-Z0-9]+", q) if len(t) >= 3 and t not in stop_q and t not in negated_terms]
+                if tokens_q:
+                    phrase_q = " ".join(tokens_q)
+                    best_direct = None
+                    best_score = (9999, 9999)
+                    for f in foods:
+                        fn = (f.get("nama") or "").lower().strip()
+                        if not fn:
+                            continue
+                        if fn == phrase_q:
+                            score = (0, len(fn))
+                        elif len(phrase_q) >= 4 and re.search(rf"\b{re.escape(phrase_q)}\b", fn):
+                            score = (1, len(fn))
+                        elif all(re.search(rf"\b{re.escape(t)}\b", fn) for t in tokens_q):
+                            score = (2, len(fn))
+                        elif len(tokens_q) >= 2 and sum(1 for t in tokens_q if re.search(rf"\b{re.escape(t)}\b", fn)) >= 2:
+                            matched_cnt = sum(1 for t in tokens_q if re.search(rf"\b{re.escape(t)}\b", fn))
+                            score = (3 + (len(tokens_q) - matched_cnt), len(fn))
+                        else:
+                            continue
+                        if score < best_score:
+                            best_score = score
+                            best_direct = f
+                    if best_direct:
+                        fn_disp = best_direct.get("nama", "")
+                        return {
+                            "nama": fn_disp,
+                            "nama_makanan": fn_disp,
+                            "kalori": best_direct.get("kalori", 0),
+                            "karbohidrat": best_direct.get("karbohidrat", 0),
+                            "protein": best_direct.get("protein", 0),
+                            "lemak": best_direct.get("lemak", 0),
+                            "serat": best_direct.get("serat", 0),
+                            "gula": best_direct.get("gula", 0),
+                            "sodium_mg": best_direct.get("sodium_mg", 0),
+                            "gi": best_direct.get("gi"),
+                            "kategori": best_direct.get("kategori", "Bahan Makanan"),
+                            "cara_olah": best_direct.get("cara_olah", "Kukus/Rebus"),
+                            "gambar": resolve_food_image(fn_disp),
+                        }
+
         if not search_terms:
             return None
 

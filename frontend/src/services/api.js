@@ -141,7 +141,7 @@ export const api = {
       method: "POST",
     }),
 
-  // AI Chatbot Dr. Predi (Protected with JWT, Isolated Medical Context & Multi-Session)
+  // AI Chatbot Asisten Predi (Protected with JWT, Isolated Medical Context & Multi-Session)
   sendChatMessage: (message, sessionId, lastSuggestedRecipe) =>
     request("/ai/chat", {
       method: "POST",
