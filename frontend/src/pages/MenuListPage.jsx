@@ -291,7 +291,9 @@ export default function MenuListPage() {
                     src={food.gambar || resolveMenuImage(food.nama, food.kategori)}
                     alt={food.nama}
                     loading="lazy"
+                    referrerPolicy="no-referrer"
                     onError={(e) => {
+                      e.currentTarget.onerror = null;
                       e.currentTarget.src = "/food-images/salad-sayur.jpg";
                     }}
                     className="w-full h-full object-cover"

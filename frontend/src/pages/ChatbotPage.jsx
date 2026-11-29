@@ -692,6 +692,7 @@ export default function ChatbotPage() {
                                   <img
                                     src={msg.food_card.gambar || "/food-images/sayur-bening.jpg"}
                                     alt={msg.food_card.nama_makanan}
+                                    referrerPolicy="no-referrer"
                                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                     onError={(e) => {
                                       e.currentTarget.onerror = null;
@@ -1040,6 +1041,7 @@ export default function ChatbotPage() {
                 <img
                   src={selectedFoodForLog.gambar || "/food-images/sayur-bening.jpg"}
                   alt={selectedFoodForLog.nama_makanan}
+                  referrerPolicy="no-referrer"
                   className="w-14 h-14 rounded-xl object-cover border border-emerald-200"
                   onError={(e) => {
                     e.currentTarget.onerror = null;

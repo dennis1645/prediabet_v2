@@ -1,5 +1,6 @@
 import os
 import csv
+import json
 import re
 from typing import List, Dict, Any, Optional
 from app.config import settings
@@ -132,15 +133,47 @@ CURATED_FOOD_IMAGES = {
     "nasi rawon": "/food-images/rawon.jpg",
 }
 
+_EXCEL_FOOD_IMAGES: Dict[str, str] = {}
+_EXCEL_FOOD_KEYS: List[str] = []
+
+
+def _load_excel_food_images() -> None:
+    global _EXCEL_FOOD_IMAGES, _EXCEL_FOOD_KEYS
+    if _EXCEL_FOOD_IMAGES:
+        return
+    json_path = os.path.join(settings.KNOWLEDGE_BASE_DIR, "neo4j", "food_image_links.json")
+    if os.path.exists(json_path):
+        try:
+            with open(json_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            by_name = data.get("by_name") or {}
+            if isinstance(by_name, dict):
+                _EXCEL_FOOD_IMAGES = {str(k).lower().strip(): str(v).strip() for k, v in by_name.items() if v}
+                _EXCEL_FOOD_KEYS = sorted(
+                    [k for k in _EXCEL_FOOD_IMAGES.keys() if len(k) >= 4],
+                    key=len,
+                    reverse=True
+                )
+        except Exception as e:
+            neo4j_logger.warning("Gagal memuat food_image_links.json: %s", e)
+
+
 def resolve_food_image(food_name: str) -> str:
     """
     Mengembalikan URL gambar HD terbaik untuk makanan tertentu.
-    Menggunakan regex word-boundary dan pengurutan panjang frasa agar kata pendek
-    seperti 'ayam' TIDAK memicu hidangan 'bayam' atau 'sayur bening'!
+    Prioritas 1: Link gambar resmi dari food_items_dengan_link_gambar.xlsx (792+ item).
+    Prioritas 2: CURATED_FOOD_IMAGES & fallback kategori dengan regex word-boundary.
     """
     fn = (food_name or "").lower().strip()
     if not fn:
         return "/food-images/sayur-bening.jpg"
+
+    _load_excel_food_images()
+    if fn in _EXCEL_FOOD_IMAGES:
+        return _EXCEL_FOOD_IMAGES[fn]
+    for k in _EXCEL_FOOD_KEYS:
+        if k in fn and re.search(rf"\b{re.escape(k)}\b", fn, re.IGNORECASE):
+            return _EXCEL_FOOD_IMAGES[k]
 
     # 1. Cari kecocokan kata kunci dengan urutan dari frasa terpanjang
     sorted_keys = sorted(CURATED_FOOD_IMAGES.keys(), key=len, reverse=True)

@@ -36,6 +36,39 @@ class ReferenceService {
       return;
     }
 
+    let imgById = {};
+    let imgByName = {};
+    let imgSortedKeys = [];
+    const imgMapPath = path.join(DATA_DIR, "food/food_image_links.json");
+    if (fs.existsSync(imgMapPath)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(imgMapPath, "utf-8"));
+        imgById = parsed.by_id || {};
+        imgByName = parsed.by_name || {};
+        imgSortedKeys = Object.keys(imgByName)
+          .filter((k) => k.length >= 4)
+          .sort((a, b) => b.length - a.length);
+      } catch (e) {
+        console.warn("Could not load food_image_links.json:", e.message);
+      }
+    }
+
+    const resolveExcelImg = (kode, nama) => {
+      if (kode && imgById[kode]) return imgById[kode];
+      const lower = (nama || "").toLowerCase().trim();
+      if (!lower) return null;
+      if (imgByName[lower]) return imgByName[lower];
+      for (const k of imgSortedKeys) {
+        if (lower.includes(k)) {
+          const idx = lower.indexOf(k);
+          const beforeOk = idx === 0 || !/[a-z0-9]/.test(lower[idx - 1]);
+          const afterOk = idx + k.length === lower.length || !/[a-z0-9]/.test(lower[idx + k.length]);
+          if (beforeOk && afterOk) return imgByName[k];
+        }
+      }
+      return null;
+    };
+
     const content = fs.readFileSync(filePath, "utf-8");
     const lines = content.split("\n");
     if (lines.length < 2) return;
@@ -77,7 +110,7 @@ class ReferenceService {
         tingkat_proses: row.tingkat_proses || "Alami",
         slot_meal_plan: row.slot_meal_plan || "",
         porsi_gram: parseNum(row.gram_porsi) || 100,
-        gambar: row.gambar || null,
+        gambar: resolveExcelImg(row.kode, row.nama_makanan) || row.gambar || null,
         kalori: parseNum(row.kalori_kkal),
         karbo: parseNum(row.karbohidrat_g),
         protein: parseNum(row.protein_g),
