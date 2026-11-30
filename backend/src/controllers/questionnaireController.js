@@ -70,7 +70,7 @@ export function submitQuestionnaire(req, res) {
     // 2. Generate Rencana Meal Plan 3J Harian Berdasarkan Profil & Pantangan
     const allergies = extractAllergies(profil);
 
-    const mealPlan = generateDailyMealPlan(analysis.target_kalori, allergies, analysis.active_diet);
+    const mealPlan = generateDailyMealPlan(analysis.target_kalori, allergies, analysis.active_diet, profil.meal_frequency || "", { profile: profil });
     analysis.meal_plan = mealPlan;
 
     const now = new Date().toISOString();

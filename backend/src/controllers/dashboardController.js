@@ -35,7 +35,8 @@ export function getDashboard(req, res) {
         analysis.target_kalori || 1850,
         allergies,
         analysis.active_diet || "",
-        profile.meal_frequency || ""
+        profile.meal_frequency || "",
+        { profile }
       );
 
       const now = new Date().toISOString();
@@ -188,7 +189,8 @@ export function regenerateMealPlan(req, res) {
       analysis.target_kalori || 1850,
       allergies,
       analysis.active_diet || "",
-      profile.meal_frequency || ""
+      profile.meal_frequency || "",
+      { profile }
     );
 
     analysis.meal_plan = newMealPlan;
@@ -257,7 +259,8 @@ export function updateMealFrequency(req, res) {
       analysis.target_kalori || 1850,
       allergies,
       analysis.active_diet || "",
-      option.id
+      option.id,
+      { profile }
     );
 
     const now = new Date().toISOString();

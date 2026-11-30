@@ -178,52 +178,130 @@ export function resolveMealFrequencyConfig(mealFrequency = "", activeDiet = "") 
   return { id: "normal_3j", ...presetMap.normal_3j };
 }
 
-export function generateDailyMealPlan(targetKalori = 1850, allergies = [], activeDiet = "", mealFrequency = "") {
+export function extractComorbidities(profileOrList = {}) {
+  const raw = Array.isArray(profileOrList) || typeof profileOrList === "string"
+    ? profileOrList
+    : (profileOrList?.komorbiditas ?? profileOrList?.riwayat_kondisi_kesehatan ?? []);
+  const list = Array.isArray(raw) ? raw : String(raw || "").split(",");
+  return Array.from(
+    new Set(
+      list
+        .map((s) => String(s || "").toLowerCase().trim())
+        .filter((s) => s && !["tidak ada", "none", "-", "skip", "tdl"].includes(s))
+    )
+  );
+}
+
+const COMORBIDITY_AVOID_KEYWORDS = {
+  asam_urat: ["kacang", "almond", "gado-gado", "bayam", "jamur"],
+  hipertensi: ["bacem", "soto", "rujak", "sambal", "gado-gado"],
+  kolesterol: ["omelet", "telur"],
+  maag: ["sambal", "rujak", "jeruk nipis", "pedas"],
+};
+
+export function isComorbidityFriendly(foodName = "", comorbidities = []) {
+  const lower = String(foodName || "").toLowerCase();
+  if (!lower || !Array.isArray(comorbidities) || comorbidities.length === 0) return true;
+
+  for (const c of comorbidities) {
+    if ((c.includes("asam urat") || c.includes("gout")) && COMORBIDITY_AVOID_KEYWORDS.asam_urat.some((k) => lower.includes(k))) {
+      return false;
+    }
+    if ((c.includes("hipertensi") || c.includes("darah tinggi")) && COMORBIDITY_AVOID_KEYWORDS.hipertensi.some((k) => lower.includes(k))) {
+      return false;
+    }
+    if ((c.includes("kolesterol") || c.includes("dislipidemia")) && COMORBIDITY_AVOID_KEYWORDS.kolesterol.some((k) => lower.includes(k))) {
+      return false;
+    }
+    if ((c.includes("maag") || c.includes("gerd") || c.includes("lambung")) && COMORBIDITY_AVOID_KEYWORDS.maag.some((k) => lower.includes(k))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function formatScaledPortion(porsiStr = "", scale = 1) {
+  if (!porsiStr || scale === 1) return porsiStr;
+  const match = String(porsiStr).trim().match(/^(\d+(?:\.\d+)?)\s+(.+?)(?:\s*\((\d+)\s*(g|gr|gram|ml)\))?$/i);
+  if (match) {
+    const qty = Math.round(parseFloat(match[1]) * scale * 100) / 100;
+    const unit = match[2].trim();
+    if (match[3]) {
+      const grams = Math.round(parseInt(match[3], 10) * scale);
+      return `${qty} ${unit} (${grams}${match[4]})`;
+    }
+    return `${qty} ${unit}`;
+  }
+  return `${scale}x (${porsiStr})`;
+}
+
+function scaleItemByFactor(item, scale = 1) {
+  if (!item || scale === 1) return { ...item };
+  return {
+    ...item,
+    kalori: Math.round((item.kalori || 0) * scale),
+    karbo: Math.round((item.karbo || 0) * scale * 10) / 10,
+    protein: Math.round((item.protein || 0) * scale * 10) / 10,
+    lemak: Math.round((item.lemak || 0) * scale * 10) / 10,
+    porsi: formatScaledPortion(item.porsi, scale),
+  };
+}
+
+export function generateDailyMealPlan(
+  targetKalori = 1850,
+  allergies = [],
+  activeDiet = "",
+  mealFrequency = "",
+  options = {}
+) {
   const dietKey = activeDiet && ["mediterania", "rendah_karbo", "dash", "intermittent_fasting"].includes(activeDiet)
     ? activeDiet
     : "standar";
 
+  const comorbidities = extractComorbidities(options?.komorbiditas ?? options?.profile ?? []);
   const freqCfg = resolveMealFrequencyConfig(mealFrequency, dietKey);
   const { mainMeals, snacks } = freqCfg;
+  const usedNames = new Set();
+
+  const applyDietAndComorbidityFilter = (list, minRequired = 1) => {
+    let prioritized = list;
+    if (dietKey === "rendah_karbo") {
+      const lowCarbOnly = list.filter((item) => item.tags?.includes("rendah_karbo") || (item.karbo || 0) <= 18);
+      if (lowCarbOnly.length >= minRequired) prioritized = lowCarbOnly;
+    } else if (dietKey !== "standar" && dietKey !== "intermittent_fasting") {
+      const tagged = list.filter((item) => item.tags?.includes(dietKey));
+      if (tagged.length >= minRequired) prioritized = tagged;
+    }
+
+    if (comorbidities.length > 0) {
+      const comorbSafe = prioritized.filter((item) => isComorbidityFriendly(item.nama, comorbidities));
+      if (comorbSafe.length >= minRequired) prioritized = comorbSafe;
+    }
+
+    const fresh = prioritized.filter((item) => !usedNames.has(item.nama.toLowerCase()));
+    return fresh.length >= minRequired ? fresh : prioritized;
+  };
 
   const pickByDiet = (arr, count) => {
     const safeItems = arr.filter((item) => !containsAllergen(item.nama, allergies));
-
-    let prioritized = safeItems;
-    if (dietKey === "rendah_karbo") {
-      // Hindari item berkarbohidrat tinggi jika ada alternatif rendah karbo
-      const lowCarbOnly = safeItems.filter((item) => item.tags?.includes("rendah_karbo") || (item.karbo || 0) <= 18);
-      if (lowCarbOnly.length >= count) {
-        prioritized = lowCarbOnly;
-      }
-    } else if (dietKey !== "standar" && dietKey !== "intermittent_fasting") {
-      const tagged = safeItems.filter((item) => item.tags?.includes(dietKey));
-      if (tagged.length >= count) {
-        prioritized = tagged;
-      }
-    }
-
-    const shuffled = [...prioritized].sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, count);
+    const pool = applyDietAndComorbidityFilter(safeItems, count);
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    const picked = shuffled.slice(0, count).map((item) => ({ ...item }));
+    picked.forEach((item) => usedNames.add(item.nama.toLowerCase()));
+    return picked;
   };
 
-  const pickBalancedMainMeal = (arr, isLunch = true) => {
+  const pickBalancedMainMeal = (arr) => {
     const safeItems = arr.filter((item) => !containsAllergen(item.nama, allergies));
-    const filterDiet = (list) => {
-      if (dietKey === "rendah_karbo") {
-        const lowCarb = list.filter((item) => item.tags?.includes("rendah_karbo") || (item.karbo || 0) <= 18);
-        return lowCarb.length > 0 ? lowCarb : list;
-      }
-      if (dietKey !== "standar" && dietKey !== "intermittent_fasting") {
-        const tagged = list.filter((item) => item.tags?.includes(dietKey));
-        return tagged.length > 0 ? tagged : list;
-      }
-      return list;
-    };
 
-    const pickOne = (catList, fallbackList) => {
-      const pool = filterDiet(catList.length > 0 ? catList : fallbackList);
-      return pool[Math.floor(Math.random() * pool.length)];
+    const pickOne = (catList, fallbackList, alreadyPicked = []) => {
+      const base = catList.length > 0 ? catList : fallbackList;
+      const filtered = applyDietAndComorbidityFilter(base, 1).filter(
+        (it) => !alreadyPicked.some((p) => p.nama === it.nama)
+      );
+      const pool = filtered.length > 0 ? filtered : base;
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      return chosen ? { ...chosen } : null;
     };
 
     const karboPool = safeItems.filter((i) => i.kategori === "Karbo");
@@ -232,20 +310,26 @@ export function generateDailyMealPlan(targetKalori = 1850, allergies = [], activ
 
     const picked = [];
     if (dietKey !== "rendah_karbo" && karboPool.length > 0) {
-      picked.push(pickOne(karboPool, safeItems));
+      const item = pickOne(karboPool, safeItems, picked);
+      if (item) picked.push(item);
     }
     if (laukPool.length > 0) {
-      picked.push(pickOne(laukPool, safeItems));
+      const item = pickOne(laukPool, safeItems, picked);
+      if (item) picked.push(item);
     }
     if (sayurPool.length > 0) {
-      picked.push(pickOne(sayurPool, safeItems));
+      const item = pickOne(sayurPool, safeItems, picked);
+      if (item) picked.push(item);
     }
-    // Lengkapi hingga 3 item jika masih kurang (misal rendah_karbo skip karbo tinggi)
     while (picked.length < 3 && safeItems.length > picked.length) {
-      const remaining = filterDiet(safeItems).filter((it) => !picked.some((p) => p.nama === it.nama));
+      const remaining = applyDietAndComorbidityFilter(safeItems, 1).filter(
+        (it) => !picked.some((p) => p.nama === it.nama)
+      );
       if (remaining.length === 0) break;
-      picked.push(remaining[Math.floor(Math.random() * remaining.length)]);
+      const extra = remaining[Math.floor(Math.random() * remaining.length)];
+      if (extra) picked.push({ ...extra });
     }
+    picked.forEach((item) => usedNames.add(item.nama.toLowerCase()));
     return picked.filter(Boolean);
   };
 
@@ -304,8 +388,30 @@ export function generateDailyMealPlan(targetKalori = 1850, allergies = [], activ
 
   const slots = combinedSlots;
 
-  // Recalculate total calories per slot
+  // Auto-scale porsi item secara proporsional agar total kalori slot mendekati target_kalori_slot
+  let runningDailyKarbo = slots.reduce(
+    (sum, s) => sum + s.items.reduce((acc, it) => acc + (it.karbo || 0), 0),
+    0
+  );
+
   for (const slot of slots) {
+    const rawTotal = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
+    if (rawTotal > 0 && slot.target_kalori_slot > 0) {
+      const rawRatio = slot.target_kalori_slot / rawTotal;
+      const scale = Math.max(0.75, Math.min(1.75, Math.round(rawRatio * 4) / 4));
+      if (scale !== 1) {
+        slot.items = slot.items.map((item) => {
+          const isHighCarbBlocked =
+            dietKey === "rendah_karbo" &&
+            scale > 1 &&
+            (item.kategori === "Karbo" || runningDailyKarbo + (item.karbo || 0) * (scale - 1) > 125);
+          if (isHighCarbBlocked) return item;
+          const scaled = scaleItemByFactor(item, scale);
+          runningDailyKarbo += (scaled.karbo || 0) - (item.karbo || 0);
+          return scaled;
+        });
+      }
+    }
     slot.total_kalori_slot = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
   }
 
