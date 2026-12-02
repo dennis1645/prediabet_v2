@@ -661,8 +661,10 @@ export default function ProgressTrackerPage() {
                       </p>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                         <div>
-                          <label className="block text-[10px] font-black text-stone-500 uppercase mb-1">Waktu</label>
+                          <label htmlFor="journal-food-meal" className="block text-[10px] font-black text-stone-500 uppercase mb-1">Waktu</label>
                           <select
+                            id="journal-food-meal"
+                            name="foodMeal"
                             value={inputFoodMeal}
                             onChange={(e) => setInputFoodMeal(e.target.value)}
                             className="w-full px-2.5 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-800"
@@ -675,8 +677,10 @@ export default function ProgressTrackerPage() {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-[10px] font-black text-stone-500 uppercase mb-1">Jam (WIB)</label>
+                          <label htmlFor="journal-food-time" className="block text-[10px] font-black text-stone-500 uppercase mb-1">Jam (WIB)</label>
                           <input
+                            id="journal-food-time"
+                            name="foodTime"
                             type="time"
                             value={inputFoodTime}
                             onChange={(e) => setInputFoodTime(e.target.value)}
@@ -684,8 +688,10 @@ export default function ProgressTrackerPage() {
                           />
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                          <label className="block text-[10px] font-black text-stone-500 uppercase mb-1">Kalori (Auto)</label>
+                          <label htmlFor="journal-food-cal" className="block text-[10px] font-black text-stone-500 uppercase mb-1">Kalori (Auto)</label>
                           <input
+                            id="journal-food-cal"
+                            name="foodCal"
                             type="number"
                             value={inputFoodCal}
                             onChange={(e) => setInputFoodCal(e.target.value)}
@@ -700,6 +706,9 @@ export default function ProgressTrackerPage() {
                           <div className="relative flex-1">
                             <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                             <input
+                              id="journal-food-name"
+                              name="foodName"
+                              aria-label="Ketik nama makanan"
                               type="text"
                               value={inputFoodName}
                               onChange={(e) => handleFoodNameChange(e.target.value)}
@@ -746,6 +755,9 @@ export default function ProgressTrackerPage() {
                       </p>
                       <div className="grid grid-cols-3 gap-2">
                         <select
+                          id="journal-activity-name"
+                          name="activityName"
+                          aria-label="Pilih jenis aktivitas fisik"
                           value={inputActivityName}
                           onChange={(e) => setInputActivityName(e.target.value)}
                           className="col-span-2 px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-bold text-stone-800"
@@ -757,6 +769,9 @@ export default function ProgressTrackerPage() {
                           <option value="Latihan Kekuatan Otot">Latihan Beban</option>
                         </select>
                         <input
+                          id="journal-activity-duration"
+                          name="activityDuration"
+                          aria-label="Durasi olahraga dalam menit"
                           type="number"
                           min="5"
                           max="180"

@@ -213,7 +213,17 @@ class ClinicalAllergenGuardrail:
                 "Adakah menu sehat atau informasi nutrisi yang ingin Anda konsultasikan hari ini? 😊"
             )
 
-        return raw_text
+        # Bersihkan kalimat klise robotik AI jika masih muncul di output LLM
+        cliche_patterns = [
+            r"\s*Bagaimana informasi ini membantu (?:Anda|kamu)[^.?!]*[.?!]?",
+            r"\s*Apakah ada hal lain yang ingin (?:Anda|kamu) tanyakan[^.?!]*[.?!]?",
+            r"\s*Apakah ada hal lain yang bisa saya bantu[^.?!]*[.?!]?",
+            r"\s*Semoga hari (?:Anda|kamu) menyenangkan!?\.?",
+        ]
+        cleaned = raw_text
+        for cpat in cliche_patterns:
+            cleaned = re.sub(cpat, "", cleaned, flags=re.IGNORECASE)
+        return cleaned.strip()
 
     def is_out_of_scope(self, query: str) -> Tuple[bool, Optional[str]]:
         """

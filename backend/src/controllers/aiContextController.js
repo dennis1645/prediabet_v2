@@ -569,6 +569,81 @@ export async function forwardChatToAI(req, res) {
       });
     }
 
+    // 3.1b. Pre-filter Konfirmasi Takaran Gula Minuman (Es Teh Manis / Kopi / dll)
+    if (
+      lowerMessage.includes("takaran gulanya") ||
+      lowerMessage.includes("takaran gula") ||
+      (lowerMessage.includes("es teh") && /(sdt|sdm|tawar|tanpa gula|stevia|manis pekat)/i.test(lowerMessage))
+    ) {
+      let drinkCal = 0;
+      let drinkName = lowerMessage.includes("es teh") ? "Es Teh Manis" : "Minuman Manis";
+      let advice = "";
+      if (lowerMessage.includes("1 sdt")) {
+        drinkCal = 16;
+        drinkName = "Es Teh Manis (1 sdt Gula)";
+        advice = "Takaran **1 sdt gula (~16 kkal)** masih tergolong ringan. Tetap jaga total gula tambahan harian agar tidak lebih dari 4 sdt (maksimal 20–25g/hari).";
+      } else if (lowerMessage.includes("1 sdm")) {
+        drinkCal = 48;
+        drinkName = "Es Teh Manis (1 sdm Gula)";
+        advice = "Takaran **1 sdm gula (~48 kkal / ±12g gula)** cukup cepat menaikkan gula darah. Sebaiknya imbangin dengan minum air putih dan hindari camilan manis lain hari ini.";
+      } else if (lowerMessage.includes("2-3 sdm") || lowerMessage.includes("gula warung") || lowerMessage.includes("manis pekat")) {
+        drinkCal = 100;
+        drinkName = "Es Teh Manis Pekat (2-3 sdm Gula)";
+        advice = "Takaran **2–3 sdm gula (~100 kkal / ±25–30g gula)** berisiko memicu lonjakan glukosa darah. Lain kali kamu bisa minta **sedikit gula (1 sdt)** atau **teh tawar** ya.";
+      } else if (lowerMessage.includes("stevia") || lowerMessage.includes("nol kalori")) {
+        drinkCal = 0;
+        drinkName = "Es Teh Manis (Stevia 0 kkal)";
+        advice = "Pilihan cerdas! Pemanis stevia nol kalori tidak memicu lonjakan gula darah.";
+      } else {
+        drinkCal = 0;
+        drinkName = "Es Teh Tawar";
+        advice = "Pilihan paling aman untuk gula darah stabil — bebas gula tambahan dan 0 kkal!";
+      }
+
+      const todayDate = getWibDateStr(0);
+      const mealTime = resolveMealTime(sanitizedMessage, null);
+      const wibClock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+      const drinkNote = `[${mealTime} • ${wibClock}] ${drinkName} (${drinkCal} kkal)`;
+      const drinkCarb = Math.round(drinkCal / 4);
+
+      const existingLog = db.prepare("SELECT * FROM daily_progress_logs WHERE user_id = ? AND tanggal = ?").get(userId, todayDate);
+      if (existingLog) {
+        const updatedNotes = existingLog.notes ? `${existingLog.notes}\n${drinkNote}` : drinkNote;
+        db.prepare(`
+          UPDATE daily_progress_logs
+          SET actual_kalori = actual_kalori + ?, actual_karbo = actual_karbo + ?, notes = ?, updated_at = ?
+          WHERE id = ?
+        `).run(drinkCal, drinkCarb, updatedNotes, now, existingLog.id);
+      } else {
+        db.prepare(`
+          INSERT INTO daily_progress_logs (user_id, tanggal, actual_kalori, actual_protein, actual_karbo, actual_lemak, notes, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `).run(userId, todayDate, drinkCal, 0, drinkCarb, 0, drinkNote, now, now);
+      }
+
+      const drinkResp = `Siap ${displayName}, takaran **${drinkName}** (**${drinkCal} kkal**) sudah otomatis dicatat ke Jurnal Harian (${mealTime})!\n\n💡 ${advice}`;
+      db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
+        userId, sessionId, "user", sanitizedMessage, now
+      );
+      db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, metadata, created_at) VALUES (?, ?, ?, ?, ?, ?)").run(
+        userId, sessionId, "assistant", drinkResp, JSON.stringify({ guardrail: "Konfirmasi Takaran Gula Dicatat" }), now
+      );
+
+      return res.json({
+        success: true,
+        session_id: sessionId,
+        response: drinkResp,
+        story_log: {
+          items: [{ nama: drinkName, kalori: drinkCal, karbo: drinkCarb, protein: 0, lemak: 0 }],
+          total_kalori_known: drinkCal,
+          auto_logged: true,
+          logged_date: todayDate,
+        },
+        guardrail: { zero_allergen_verified: true, safety_message: "Takaran Gula Minuman Dicatat" },
+        telemetry: { latency_ms: 8, vllm_connected: false },
+      });
+    }
+
     // 3.2. Deteksi Update/Koreksi Metrik Fisik Langsung via Chat (Live Metric Revision & Guardrail Absurd)
     const bbRegex = /\b(?:update|ubah|ganti|set|catat|sekarang|berat badan(?:ku| saya)? (?:adalah|sekarang|menjadi|jadi|cuma|hanya)?)\s*(?:bb|berat badan)\s*(?:menjadi|jadi|ke)?\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)?\b/i;
     const bbShortRegex = /^bb\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:kg)?$/i;

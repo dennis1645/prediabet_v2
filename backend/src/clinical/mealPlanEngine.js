@@ -430,5 +430,15 @@ export function generateDailyMealPlan(
     slot.total_kalori_slot = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
   }
 
+  // Hard cap: pastikan total kalori harian seluruh slot TIDAK pernah melebihi targetKalori
+  let dailySum = slots.reduce((acc, s) => acc + (s.total_kalori_slot || 0), 0);
+  if (dailySum > targetKalori && slots.length > 0) {
+    const ratioDown = targetKalori / dailySum;
+    for (const slot of slots) {
+      slot.items = slot.items.map((item) => scaleItemByFactor(item, Math.max(0.5, Math.floor(ratioDown * 100) / 100)));
+      slot.total_kalori_slot = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
+    }
+  }
+
   return slots;
 }

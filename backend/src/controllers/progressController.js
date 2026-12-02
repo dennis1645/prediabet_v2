@@ -54,8 +54,13 @@ export function saveDailyLog(req, res) {
       notes,
     } = req.body;
 
-    const targetDate = tanggal || new Date().toISOString().split("T")[0];
+    const wibToday = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+    const targetDate = tanggal || wibToday;
     const now = new Date().toISOString();
+
+    const existing = db
+      .prepare("SELECT * FROM daily_progress_logs WHERE user_id = ? AND tanggal = ?")
+      .get(req.user.id, targetDate);
 
     const profileRow = db.prepare("SELECT analysis_result FROM profiles WHERE user_id = ?").get(req.user.id);
     let analysis = {};
@@ -65,8 +70,38 @@ export function saveDailyLog(req, res) {
 
     const tdee = analysis.tdee || 2150;
     const targetKalori = analysis.target_kalori || 1850;
-    const caloriesOut = tdee + (parseFloat(activity_calories) || 0);
-    const deficitCalories = caloriesOut - (parseFloat(actual_kalori) || targetKalori);
+
+    // Pertahankan data makanan/metrik yang sudah ada jika payload tidak mengirimkannya (misal saat simpan olahraga saja)
+    const nextWeight = weight_kg !== undefined ? weight_kg : (existing?.weight_kg ?? null);
+    const nextWaist = waist_cm !== undefined ? waist_cm : (existing?.waist_cm ?? null);
+    const nextActualKalori = actual_kalori !== undefined ? (parseFloat(actual_kalori) || 0) : (existing?.actual_kalori || 0);
+    const nextActualKarbo = actual_karbo !== undefined ? (parseFloat(actual_karbo) || 0) : (existing?.actual_karbo || 0);
+    const nextActualProtein = actual_protein !== undefined ? (parseFloat(actual_protein) || 0) : (existing?.actual_protein || 0);
+    const nextActualLemak = actual_lemak !== undefined ? (parseFloat(actual_lemak) || 0) : (existing?.actual_lemak || 0);
+    const nextAdherence = meal_plan_adherence_percent !== undefined ? (parseFloat(meal_plan_adherence_percent) || 0) : (existing?.meal_plan_adherence_percent || 0);
+
+    const nextActivityName =
+      activity_name !== undefined
+        ? (existing?.activity_name && !existing.activity_name.includes(activity_name)
+            ? `${existing.activity_name}, ${activity_name}`
+            : activity_name)
+        : (existing?.activity_name ?? null);
+    const nextDuration =
+      duration_minutes !== undefined
+        ? (existing?.duration_minutes || 0) + (parseInt(duration_minutes, 10) || 0)
+        : (existing?.duration_minutes || 0);
+    const nextActivityCalories =
+      activity_calories !== undefined
+        ? (existing?.activity_calories || 0) + (parseFloat(activity_calories) || 0)
+        : (existing?.activity_calories || 0);
+
+    const nextFastingGlucose = fasting_glucose !== undefined ? fasting_glucose : (existing?.fasting_glucose ?? null);
+    const nextSleepHours = sleep_hours !== undefined ? sleep_hours : (existing?.sleep_hours ?? null);
+    const nextSweetDrink = sweet_drink_count !== undefined ? (parseInt(sweet_drink_count, 10) || 0) : (existing?.sweet_drink_count || 0);
+    const nextNotes = notes !== undefined ? notes : (existing?.notes ?? null);
+
+    const caloriesOut = tdee + nextActivityCalories;
+    const deficitCalories = caloriesOut - (nextActualKalori || targetKalori);
 
     const stmt = db.prepare(`
       INSERT INTO daily_progress_logs (
@@ -99,27 +134,27 @@ export function saveDailyLog(req, res) {
     stmt.run(
       req.user.id,
       targetDate,
-      weight_kg || null,
-      waist_cm || null,
+      nextWeight,
+      nextWaist,
       targetKalori,
       analysis.target_karbo || 0,
       analysis.target_protein || 0,
       analysis.target_lemak || 0,
       tdee,
-      actual_kalori || 0,
-      actual_karbo || 0,
-      actual_protein || 0,
-      actual_lemak || 0,
-      meal_plan_adherence_percent || 0,
-      activity_name || null,
-      duration_minutes || 0,
-      activity_calories || 0,
+      nextActualKalori,
+      nextActualKarbo,
+      nextActualProtein,
+      nextActualLemak,
+      nextAdherence,
+      nextActivityName,
+      nextDuration,
+      nextActivityCalories,
       caloriesOut,
       deficitCalories,
-      fasting_glucose || null,
-      sleep_hours || null,
-      sweet_drink_count || 0,
-      notes || null,
+      nextFastingGlucose,
+      nextSleepHours,
+      nextSweetDrink,
+      nextNotes,
       now,
       now
     );
