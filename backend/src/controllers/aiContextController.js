@@ -600,8 +600,21 @@ export async function forwardChatToAI(req, res) {
         advice = "Pilihan paling aman untuk gula darah stabil — bebas gula tambahan dan 0 kkal!";
       }
 
-      const todayDate = getWibDateStr(0);
-      const mealTime = resolveMealTime(sanitizedMessage, null);
+      const todayDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
+      const wibHour = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", hour12: false }).format(new Date()), 10);
+      const mealTime = lowerMessage.includes("sarapan")
+        ? "Sarapan"
+        : lowerMessage.includes("siang")
+        ? "Makan Siang"
+        : lowerMessage.includes("malam")
+        ? "Makan Malam"
+        : wibHour >= 5 && wibHour < 11
+        ? "Sarapan"
+        : wibHour >= 11 && wibHour < 15
+        ? "Makan Siang"
+        : wibHour >= 18 && wibHour < 22
+        ? "Makan Malam"
+        : "Selingan";
       const wibClock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
       const drinkNote = `[${mealTime} • ${wibClock}] ${drinkName} (${drinkCal} kkal)`;
       const drinkCarb = Math.round(drinkCal / 4);
