@@ -256,6 +256,7 @@ class ClinicalAllergenGuardrail:
         ]
         is_eating_query = any(k in ql for k in ["makan", "memakan", "konsumsi", "menelan", "minum", "santap", "icip", "kunyah", "gigit"])
         ql_nonfood = re.sub(r"\b(?:sohun|bihun|mie|mi)\s+kaca\b", "sohun", ql)
+        ql_nonfood = re.sub(r"\b(gula|kerupuk|krupuk|kacang|ikan)\s+pasir\b", r"\1", ql_nonfood)
         for non_food_pat in NON_FOOD_ENTITIES:
             match = re.search(non_food_pat, ql_nonfood, re.IGNORECASE)
             if match:
