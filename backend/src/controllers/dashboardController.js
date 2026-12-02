@@ -149,6 +149,23 @@ export function getDashboard(req, res) {
     const daysSinceUpdate = (Date.now() - lastProfileDate.getTime()) / (1000 * 60 * 60 * 24);
     const needsUpdate = Number.isFinite(daysSinceUpdate) && daysSinceUpdate >= 30;
 
+    // Bangun seri data 7 hari terakhir (H-6 s/d hari ini) untuk grafik naik-turun kalori & olahraga
+    const logByDate = new Map(weeklyLogs.map((l) => [l.tanggal, l]));
+    const weeklyTrend = [];
+    for (let offset = 6; offset >= 0; offset--) {
+      const d = new Date();
+      d.setDate(d.getDate() - offset);
+      const dateStr = d.toISOString().split("T")[0];
+      const row = logByDate.get(dateStr);
+      weeklyTrend.push({
+        tanggal: dateStr,
+        label: dateStr.slice(5),
+        kalori: Math.round(row?.actual_kalori || 0),
+        olahraga_menit: Math.round(row?.duration_minutes || 0),
+        target_kalori: targetKal,
+      });
+    }
+
     res.json({
       success: true,
       data: {
@@ -156,6 +173,7 @@ export function getDashboard(req, res) {
         profile,
         analysis,
         todayLog: todayLog || null,
+        weeklyTrend,
         needsUpdate,
       },
     });

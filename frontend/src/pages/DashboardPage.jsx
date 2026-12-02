@@ -822,6 +822,83 @@ export default function DashboardPage() {
                     />
                   </div>
 
+                  {/* Grafik Naik-Turun Kalori Realtime (7 Hari Terakhir) */}
+                  {(() => {
+                    const trend = Array.isArray(liveData?.weeklyTrend) && liveData.weeklyTrend.length > 0
+                      ? liveData.weeklyTrend
+                      : [{ label: "Hari Ini", kalori: actualCal, olahraga_menit: weeklyExMin, target_kalori: targetCal }];
+                    const maxVal = Math.max(targetCal * 1.15, ...trend.map((t) => t.kalori || 0), 500);
+                    const w = 360;
+                    const h = 115;
+                    const padX = 24;
+                    const padY = 16;
+                    const usableW = w - padX * 2;
+                    const usableH = h - padY * 2;
+                    const pts = trend.map((pt, idx) => {
+                      const x = trend.length === 1 ? w / 2 : padX + (idx / (trend.length - 1)) * usableW;
+                      const y = padY + usableH - ((pt.kalori || 0) / maxVal) * usableH;
+                      return { ...pt, x, y };
+                    });
+                    const targetY = padY + usableH - (targetCal / maxVal) * usableH;
+                    const polylinePts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+                    const areaPts = pts.length > 1
+                      ? `${pts[0].x.toFixed(1)},${(h - padY).toFixed(1)} ${polylinePts} ${pts[pts.length - 1].x.toFixed(1)},${(h - padY).toFixed(1)}`
+                      : "";
+
+                    return (
+                      <div className="bg-white rounded-xl p-3 border border-slate-200/80">
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-[11px] font-black text-slate-700">
+                            Grafik Naik-Turun Kalori (7 Hari Terakhir)
+                          </span>
+                          <span className="text-[10px] font-bold text-emerald-700">
+                            Garis putus-putus = Target {targetCal} kkal
+                          </span>
+                        </div>
+                        <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-28 overflow-visible" role="img" aria-label="Grafik tren kalori 7 hari">
+                          {/* Garis Target Kalori */}
+                          <line
+                            x1={padX}
+                            y1={targetY}
+                            x2={w - padX}
+                            y2={targetY}
+                            stroke="#10b981"
+                            strokeWidth="1.2"
+                            strokeDasharray="4 3"
+                            opacity="0.7"
+                          />
+                          {/* Area di bawah kurva */}
+                          {areaPts && (
+                            <polygon points={areaPts} fill="#10b981" opacity="0.12" />
+                          )}
+                          {/* Garis Tren Naik-Turun */}
+                          {pts.length > 1 && (
+                            <polyline
+                              fill="none"
+                              stroke="#059669"
+                              strokeWidth="2.4"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              points={polylinePts}
+                            />
+                          )}
+                          {/* Titik Data + Label Tanggal & Kalori */}
+                          {pts.map((p, i) => (
+                            <g key={i}>
+                              <circle cx={p.x} cy={p.y} r="3.8" fill="#ffffff" stroke="#059669" strokeWidth="2" />
+                              <text x={p.x} y={p.y - 7} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#0f172a">
+                                {p.kalori}
+                              </text>
+                              <text x={p.x} y={h - 2} textAnchor="middle" fontSize="8" fontWeight="600" fill="#64748b">
+                                {p.label}
+                              </text>
+                            </g>
+                          ))}
+                        </svg>
+                      </div>
+                    );
+                  })()}
+
                   {/* Mini Bar Chart 3 Makro */}
                   <div className="grid grid-cols-3 gap-3 pt-2">
                     {[
