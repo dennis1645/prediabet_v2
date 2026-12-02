@@ -777,16 +777,17 @@ export default function DashboardPage() {
         {/* 5B. GRAFIK KALORI, ISI PIRINGKU & PANDUAN OLAHRAGA        */}
         {/* ========================================================= */}
         {(() => {
-          const actualCal = Math.round(todayLog?.actual_kalori || 0);
+          const todayData = liveData?.todayLog;
+          const actualCal = Math.round(todayData?.actual_kalori || 0);
           const targetCal = Math.max(currentAnalysis.target_kalori || 1850, 1);
           const calPct = Math.min(100, Math.round((actualCal / targetCal) * 100));
           const surplusCal = Math.max(0, actualCal - targetCal);
           const weeklyExMin = Math.round(healthScore?.metrics?.total_exercise_minutes || 0);
           const weeklyExPct = Math.min(100, Math.round((weeklyExMin / 150) * 100));
           const isOverExercise = weeklyExMin > 300;
-          const actualK = Math.round(todayLog?.actual_karbo || 0);
-          const actualP = Math.round(todayLog?.actual_protein || 0);
-          const actualL = Math.round(todayLog?.actual_lemak || 0);
+          const actualK = Math.round(todayData?.actual_karbo || 0);
+          const actualP = Math.round(todayData?.actual_protein || 0);
+          const actualL = Math.round(todayData?.actual_lemak || 0);
           const targetK = Math.max(currentAnalysis.target_karbo || 200, 1);
           const targetP = Math.max(currentAnalysis.target_protein || 90, 1);
           const targetL = Math.max(currentAnalysis.target_lemak || 65, 1);
