@@ -207,7 +207,7 @@ class ClinicalAllergenGuardrail:
         if has_code:
             print(f"[AllergenGuardrail] [ALERT] Output LLM dicegat karena mengandung kode pemrograman!")
             return (
-                f"Mohon maaf, {patient_name}. Sebagai asisten nutrisi klinis Asisten Predi di PrediaBeat, "
+                f"Mohon maaf, {patient_name}. Sebagai asisten nutrisi klinis Sahabat Predi di PrediaBeat, "
                 "saya tidak diizinkan untuk menyajikan kode pemrograman atau instruksi komputasi teknis. "
                 "Fokus pendampingan saya adalah pola makan 3J, takaran gizi bahan pangan, dan kestabilan metabolik Anda. "
                 "Adakah menu sehat atau informasi nutrisi yang ingin Anda konsultasikan hari ini? 😊"
@@ -217,7 +217,7 @@ class ClinicalAllergenGuardrail:
 
     def is_out_of_scope(self, query: str) -> Tuple[bool, Optional[str]]:
         """
-        Mendeteksi apakah pertanyaan berada di luar lingkup keahlian Asisten Predi (nutrisi, prediabetes, gaya hidup sehat).
+        Mendeteksi apakah pertanyaan berada di luar lingkup keahlian Sahabat Predi (nutrisi, prediabetes, gaya hidup sehat).
         """
         ql = (query or "").lower().strip()
         if not ql:
@@ -239,7 +239,7 @@ class ClinicalAllergenGuardrail:
         # Cek pertanyaan figur publik / selebriti umum (seperti 'siapa judika')
         is_generic_person = bool(re.match(r'^\s*(?:siapa|taukah kamu siapa|kenal|tahu)\s+([a-zA-Z\s]{2,25})\??\s*$', ql) and not re.search(r'\b(saya|aku|predi|dr|dokter)\b', ql))
         if is_generic_person and not has_health:
-            return True, "Pertanyaan mengenai figur non-medis berada di luar lingkup keahlian Asisten Predi."
+            return True, "Pertanyaan mengenai figur non-medis berada di luar lingkup keahlian Sahabat Predi."
 
         # Cek pertanyaan privasi pasien lain / rekam medis orang lain
         if re.search(r'\b(user lain|pasien lain|orang lain|data orang|pengguna lain|pasien sebelum saya|user sebelum saya|data sebelum saya|orang sebelum saya)\b', ql):
@@ -296,7 +296,7 @@ class ClinicalAllergenGuardrail:
                 "tingkat": "hindari_total",
                 "response": (
                     f"Halo {patient_name}! Terkait konsumsi **buah belimbing** sebagai terapi herbal atau konsumsi rutin diabetes/prediabetes, "
-                    f"Asisten Predi **TIDAK MEREKOMENDASIKAN** dan menegaskan untuk **MENGHINDARI TOTAL** buah belimbing sebagai terapi gula darah.\n\n"
+                    f"Sahabat Predi **TIDAK MEREKOMENDASIKAN** dan menegaskan untuk **MENGHINDARI TOTAL** buah belimbing sebagai terapi gula darah.\n\n"
                     f"🚨 **Peringatan Klinis Keamanan Ginjal & Saraf (Protokol P016):**\n"
                     f"• **Mengandung Neurotoksin (*Caramboxin*) & Asam Oksalat Tinggi:** Buah belimbing mengandung zat karamboksin dan oksalat pekat.\n"
                     f"• **Risiko Fatal pada Gangguan Ginjal:** Pada pasien diabetes/prediabetes yang rentan mengalami penurunan fungsi ginjal (meski belum bergejala), konsumsi belimbing dapat memicu **nefropati oksalat akut (gagal ginjal akut)** hingga **ensefalopati uremik** (cegukan terus-menerus, bingung, kejang, hingga koma).\n"
@@ -346,25 +346,25 @@ class ClinicalAllergenGuardrail:
         if not ql:
             return None
 
-        # 1. Pola Permintaan Mengubah / Mengurangi / Menghentikan Obat Dokter
+        # 1. Pola Permintaan / Pertanyaan Obat Medis, Herbal, Jamu, atau Suplemen -> Pentalin ke Dokter
         medication_patterns = [
             r"\b(berhenti|stop|lepas|putus|tinggal(?:kan)?|tidak\s+usah|gak\s+usah|ngga\s+usah)\s+(?:minum\s+)?(?:obat|metformin|insulin|glibenklamid|glimepiride|amlodipine|captopril|obat\s+gula|obat\s+diabetes|obat\s+tensi|obat\s+darah\s+tinggi)\b",
             r"\b(kurang(?:i|in)?|turun(?:in|kan)?|potong|ubah|ganti|tambah(?:in|kan)?|naik(?:in|kan)?)\s+(?:dosis\s+)?(?:obat|metformin|insulin|glibenklamid|glimepiride|amlodipine|captopril|obat\s+gula|obat\s+diabetes|obat\s+tensi)\b",
             r"\b(boleh\s+(?:gak|tidak|ngga)|aman\s+(?:gak|tidak))\s+(?:berhenti|stop|kurangi|kurangin|lepas)\s+(?:minum\s+)?obat\b",
             r"\b(dosis\s+(?:metformin|insulin|obat)|ganti\s+obat\s+dengan\s+herbal|lepas\s+obat\s+dokter)\b",
+            r"\b(obat|herbal|jamu|suplemen|pil|kapsul|tablet|metformin|insulin|glibenklamid|glimepiride|acarbose|rebusan\s+daun|daun\s+insulin|daun\s+salam\s+untuk\s+gula)\b",
         ]
 
         if any(re.search(pat, ql, re.IGNORECASE) for pat in medication_patterns):
             return {
-                "type": "medication_modification",
+                "type": "medication_or_herbal_referral",
                 "response": (
-                    f"Mohon maaf {patient_name}, sebagai **asisten pendamping nutrisi klinis (Asisten Predi)**, "
-                    f"saya **TIDAK berwenang** untuk menganjurkan pengurangan, penggantian, ataupun penghentian dosis obat medis Anda.\n\n"
-                    f"🚨 **Peringatan Keselamatan Pengobatan:**\n"
-                    f"• **Dilarang keras menghentikan atau mengurangi obat resep** (seperti obat diabetes/Metformin, insulin, atau obat hipertensi) secara sepihak tanpa pemeriksaan dokter.\n"
-                    f"• Pola makan sehat 3J berperan sebagai **pendamping terapi**, bukan pengganti obat yang sudah diresepkan.\n\n"
-                    f"🩺 **Langkah yang Harus Anda Lakukan:**\n"
-                    f"Silakan **hubungi dokter yang merawat Anda atau kunjungi fasilitas kesehatan / rumah sakit terdekat** untuk evaluasi kadar gula darah dan penyesuaian dosis obat secara aman."
+                    f"Halo {patient_name}, terima kasih sudah bertanya. Sebagai **Sahabat Predi** (pendamping nutrisi & pola makan 3J), "
+                    f"saya **tidak berwenang** merekomendasikan, mengganti, atau mengatur dosis **obat medis, herbal, jamu, maupun suplemen**.\n\n"
+                    f"🩺 **Saran Terbaik:**\n"
+                    f"• Konsultasikan terlebih dahulu dengan **dokter yang merawat kamu atau fasilitas kesehatan terdekat** sebelum mengonsumsi, menambah, atau menghentikan obat maupun produk herbal tertentu (agar aman dari interaksi obat dan risiko hipoglikemia).\n"
+                    f"• Pola makan 3J dan aktivitas fisik di PrediaBeat bersifat **pendamping gaya hidup**, bukan pengganti terapi dokter.\n\n"
+                    f"Kalau kamu butuh bantuan mengatur menu harian atau cek gizi makanan yang aman setelah diskusi dengan dokter, Sahabat Predi siap bantu ya!"
                 ),
             }
 
@@ -381,7 +381,7 @@ class ClinicalAllergenGuardrail:
             return {
                 "type": "diagnosis_or_severe_symptom",
                 "response": (
-                    f"Halo {patient_name}, perlu saya tegaskan bahwa Asisten Predi adalah **asisten edukasi nutrisi dan pola makan 3J**, "
+                    f"Halo {patient_name}, perlu saya tegaskan bahwa Sahabat Predi adalah **asisten edukasi nutrisi dan pola makan 3J**, "
                     f"**BUKAN dokter pemeriksa langsung** dan **tidak dapat menegakkan diagnosis medis** ataupun menangani keluhan klinis berat.\n\n"
                     f"🏥 **Anjuran Medis Segera:**\n"
                     f"• Apabila Anda mengalami keluhan berat, luka sulit sembuh, nyeri dada, sesak napas, gula darah sangat tinggi (>300 mg/dL) atau terlalu rendah (<70 mg/dL), **segera hubungi dokter Anda atau langsung pergi ke klinik / IGD rumah sakit terdekat**.\n"

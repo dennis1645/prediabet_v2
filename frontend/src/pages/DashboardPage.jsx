@@ -376,7 +376,7 @@ export default function DashboardPage() {
                   to="/chatbot"
                   className="inline-flex justify-center items-center gap-2 bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-700 font-black px-5 py-3 rounded-2xl transition-all hover:-translate-y-0.5 text-sm"
                 >
-                  <span>Tanya Asisten Predi</span>
+                  <span>Tanya Sahabat Predi</span>
                 </Link>
               </div>
             </div>
@@ -741,10 +741,10 @@ export default function DashboardPage() {
                 <div className="relative">
                   <img
                     src="/WajahMaskot2.png"
-                    alt="Asisten Predi"
+                    alt="Sahabat Predi"
                     className="w-32 h-32 object-contain mx-auto drop-shadow-2xl"
                   />
-                  <h3 className="text-xl font-black mt-2">Asisten Predi AI</h3>
+                  <h3 className="text-xl font-black mt-2">Sahabat Predi AI</h3>
                   <p className="text-xs sm:text-sm text-emerald-50 mt-2 leading-relaxed">
                     Sebagai pendamping nutrisi pribadimu, aku siap bantu evaluasi menu harian dan menjaga gula darah tetap stabil.
                   </p>
@@ -772,6 +772,190 @@ export default function DashboardPage() {
             </div>
           </aside>
         </section>
+
+        {/* ========================================================= */}
+        {/* 5B. GRAFIK KALORI, ISI PIRINGKU & PANDUAN OLAHRAGA        */}
+        {/* ========================================================= */}
+        {(() => {
+          const actualCal = Math.round(todayLog?.actual_kalori || 0);
+          const targetCal = Math.max(currentAnalysis.target_kalori || 1850, 1);
+          const calPct = Math.min(100, Math.round((actualCal / targetCal) * 100));
+          const surplusCal = Math.max(0, actualCal - targetCal);
+          const weeklyExMin = Math.round(healthScore?.metrics?.total_exercise_minutes || 0);
+          const weeklyExPct = Math.min(100, Math.round((weeklyExMin / 150) * 100));
+          const isOverExercise = weeklyExMin > 300;
+          const actualK = Math.round(todayLog?.actual_karbo || 0);
+          const actualP = Math.round(todayLog?.actual_protein || 0);
+          const actualL = Math.round(todayLog?.actual_lemak || 0);
+          const targetK = Math.max(currentAnalysis.target_karbo || 200, 1);
+          const targetP = Math.max(currentAnalysis.target_protein || 90, 1);
+          const targetL = Math.max(currentAnalysis.target_lemak || 65, 1);
+
+          return (
+            <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 animate-fade-in">
+              {/* Kiri: Grafik Kalori, Makro & Pengingat Olahraga 150 mnt/minggu */}
+              <div className="lg:col-span-7 bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-7 shadow-[0_20px_60px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-5">
+                <div>
+                  <p className="text-xs font-black text-emerald-600 uppercase tracking-widest mb-1">
+                    Grafik Nutrisi &amp; Aktivitas
+                  </p>
+                  <h3 className="text-xl font-black text-slate-800">
+                    Keseimbangan Energi &amp; Olahraga Mingguan
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Pantau perbandingan asupan hari ini terhadap target klinis dan progres olahraga 150 menit/minggu (PERKENI &amp; WHO).
+                  </p>
+                </div>
+
+                {/* Bar Chart Asupan vs Target */}
+                <div className="space-y-3 bg-slate-50/90 border border-slate-200/70 rounded-2xl p-4">
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <span className="text-slate-700">Kalori Hari Ini</span>
+                    <span className={surplusCal > 0 ? "text-amber-700 font-black" : "text-emerald-700 font-black"}>
+                      {actualCal} / {targetCal} kkal ({calPct}%)
+                    </span>
+                  </div>
+                  <div className="h-3 rounded-full bg-slate-200 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full transition-all ${surplusCal > 0 ? "bg-amber-500" : "bg-emerald-600"}`}
+                      style={{ width: `${calPct}%` }}
+                    />
+                  </div>
+
+                  {/* Mini Bar Chart 3 Makro */}
+                  <div className="grid grid-cols-3 gap-3 pt-2">
+                    {[
+                      { label: "Karbo", val: actualK, tgt: targetK, color: "bg-emerald-500" },
+                      { label: "Protein", val: actualP, tgt: targetP, color: "bg-teal-500" },
+                      { label: "Lemak", val: actualL, tgt: targetL, color: "bg-amber-500" },
+                    ].map((m) => {
+                      const pct = Math.min(100, Math.round((m.val / m.tgt) * 100));
+                      return (
+                        <div key={m.label} className="bg-white rounded-xl p-2.5 border border-slate-200/80">
+                          <div className="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
+                            <span>{m.label}</span>
+                            <span>{pct}%</span>
+                          </div>
+                          <div className="h-2 rounded-full bg-slate-100 overflow-hidden mb-1">
+                            <div className={`h-full rounded-full ${m.color}`} style={{ width: `${pct}%` }} />
+                          </div>
+                          <div className="text-[10px] text-slate-400 font-semibold">{m.val}g / {m.tgt}g</div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Olahraga Mingguan & Saran Jika Kalori Berlebih */}
+                <div className="space-y-3">
+                  <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4">
+                    <div className="flex items-center justify-between text-xs font-black text-emerald-900 mb-1.5">
+                      <span>Target Olahraga Mingguan (Bebas Atur Jadwal)</span>
+                      <span>{weeklyExMin} / 150 menit</span>
+                    </div>
+                    <div className="h-2.5 rounded-full bg-emerald-100 overflow-hidden mb-2">
+                      <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${weeklyExPct}%` }} />
+                    </div>
+                    <p className="text-[11px] text-emerald-800 leading-relaxed">
+                      {weeklyExMin < 150
+                        ? `Tersisa ${150 - weeklyExMin} menit lagi untuk mencapai anjuran minimal 150 menit/minggu (misal 30 menit × 5 hari atau sesuai jadwalmu).`
+                        : "Target minimal 150 menit/minggu sudah tercapai! Pertahankan ritme yang nyaman untuk tubuh."}
+                    </p>
+                    <p className="text-[11px] text-slate-600 mt-1.5">
+                      <strong>Batas Aman:</strong>{" "}
+                      {isOverExercise
+                        ? "Durasi olahraga minggu ini sudah di atas 300 menit — pastikan cukup istirahat agar tidak kelelahan atau hipoglikemia."
+                        : "Hindari olahraga berlebihan (>300 menit/minggu atau intensitas berat mendadak) agar terhindar dari kelelahan dan risiko gula darah drop."}
+                    </p>
+                  </div>
+
+                  {surplusCal > 0 && (
+                    <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900">
+                      <p className="font-black mb-1">
+                        Kalori hari ini berlebih +{surplusCal} kkal — Rekomendasi Aktivitas Penyeimbang:
+                      </p>
+                      <p className="text-[11px] leading-relaxed">
+                        Kamu bisa memilih salah satu aktivitas ringan–sedang berikut secara bertahap: <strong>Jalan Kaki Cepat</strong> (~{Math.max(15, Math.min(60, Math.round(surplusCal / 5)))} menit), <strong>Bersepeda Santai</strong> (~{Math.max(15, Math.min(50, Math.round(surplusCal / 6)))} menit), atau <strong>Senam / Aerobik Ringan</strong> (~{Math.max(15, Math.min(45, Math.round(surplusCal / 5.5)))} menit).
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Kanan: Isi Piringku (Kemenkes RI) & Referensi Porsi Harian */}
+              <div className="lg:col-span-5 bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-7 shadow-[0_20px_60px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-4">
+                <div>
+                  <p className="text-xs font-black text-emerald-600 uppercase tracking-widest mb-1">
+                    Panduan Kemenkes RI
+                  </p>
+                  <h3 className="text-xl font-black text-slate-800">
+                    Isi Piringku &amp; Porsi Harian
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Acuan porsi sekali makan (Isi Piringku) dan pembagian energi harian 3J (PERKENI 2021).
+                  </p>
+                </div>
+
+                {/* Visual Piring SVG + Legenda */}
+                <div className="flex flex-col sm:flex-row items-center gap-4 bg-slate-50/90 border border-slate-200/70 rounded-2xl p-4">
+                  <svg viewBox="0 0 160 160" className="w-36 h-36 shrink-0" role="img" aria-label="Diagram Isi Piringku Kemenkes RI">
+                    <circle cx="80" cy="80" r="76" fill="#ffffff" stroke="#cbd5e1" strokeWidth="3" />
+                    {/* Kiri Atas: Sayuran (1/3 piring = 120 deg: 150..270) */}
+                    <path d="M80,80 L80,10 A70,70 0 0,0 19.4,115 Z" fill="#10b981" opacity="0.88" />
+                    {/* Kiri Bawah: Buah (1/6 piring = 60 deg: 90..150) */}
+                    <path d="M80,80 L19.4,115 A70,70 0 0,0 80,150 Z" fill="#f59e0b" opacity="0.88" />
+                    {/* Kanan Atas: Makanan Pokok (1/3 piring = 120 deg) */}
+                    <path d="M80,80 L80,10 A70,70 0 0,1 140.6,115 Z" fill="#0ea5e9" opacity="0.82" />
+                    {/* Kanan Bawah: Lauk Pauk (1/6 piring = 60 deg) */}
+                    <path d="M80,80 L140.6,115 A70,70 0 0,1 80,150 Z" fill="#f97316" opacity="0.85" />
+                    <circle cx="80" cy="80" r="70" fill="none" stroke="#ffffff" strokeWidth="2.5" />
+                    <line x1="80" y1="10" x2="80" y2="150" stroke="#ffffff" strokeWidth="2.5" />
+                    <line x1="80" y1="80" x2="19.4" y2="115" stroke="#ffffff" strokeWidth="2" />
+                    <line x1="80" y1="80" x2="140.6" y2="115" stroke="#ffffff" strokeWidth="2" />
+                  </svg>
+                  <div className="space-y-2 text-xs w-full">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-emerald-500 shrink-0" />
+                      <span className="font-bold text-slate-700">Sayuran &amp; Lalapan (⅓ piring)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-amber-500 shrink-0" />
+                      <span className="font-bold text-slate-700">Buah Segar (⅙ piring)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-sky-500 shrink-0" />
+                      <span className="font-bold text-slate-700">Makanan Pokok GI Rendah (⅓ piring)</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-orange-500 shrink-0" />
+                      <span className="font-bold text-slate-700">Lauk Pauk Protein (⅙ piring)</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Referensi Pembagian Porsi Harian */}
+                <div>
+                  <p className="text-[11px] font-black text-slate-500 uppercase tracking-wider mb-2">
+                    Referensi Pembagian Kalori Harian ({targetCal} kkal)
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    {[
+                      { name: "Sarapan (25%)", kal: Math.round(targetCal * 0.25) },
+                      { name: "Makan Siang (30%)", kal: Math.round(targetCal * 0.30) },
+                      { name: "Makan Malam (25%)", kal: Math.round(targetCal * 0.25) },
+                      { name: "2x Selingan (20%)", kal: Math.round(targetCal * 0.20) },
+                    ].map((ref) => (
+                      <div key={ref.name} className="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 flex items-center justify-between">
+                        <span className="font-bold text-slate-700">{ref.name}</span>
+                        <span className="font-black text-emerald-700">{ref.kal} kkal</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })()}
 
         {/* ========================================================= */}
         {/* 6. MEAL PLAN HARI INI (Sesuai dashboard.html Lengkap)     */}

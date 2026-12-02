@@ -45,7 +45,7 @@ export function seedThreeUsers() {
       chatLogs: [
         {
           role: "user",
-          content: "Selamat siang Asisten Predi, hasil lab saya GDP 114 dan tensi sering 135/85. Menu makan siang apa yang aman?",
+          content: "Selamat siang Sahabat Predi, hasil lab saya GDP 114 dan tensi sering 135/85. Menu makan siang apa yang aman?",
         },
         {
           role: "assistant",
@@ -117,7 +117,7 @@ export function seedThreeUsers() {
       chatLogs: [
         {
           role: "user",
-          content: "Asisten Predi, dengan riwayat PCOS dan diabetes gestasional, bagaimana mengatur sarapan agar hormon insulin saya lebih stabil?",
+          content: "Sahabat Predi, dengan riwayat PCOS dan diabetes gestasional, bagaimana mengatur sarapan agar hormon insulin saya lebih stabil?",
         },
         {
           role: "assistant",

@@ -10,7 +10,7 @@ from app.core.neo4j_manager import neo4j_manager
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="Backend AI Asisten Asisten Predi berbasis Hybrid GraphRAG (Neo4j + ChromaDB) dan vLLM Engine untuk NVIDIA RTX 5070 Ti (16GB VRAM)."
+    description="Backend AI Asisten Sahabat Predi berbasis Hybrid GraphRAG (Neo4j + ChromaDB) dan vLLM Engine untuk NVIDIA RTX 5070 Ti (16GB VRAM)."
 )
 
 # CORS Configuration agar Frontend React (5173) dan Express (5000) bisa terhubung mulus

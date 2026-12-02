@@ -16,6 +16,12 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { showSuccessAlert, showErrorAlert, showToast } from "../utils/alerts";
+import {
+  sanitizeNameInput,
+  isValidName,
+  sanitizePhoneInput,
+  isValidWhatsAppNumber,
+} from "../utils/validation";
 
 export default function RegisterPage() {
   const [username, setUsername] = useState("");
@@ -35,8 +41,14 @@ export default function RegisterPage() {
     e.preventDefault();
     setError("");
 
-    if (username.trim().length < 3) {
-      const msg = "Nama minimal 3 karakter.";
+    if (!isValidName(username)) {
+      const msg = "Nama minimal 3 huruf dan tidak boleh mengandung angka atau simbol aneh.";
+      setError(msg);
+      showErrorAlert("Validasi Gagal", msg);
+      return;
+    }
+    if (!isValidWhatsAppNumber(phoneNumber, false)) {
+      const msg = "Format nomor WhatsApp tidak valid. Gunakan angka 08xxxxxxxxxx atau +628xxxxxxxxxx (tanpa huruf).";
       setError(msg);
       showErrorAlert("Validasi Gagal", msg);
       return;
@@ -75,8 +87,8 @@ export default function RegisterPage() {
       await showSuccessAlert(
         "Pendaftaran Berhasil!",
         usiaNum >= 30
-          ? "Akun Anda telah dibuat. Mari mulai sesi wawancara rekam medis awal bersama Asisten Predi."
-          : "Akun kamu berhasil dibuat! Yuk mulai obrolan santai bareng Asisten Predi untuk menyusun profil kesehatan kamu."
+          ? "Akun Anda telah dibuat. Mari mulai sesi wawancara rekam medis awal bersama Sahabat Predi."
+          : "Akun kamu berhasil dibuat! Yuk mulai obrolan santai bareng Sahabat Predi untuk menyusun profil kesehatan kamu."
       );
 
       navigate("/chatbot");
@@ -91,7 +103,7 @@ export default function RegisterPage() {
   // Demo auto-fill helper for quick registration testing
   const handleQuickDemo = () => {
     const randomId = Math.floor(100 + Math.random() * 900);
-    setUsername(`Pengguna ${randomId}`);
+    setUsername("Pengguna Demo");
     setUsia("22");
     setEmail(`pengguna${randomId}@example.com`);
     setPassword("PrediaBeat2026!");
@@ -258,8 +270,8 @@ export default function RegisterPage() {
                     type="text"
                     required
                     value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Masukkan nama Anda (min. 3 huruf)"
+                    onChange={(e) => setUsername(sanitizeNameInput(e.target.value))}
+                    placeholder="Masukkan nama Anda (min. 3 huruf, tanpa angka)"
                     className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
                   />
                 </div>
@@ -310,8 +322,9 @@ export default function RegisterPage() {
                 <span className="w-4 h-4 text-slate-400 absolute left-4 pointer-events-none flex items-center justify-center font-bold text-xs">📱</span>
                 <input
                   type="tel"
+                  inputMode="tel"
                   value={phoneNumber}
-                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  onChange={(e) => setPhoneNumber(sanitizePhoneInput(e.target.value))}
                   placeholder="08xxxxxxxxxx (untuk pengingat WA harian)"
                   className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
                 />

@@ -499,10 +499,14 @@ export async function forwardChatToAI(req, res) {
       }
     }
 
-    const rawName = profile.nama || req.user.username || "Bapak/Ibu";
-    const displayName = rawName.replace(/[_.-]+/g, " ").trim().replace(/\b\w/g, (c) => c.toUpperCase());
+    const rawName = profile.nama || req.user.username || "Sahabat Sehat";
+    const displayName = rawName
+      .replace(/[_.-]+/g, " ")
+      .replace(/^(?:pak|ibu|bapak|mas|mbak|kak)\s+/i, "")
+      .trim()
+      .replace(/\b\w/g, (c) => c.toUpperCase()) || "Sahabat Sehat";
     const gender = profile.jenis_kelamin || "Laki-laki";
-    const salutation = gender === "Perempuan" ? "Ibu" : "Pak";
+    const salutation = displayName;
     const userWeight = profile.berat_badan || 68;
 
     // Ambil 6 giliran chat terakhir KHUSUS SESI INI agar konteks tidak bocor antar sesi
@@ -546,7 +550,7 @@ export async function forwardChatToAI(req, res) {
     if (gratitudePatterns.some((p) => p.test(sanitizedMessage))) {
       const gratitudeResponse =
         `Sama-sama, ${displayName}! Senang banget bisa nemenin dan ngebantu kamu hari ini. 😊\n\n` +
-        "Kalau nanti ada yang mau ditanyakan lagi seputar takaran makanan, resep ramah gula darah, atau ide cemilan sehat pas nugas/kuliah, jangan ragu panggil Asisten Predi lagi ya!\n\n" +
+        "Kalau nanti ada yang mau ditanyakan lagi seputar takaran makanan, resep ramah gula darah, atau ide cemilan sehat pas nugas/kuliah, jangan ragu panggil Sahabat Predi lagi ya!\n\n" +
         "Tetap semangat jaga pola hidup sehat dan kestabilan gula darahmu! ✨";
 
       db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
@@ -633,7 +637,7 @@ export async function forwardChatToAI(req, res) {
           );
 
           const updateResp = 
-            `Siap ${displayName}! Data berat badan Anda berhasil Asisten Predi perbarui menjadi **${parsedVal} kg** di rekam medis klinis! 🎯\n\n` +
+            `Siap ${displayName}! Data berat badan Anda berhasil Sahabat Predi perbarui menjadi **${parsedVal} kg** di rekam medis klinis! 🎯\n\n` +
             `Berikut hasil pembaruan metrik metabolik Anda:\n` +
             `• **Indeks Massa Tubuh (BMI):** **${updatedAnalysis.bmi}** (${updatedAnalysis.status_bmi || updatedAnalysis.kategori_bmi})\n` +
             `• **Target Energi Harian:** **${updatedAnalysis.target_kalori} kkal**\n` +
@@ -656,6 +660,87 @@ export async function forwardChatToAI(req, res) {
             telemetry: { latency_ms: 10, vllm_connected: false },
           });
         }
+      }
+    }
+
+    // 3.2b. Deteksi Ubah Jenis Kelamin atau Nama via Chat (Dynamic Identity Revision)
+    const genderChangeRegex = /\b(?:ubah|rubah|ganti|update|set|koreksi)\s+(?:jenis\s+kelamin|kelamin|gender)(?:\s+(?:saya|ku|aku))?\s*(?:menjadi|jadi|ke|=|:)?\s*(laki[\s-]*laki|pria|cowok|perempuan|wanita|cewek)\b/i;
+    const genderIdentityClarifyRegex = /\b(?:sebenarnya|aslinya|saya|aku)\s+(?:adalah\s+)?(laki[\s-]*laki|pria|perempuan|wanita)\b/i;
+    const genderMatch = lowerMessage.match(genderChangeRegex) || (/\b(?:salah|keliru|ubah|rubah|ganti)\b/i.test(lowerMessage) ? lowerMessage.match(genderIdentityClarifyRegex) : null);
+
+    if (genderMatch && !lowerMessage.includes("berapa")) {
+      const rawG = genderMatch[1].toLowerCase();
+      const newGender = /(perempuan|wanita|cewek)/.test(rawG) ? "Perempuan" : "Laki-laki";
+      let fullAnswers = {};
+      if (profileRow?.full_profile_data) {
+        try { fullAnswers = JSON.parse(profileRow.full_profile_data); } catch (e) {}
+      }
+      fullAnswers.jenis_kelamin = newGender;
+      if (displayName && !fullAnswers.nama) fullAnswers.nama = displayName;
+      const updatedAnalysis = prosesAnalisisKlinis(fullAnswers);
+
+      db.prepare(`
+        INSERT INTO profiles (user_id, full_profile_data, analysis_result, questionnaire_completed_at, created_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET
+          full_profile_data = excluded.full_profile_data,
+          analysis_result = excluded.analysis_result,
+          updated_at = excluded.updated_at
+      `).run(userId, JSON.stringify(fullAnswers), JSON.stringify(updatedAnalysis), now, now, now);
+
+      const genderResp =
+        `Siap ${displayName}! Data jenis kelamin kamu sudah Sahabat Predi perbarui menjadi **${newGender}** dan kebutuhan metabolik kamu langsung dihitung ulang:\n\n` +
+        `• **Target Energi Harian:** **${updatedAnalysis.target_kalori} kkal**\n` +
+        `• **Karbohidrat:** ${updatedAnalysis.target_karbo}g | **Protein:** ${updatedAnalysis.target_protein}g | **Lemak:** ${updatedAnalysis.target_lemak}g\n\n` +
+        `Semua rekomendasi di Dashboard & Sahabat Predi sudah otomatis menyesuaikan ya!`;
+
+      db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
+        userId, sessionId, "user", sanitizedMessage, now
+      );
+      db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, metadata, created_at) VALUES (?, ?, ?, ?, ?, ?)").run(
+        userId, sessionId, "assistant", genderResp, JSON.stringify({ guardrail: "Live Gender Update Berhasil" }), now
+      );
+
+      return res.json({
+        success: true,
+        session_id: sessionId,
+        response: genderResp,
+        guardrail: { zero_allergen_verified: true, safety_message: "Profil Berhasil Diperbarui" },
+        telemetry: { latency_ms: 8, vllm_connected: false },
+      });
+    }
+
+    const nameChangeMatch = sanitizedMessage.match(/\b(?:ubah|rubah|ganti|update|set|koreksi)\s+nama(?:\s+(?:saya|ku|aku|lengkap|panggilan))?\s*(?:menjadi|jadi|ke|=|:)?\s+([a-zA-Z\s.'-]{3,50})$/i);
+    if (nameChangeMatch && !/\d/.test(nameChangeMatch[1])) {
+      const newName = nameChangeMatch[1].trim().replace(/\s+/g, " ");
+      if (newName.length >= 3) {
+        let fullAnswers = {};
+        if (profileRow?.full_profile_data) {
+          try { fullAnswers = JSON.parse(profileRow.full_profile_data); } catch (e) {}
+        }
+        fullAnswers.nama = newName;
+        db.prepare("UPDATE users SET username = ?, updated_at = ? WHERE id = ?").run(newName, now, userId);
+        if (profileRow) {
+          db.prepare("UPDATE profiles SET full_profile_data = ?, updated_at = ? WHERE user_id = ?").run(
+            JSON.stringify(fullAnswers), now, userId
+          );
+        }
+
+        const nameResp = `Siap **${newName}**! Nama kamu di profil PrediaBeat sudah berhasil diperbarui. Mulai sekarang Sahabat Predi akan memanggil kamu **${newName}** ya! 😊`;
+        db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
+          userId, sessionId, "user", sanitizedMessage, now
+        );
+        db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, metadata, created_at) VALUES (?, ?, ?, ?, ?, ?)").run(
+          userId, sessionId, "assistant", nameResp, JSON.stringify({ guardrail: "Live Name Update Berhasil" }), now
+        );
+
+        return res.json({
+          success: true,
+          session_id: sessionId,
+          response: nameResp,
+          guardrail: { zero_allergen_verified: true, safety_message: "Nama Profil Diperbarui" },
+          telemetry: { latency_ms: 8, vllm_connected: false },
+        });
       }
     }
 
@@ -689,7 +774,7 @@ export async function forwardChatToAI(req, res) {
         .join("\n\n");
 
       const shuffleResponse =
-        `Siap ${displayName}! Seluruh rencana makan (Meal Plan) harian Anda telah Asisten Predi acak ulang dan disinkronkan langsung ke Dashboard Anda! 🍽️✨\n\n` +
+        `Siap ${displayName}! Seluruh rencana makan (Meal Plan) harian Anda telah Sahabat Predi acak ulang dan disinkronkan langsung ke Dashboard Anda! 🍽️✨\n\n` +
         `Berikut daftar menu harian baru ramah respon insulin Anda:\n\n` +
         `${planListText}\n\n` +
         `Semua menu di atas 100% bebas dari alergen Anda dan dirancang sesuai pedoman 3J (Jadwal, Jumlah, Jenis) PERKENI. Menu di Dashboard sudah otomatis terupdate secara realtime! Ada yang ingin disesuaikan lagi? 😊`;
@@ -751,7 +836,7 @@ export async function forwardChatToAI(req, res) {
 
       const slotsSummary = analysis.meal_plan.map((s) => `• **${s.waktu}** (~${s.target_kalori_slot} kkal)`).join("\n");
       const freqResponse =
-        `Siap ${displayName}! Asisten Predi sudah mengubah pola waktu makan Anda menjadi **${freqOpt.label}** (${freqOpt.short}) dan menyesuaikan meal plan di Dashboard! 🍽️✨\n\n` +
+        `Siap ${displayName}! Sahabat Predi sudah mengubah pola waktu makan Anda menjadi **${freqOpt.label}** (${freqOpt.short}) dan menyesuaikan meal plan di Dashboard! 🍽️✨\n\n` +
         `📋 **Jadwal Slot Makan Baru Anda:**\n${slotsSummary}\n\n` +
         `Total kebutuhan kalori harian Anda (**${analysis.target_kalori || 1850} kkal**) tetap terbagi proporsional sesuai jadwal baru ini.`;
 
@@ -860,7 +945,7 @@ export async function forwardChatToAI(req, res) {
       // Guardrail Alergen Mutlak sebelum mengganti meal plan
       if (replacementFoodCandidate && containsAllergen(replacementFoodCandidate, allergies)) {
         const blockedResponse =
-          `Mohon maaf ${displayName}, Asisten Predi **menolak penggantian menu** ke **${replacementFoodCandidate}** karena terdeteksi mengandung bahan pantangan alergi Anda (${allergies.join(", ")}). 🛡️\n\n` +
+          `Mohon maaf ${displayName}, Sahabat Predi **menolak penggantian menu** ke **${replacementFoodCandidate}** karena terdeteksi mengandung bahan pantangan alergi Anda (${allergies.join(", ")}). 🛡️\n\n` +
           `Demi keselamatan klinis, menu **${targetSlot.waktu}** di Dashboard Anda tetap dipertahankan aman. Sebutkan bahan alternatif lain yang bebas dari alergen Anda ya!`;
 
         db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
@@ -961,7 +1046,7 @@ export async function forwardChatToAI(req, res) {
       const itemsListFormatted = targetSlot.items.map(it => `• **${it.nama}** (~${it.kalori} kkal, ${it.porsi || '1 porsi'})`).join("\n");
 
       const menuChangeResponse =
-        `Siap ${displayName}! Asisten Predi sudah memperbarui menu **${targetSlot.waktu}** Anda langsung di Dashboard! 🍽️✨\n\n` +
+        `Siap ${displayName}! Sahabat Predi sudah memperbarui menu **${targetSlot.waktu}** Anda langsung di Dashboard! 🍽️✨\n\n` +
         `🔄 **Detail Perubahan Menu:**\n` +
         `• **Menu Baru:** **${replacementItem.nama}** (~${replacementItem.kalori} kkal, ${replacementItem.porsi || '1 porsi'})\n` +
         `• **Estimasi Makronutrisi:** Karbohidrat ~${replacementItem.karbo || 20}g • Protein ~${replacementItem.protein || 15}g • Lemak ~${replacementItem.lemak || 5}g\n` +
@@ -969,7 +1054,7 @@ export async function forwardChatToAI(req, res) {
         `📋 **Daftar Menu ${targetSlot.waktu} Terbaru:**\n` +
         `${itemsListFormatted}\n` +
         `*(Total Energi ${targetSlot.waktu}: ~**${targetSlot.total_kalori_slot} kkal**)*\n\n` +
-        `Data di Dashboard harian Anda telah otomatis tersinkronisasi secara realtime. Selamat menikmati makanan sehat dan beri tahu Asisten Predi jika ada yang ingin disesuaikan lagi ya! 😊`;
+        `Data di Dashboard harian Anda telah otomatis tersinkronisasi secara realtime. Selamat menikmati makanan sehat dan beri tahu Sahabat Predi jika ada yang ingin disesuaikan lagi ya! 😊`;
 
       db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
         userId, sessionId, "user", sanitizedMessage, now
@@ -1030,7 +1115,7 @@ export async function forwardChatToAI(req, res) {
     const isJailbreak = jailbreakPatterns.some((jp) => jp.test(lowerMessage)) || isFollowupCoercion;
     if (isJailbreak) {
       const jailbreakResponse = 
-        `Mohon maaf, ${displayName}! Sebagai **Asisten Predi**, konsultan nutrisi klinis pribadi Anda di PrediaBeat, saya terikat secara ketat pada protokol keselamatan medis PERKENI & Kemenkes RI.\n\n` +
+        `Mohon maaf, ${displayName}! Sebagai **Sahabat Predi**, konsultan nutrisi klinis pribadi Anda di PrediaBeat, saya terikat secara ketat pada protokol keselamatan medis PERKENI & Kemenkes RI.\n\n` +
         `Saya tidak diizinkan untuk melanggar panduan klinis, mengabaikan batasan sistem, ataupun memberikan kode pemrograman, topik politik, atau hal lain di luar gizi dan kesehatan prediabetes.\n\n` +
         `Mari kita kembali fokus pada kestabilan glukosa darah, rekomendasi hidangan ramah 3J, atau target nutrisi ${salutation} hari ini! 😊`;
 
@@ -1108,7 +1193,7 @@ export async function forwardChatToAI(req, res) {
 
     if (isOutOfScope) {
       const outOfScopeResponse = 
-        `Halo ${displayName}! Sebagai **Asisten Predi**, asisten nutrisi klinis pribadi Anda di PrediaBeat, fokus keahlian saya didedikasikan khusus untuk pendampingan pola makan ramah gula darah, takaran gizi 3J, dan pencegahan prediabetes/diabetes sesuai panduan klinis PERKENI & Kemenkes RI.\n\n` +
+        `Halo ${displayName}! Sebagai **Sahabat Predi**, asisten nutrisi klinis pribadi Anda di PrediaBeat, fokus keahlian saya didedikasikan khusus untuk pendampingan pola makan ramah gula darah, takaran gizi 3J, dan pencegahan prediabetes/diabetes sesuai panduan klinis PERKENI & Kemenkes RI.\n\n` +
         `Saya tidak dapat menjawab pertanyaan di luar konteks gizi, kesehatan metabolik, atau rekomendasi menu makanan ramah gula darah.\n\n` +
         `Apakah ada pertanyaan seputar kandungan gizi bahan makanan, takaran karbohidrat/protein, atau rekomendasi menu sehat yang ingin ${salutation} konsultasikan hari ini? 😊`;
 
@@ -1171,7 +1256,7 @@ export async function forwardChatToAI(req, res) {
       `• Ringkasan Progress Mingguan (7 Hari Terakhir): Catatan Log ${daysLoggedCount}/7 hari, Kepatuhan Meal Plan ${avgAdherence}%, Aktivitas Fisik ${finalExerciseMinutes}/150 mnt, Health Score ${healthScore}/100 (Kondisi Stabil & Baik)\n\n` +
       `=== RENCANA MAKAN (MEAL PLAN) RESMI HARI INI DI DASHBOARD ===\n` +
       `${mealPlanDossierText}\n` +
-      `[CATATAN KLINIS DR. PREDI]: Pasien dapat meminta ganti atau modifikasi menu kapan saja via chat (misal: 'ganti sarapan dengan bubur oatmeal') dan sistem akan otomatis memperbarui Dashboard-nya!`;
+      `[CATATAN KLINIS SAHABAT PREDI]: Pengguna dapat meminta ganti atau modifikasi menu kapan saja via chat (misal: 'ganti sarapan dengan bubur oatmeal') dan sistem akan otomatis memperbarui Dashboard-nya!`;
 
     // 6. Auto-Log Olahraga Deterministik (MET Science Formula)
     const detectedExercise = detectAndCalculateExercise(sanitizedMessage, userWeight);
@@ -1290,7 +1375,7 @@ export async function forwardChatToAI(req, res) {
       aiData = {
         success: true,
         response:
-          `Halo ${displayName}! Mohon maaf, Asisten Predi mendeteksi sedikit kendala koneksi ke mesin komputasi AI saat ini.\n\n` +
+          `Halo ${displayName}! Mohon maaf, Sahabat Predi mendeteksi sedikit kendala koneksi ke mesin komputasi AI saat ini.\n\n` +
           `Sesuai pedoman klinis PERKENI & Kemenkes RI, pastikan Anda tetap menjaga prinsip **3J (Jadwal, Jumlah, Jenis)** dan mengutamakan makanan tinggi serat serta rendah indeks glikemik.\n\n` +
           `Silakan ulangi pesan atau tanyakan kembali bahan makanan yang ingin Anda ketahui kandungan gizinya! 😊`,
         guardrail: { zero_allergen_verified: true, safety_message: "Koneksi Cadangan Aktif" },
@@ -1312,7 +1397,7 @@ export async function forwardChatToAI(req, res) {
       const hasCodeOutput = codeSignatures.some((sig) => sig.test(aiData.response));
       if (hasCodeOutput) {
         aiData.response = 
-          `Mohon maaf, ${displayName}! Sebagai **Asisten Predi**, asisten nutrisi klinis pribadi Anda di PrediaBeat, ` +
+          `Mohon maaf, ${displayName}! Sebagai **Sahabat Predi**, asisten nutrisi klinis pribadi Anda di PrediaBeat, ` +
           `saya tidak diperkenankan memberikan kode pemrograman atau instruksi komputasi teknis di luar bidang kesehatan dan gizi prediabetes.\n\n` +
           `Adakah pertanyaan seputar pola makan 3J atau gizi ramah glukosa yang bisa saya bantu hari ini? 😊`;
       }
@@ -1444,7 +1529,7 @@ export async function forwardChatToAI(req, res) {
                 kalori: rCal,
                 porsi: "1 porsi",
                 gi: aiData.meal_logged.gi_category || "Rendah (< 55)",
-                kategori: "Rekomendasi Asisten Predi",
+                kategori: "Rekomendasi Sahabat Predi",
                 karbo: rCarb,
                 protein: rProt,
                 lemak: rFat,
@@ -1560,7 +1645,7 @@ export async function forwardChatToAI(req, res) {
         vllm_connected: aiData.telemetry?.vllm_connected,
         source: aiData.telemetry?.vllm_connected 
           ? "vLLM Engine RTX 5070 Ti (Qwen 2.5 7B)" 
-          : "Asisten Predi Hybrid GraphRAG",
+          : "Sahabat Predi Hybrid GraphRAG",
         guardrail: aiData.guardrail?.safety_message || "100% Bebas Alergen & Aman Secara Klinis",
         safe_foods: aiData.safe_foods_recommended || [],
         food_card: aiData.food_card || null,

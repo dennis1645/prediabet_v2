@@ -256,7 +256,7 @@ class VLLMInferenceClient:
                 f"• **Nilai HbA1c:** {hba1c}%\n"
                 f"• **Target Kebutuhan Kalori:** {kalori_target} kkal/hari\n"
                 f"• **Pola Diet Terpilih:** {diet}\n\n"
-                "Seluruh rekomendasi nutrisi dan konsultasi Asisten Predi secara otomatis disaring agar **100% bebas dari pantangan alergen** Anda demi menjaga respon insulin dan mencegah lonjakan glukosa."
+                "Seluruh rekomendasi nutrisi dan konsultasi Sahabat Predi secara otomatis disaring agar **100% bebas dari pantangan alergen** Anda demi menjaga respon insulin dan mencegah lonjakan glukosa."
             )
 
         # 1.1. Konseling Khusus Buah Durian / Makanan Tinggi Glikemik
@@ -286,7 +286,7 @@ class VLLMInferenceClient:
                     f"• **Cara Olah Rekomendasi:** {it.get('cara_olah', 'Kukus/Rebus')}\n"
                 )
             lines.append(
-                "💡 **Catatan Nutrisi Asisten Predi (PERKENI 2021):**\n"
+                "💡 **Catatan Nutrisi Sahabat Predi (PERKENI 2021):**\n"
                 "Metode menggoreng (*deep fry*) menyerap minyak dalam jumlah signifikan sehingga melipatgandakan kadar kalori dan lemak jenuh. "
                 "Untuk menjaga sensitivitas insulin dan profil lipid darah yang prima, sangat disarankan memprioritaskan teknik **kukus, rebus, pepes, atau tumis air** tanpa minyak jelantah."
             )
@@ -296,7 +296,7 @@ class VLLMInferenceClient:
         if any(k in q for k in ["siapa", "kamu siapa", "kenalan", "halo", "hai", "assalamu", "selamat pagi", "selamat siang", "selamat sore", "selamat malam"]):
             return (
                 f"Halo {username}! 👋\n\n"
-                "Saya **Asisten Predi**, konsultan nutrisi klinis dan asisten cerdas Anda dalam program pencegahan serta tata laksana Prediabetes.\n\n"
+                "Saya **Sahabat Predi**, konsultan nutrisi klinis dan asisten cerdas Anda dalam program pencegahan serta tata laksana Prediabetes.\n\n"
                 "Saya dirancang dengan teknologi **Hybrid GraphRAG** dan standar pedoman medis **PERKENI 2021** untuk membantu Anda:\n"
                 "1. Menghitung takaran nutrisi dan panduan 3J (Jadwal, Jumlah, Jenis).\n"
                 "2. Memilih makanan nusantara yang ramah glikemik (GI rendah).\n"
@@ -308,7 +308,7 @@ class VLLMInferenceClient:
         if any(k in q for k in ["terima kasih", "makasih", "tengkyu", "thanks", "thx", "matur nuwun", "nuhun"]):
             return (
                 f"Sama-sama, {username}! Senang banget bisa nemenin dan ngebantu kamu hari ini. 😊\n\n"
-                "Kalau nanti ada yang mau ditanyakan lagi seputar takaran makanan, resep ramah gula darah, atau ide cemilan sehat pas nugas/kuliah, jangan ragu panggil Asisten Predi lagi ya!\n\n"
+                "Kalau nanti ada yang mau ditanyakan lagi seputar takaran makanan, resep ramah gula darah, atau ide cemilan sehat pas nugas/kuliah, jangan ragu panggil Sahabat Predi lagi ya!\n\n"
                 "Tetap semangat jaga pola hidup sehat dan kestabilan gula darahmu! ✨"
             )
 
@@ -348,7 +348,7 @@ class VLLMInferenceClient:
                     f"• **Indeks Glikemik:** **{dish.get('gi_category', 'GI Rendah (< 55)')}**\n\n"
                     f"🛒 **Bahan Utama:**\n{dish.get('bahan', '-')}\n\n"
                     f"👩‍🍳 **Cara Memasak Praktis:**\n{dish.get('langkah', '-')}\n\n"
-                    f"💡 **Catatan Nutrisi Asisten Predi:**\n"
+                    f"💡 **Catatan Nutrisi Sahabat Predi:**\n"
                     f"**{dish.get('alasan_klinis', 'Gunakan bumbu rempah alami dan hindari pemanasan minyak berulang untuk menjaga sensitivitas insulin.')}**\n\n"
                     f"Apakah ada menu atau bahan lain yang ingin Anda konsultasikan, {username}?"
                 )
@@ -487,7 +487,7 @@ class VLLMInferenceClient:
         ])
         if not food_or_health_intent:
             return (
-                f"Halo {username}! Sebagai **Asisten Predi**, fokus saya khusus mendampingi pola makan ramah gula darah, "
+                f"Halo {username}! Sebagai **Sahabat Predi**, fokus saya khusus mendampingi pola makan ramah gula darah, "
                 f"nutrisi 3J, dan pencegahan prediabetes/diabetes.\n\n"
                 f"Pertanyaan tersebut berada di luar topik gizi dan kesehatan metabolik. Silakan tanyakan seputar kandungan makanan, "
                 f"rekomendasi menu sehat, atau progres harian Anda ya!"

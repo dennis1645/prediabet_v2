@@ -30,6 +30,12 @@ import {
   Pencil,
 } from "lucide-react";
 import { showSuccessAlert, showErrorAlert, showToast } from "../utils/alerts";
+import {
+  sanitizeNameInput,
+  isValidName,
+  sanitizePhoneInput,
+  isValidWhatsAppNumber,
+} from "../utils/validation";
 
 const JOURNAL_CHAPTERS = [
   {
@@ -61,7 +67,7 @@ const JOURNAL_CHAPTERS = [
     num: "04",
     tab: "Alergi & Komorbid",
     title: "Alergi & Kondisi Klinis",
-    subtitle: "Catat pantangan alergi dan riwayat penyakit penyerta agar Asisten Predi & Meal Plan 100% aman.",
+    subtitle: "Catat pantangan alergi dan riwayat penyakit penyerta agar Sahabat Predi & Meal Plan 100% aman.",
     icon: ShieldAlert,
   },
   {
@@ -400,12 +406,19 @@ export default function ProfileJournalPage() {
 
   const handleSaveIdentity = async (e) => {
     e.preventDefault();
-    if (nama.trim().length < 3) {
-      showErrorAlert("Validasi Nama", "Nama minimal 3 karakter.");
+    if (!isValidName(nama)) {
+      showErrorAlert("Validasi Nama", "Nama minimal 3 huruf dan tidak boleh mengandung angka.");
       return;
     }
     if (!email.trim() || !email.includes("@")) {
       showErrorAlert("Validasi Email", "Format alamat email tidak valid.");
+      return;
+    }
+    if (!isValidWhatsAppNumber(phoneNumber, false)) {
+      showErrorAlert(
+        "Validasi WhatsApp",
+        "Format nomor WhatsApp tidak valid. Gunakan angka 08xxxxxxxxxx atau +628xxxxxxxxxx (tanpa huruf)."
+      );
       return;
     }
     setSavingIdentity(true);
@@ -517,7 +530,7 @@ export default function ProfileJournalPage() {
       await updateProfileAndAnalysis(updatedPayload);
       await showSuccessAlert(
         "Catatan Klinis Tersimpan!",
-        "Alergi/pantangan dan komorbiditas Anda berhasil diperbarui. Asisten Predi dan Meal Plan langsung menyesuaikannya."
+        "Alergi/pantangan dan komorbiditas Anda berhasil diperbarui. Sahabat Predi dan Meal Plan langsung menyesuaikannya."
       );
     } catch (err) {
       showErrorAlert("Gagal Menyimpan", err.message || "Gagal menyimpan alergi & komorbiditas.");
@@ -687,7 +700,7 @@ export default function ProfileJournalPage() {
 
               <div className="mt-6 pt-4 border-t border-stone-300/60 flex items-center gap-2 text-xs text-stone-500 font-semibold">
                 <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
-                <span>Tersimpan aman &amp; langsung tersinkron ke Asisten Predi</span>
+                <span>Tersimpan aman &amp; langsung tersinkron ke Sahabat Predi</span>
               </div>
             </div>
 
@@ -698,7 +711,7 @@ export default function ProfileJournalPage() {
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Ubah Identitas Akun</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Perubahan nama, email, dan WhatsApp akan langsung tampil di Dashboard &amp; Asisten Predi.
+                      Perubahan nama, email, dan WhatsApp akan langsung tampil di Dashboard &amp; Sahabat Predi.
                     </p>
                   </div>
 
@@ -714,8 +727,8 @@ export default function ProfileJournalPage() {
                         required
                         autoComplete="name"
                         value={nama}
-                        onChange={(e) => setNama(e.target.value)}
-                        placeholder="Masukkan nama Anda"
+                        onChange={(e) => setNama(sanitizeNameInput(e.target.value))}
+                        placeholder="Masukkan nama Anda (tanpa angka)"
                         className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
                       />
                     </div>
@@ -753,7 +766,7 @@ export default function ProfileJournalPage() {
                         autoComplete="tel"
                         inputMode="tel"
                         value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(e.target.value)}
+                        onChange={(e) => setPhoneNumber(sanitizePhoneInput(e.target.value))}
                         placeholder="08xxxxxxxxxx"
                         className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
                       />
@@ -958,7 +971,7 @@ export default function ProfileJournalPage() {
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Alergi &amp; Penyakit Komorbiditas</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
-                      Ubah pantangan alergi atau riwayat penyakit penyerta kapan saja. Asisten Predi otomatis memblokir makanan pemicu.
+                      Ubah pantangan alergi atau riwayat penyakit penyerta kapan saja. Sahabat Predi otomatis memblokir makanan pemicu.
                     </p>
                   </div>
 

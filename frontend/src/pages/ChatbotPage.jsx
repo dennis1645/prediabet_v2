@@ -45,23 +45,14 @@ export default function ChatbotPage() {
   const getGreetingName = () => {
     const rawName = (profile?.nama || user?.username || "").replace(/[_.-]+/g, " ").trim();
     if (!rawName) return "Sahabat Sehat";
-    const age = getUserAge();
-    const isFemale = String(profile?.jenis_kelamin || "").toLowerCase().includes("perempuan");
-    if (age >= 30) {
-      return `${isFemale ? "Ibu" : "Bapak"} ${rawName}`;
-    }
     return rawName;
   };
 
   const createInitialWelcomeMessage = (name) => {
-    const age = getUserAge();
-    const isFormal = age >= 30;
     return {
       role: "assistant",
-      content: isFormal
-        ? `Halo ${name}! Selamat datang di ruang konsultasi PrediaBeat. 👋\n\nSaya **Asisten Predi**, konsultan nutrisi klinis pribadi Anda.\n\nBagaimana kondisi tubuh Anda hari ini? Apakah ada makanan tertentu yang ingin Anda evaluasi nilai gizinya, atau Anda membutuhkan rekomendasi menu sehat yang ramah gula darah sesuai prinsip 3J?`
-        : `Halo ${name}! Selamat datang di ruang konsultasi PrediaBeat. 👋\n\nSaya **Asisten Predi**, konsultan nutrisi klinis pribadi kamu.\n\nGimana kondisi tubuh kamu hari ini? Lagi pengen makan sesuatu yang hangat, segar, atau mau cek keamanan makanan favorit kamu? Cerita aja ya, nanti saya bantu hitungkan gizi & rekomendasi menu ramah gula darahnya!`,
-      source: "Asisten Predi Clinical AI",
+      content: `Halo ${name}! Selamat datang di ruang konsultasi PrediaBeat. 👋\n\nSaya **Sahabat Predi**, pendamping nutrisi klinis pribadi kamu.\n\nGimana kondisi kamu hari ini? Lagi pengen makan sesuatu yang hangat, segar, atau mau cek keamanan makanan favorit kamu? Cerita aja ya, nanti saya bantu hitungkan gizi & rekomendasi menu ramah gula darahnya!`,
+      source: "Sahabat Predi Clinical AI",
       guardrail: "100% Bebas Alergen & Sesuai Pedoman PERKENI",
     };
   };
@@ -223,7 +214,7 @@ export default function ChatbotPage() {
   const handleClearAll = async () => {
     const confirm = await Swal.fire({
       title: "Bersihkan Semua Riwayat?",
-      text: "Seluruh daftar percakapan dengan Asisten Predi akan dihapus dari akun Anda.",
+      text: "Seluruh daftar percakapan dengan Sahabat Predi akan dihapus dari akun Anda.",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#ef4444",
@@ -290,7 +281,7 @@ export default function ChatbotPage() {
         const fullResponse = res.response;
         const source = res.telemetry?.vllm_connected
           ? "vLLM Engine RTX 5070 Ti (Qwen 2.5 7B)"
-          : "Asisten Predi Hybrid GraphRAG";
+          : "Sahabat Predi Hybrid GraphRAG";
         const guardrail = res.guardrail?.safety_message || "100% Bebas Alergen & Aman Secara Klinis";
         const telemetry = res.telemetry;
         const safe_foods = res.safe_foods_recommended || [];
@@ -403,10 +394,111 @@ export default function ChatbotPage() {
     sendMessage(`Bukan ${detectedTerm}, tolong beri tahu opsi makanan ramah prediabetes lainnya.`);
   };
 
+  const getPortionConfig = (foodCard) => {
+    const name = String(foodCard?.nama_makanan || "").toLowerCase();
+    const cat = String(foodCard?.kategori || "").toLowerCase();
+
+    if (/gula|madu|sirup|selai|mentega|margarin|minyak|kecap|saus|sambal|garam/.test(name)) {
+      return {
+        unitLabel: "Takaran Porsi (Sendok / Gram)",
+        unitName: "gram",
+        unitShort: "g",
+        defaultAmount: 15,
+        min: 1,
+        step: 1,
+        presets: [
+          { label: "1 sdt (5g)", value: 5 },
+          { label: "1 sdm (15g)", value: 15 },
+          { label: "2 sdm (30g)", value: 30 },
+          { label: "50g", value: 50 },
+        ],
+      };
+    }
+    if (cat.includes("minuman") || /\b(susu|teh|kopi|jus|air|wedang|bandrek|bajigur|es\b|sirup)\b/.test(name)) {
+      return {
+        unitLabel: "Takaran Volume (ml / Gelas)",
+        unitName: "ml",
+        unitShort: "ml",
+        defaultAmount: 200,
+        min: 10,
+        step: 10,
+        presets: [
+          { label: "100 ml", value: 100 },
+          { label: "1 gelas (200ml)", value: 200 },
+          { label: "1 botol (350ml)", value: 350 },
+          { label: "500 ml", value: 500 },
+        ],
+      };
+    }
+    if (/\b(nasi|bubur|oatmeal|kentang|ubi|singkong|jagung)\b/.test(name)) {
+      return {
+        unitLabel: "Takaran Porsi (Centong / Gram)",
+        unitName: "gram",
+        unitShort: "g",
+        defaultAmount: 150,
+        min: 10,
+        step: 10,
+        presets: [
+          { label: "½ centong (75g)", value: 75 },
+          { label: "1 centong (150g)", value: 150 },
+          { label: "1½ (225g)", value: 225 },
+          { label: "2 centong (300g)", value: 300 },
+        ],
+      };
+    }
+    if (/\btelur\b/.test(name)) {
+      return {
+        unitLabel: "Takaran Porsi (Butir / Gram)",
+        unitName: "gram",
+        unitShort: "g",
+        defaultAmount: 55,
+        min: 10,
+        step: 5,
+        presets: [
+          { label: "1 butir (55g)", value: 55 },
+          { label: "2 butir (110g)", value: 110 },
+          { label: "3 butir (165g)", value: 165 },
+          { label: "200g", value: 200 },
+        ],
+      };
+    }
+    if (cat.includes("buah") || /\b(apel|pisang|pepaya|pir|alpukat|jeruk|mangga|semangka|melon|jambu)\b/.test(name)) {
+      return {
+        unitLabel: "Takaran Porsi (Buah / Gram)",
+        unitName: "gram",
+        unitShort: "g",
+        defaultAmount: 150,
+        min: 10,
+        step: 10,
+        presets: [
+          { label: "½ buah (75g)", value: 75 },
+          { label: "1 buah (150g)", value: 150 },
+          { label: "200g", value: 200 },
+          { label: "2 buah (300g)", value: 300 },
+        ],
+      };
+    }
+    return {
+      unitLabel: "Takaran Porsi (Jumlah - gram)",
+      unitName: "gram",
+      unitShort: "g",
+      defaultAmount: 100,
+      min: 10,
+      step: 10,
+      presets: [
+        { label: "50g", value: 50 },
+        { label: "100g", value: 100 },
+        { label: "150g", value: 150 },
+        { label: "200g", value: 200 },
+      ],
+    };
+  };
+
   // Modal Action: Buka dialog pencatatan makanan
   const handleOpenMealModal = (foodCard) => {
+    const cfg = getPortionConfig(foodCard);
     setSelectedFoodForLog(foodCard);
-    setPortionGrams(100);
+    setPortionGrams(cfg.defaultAmount);
     const hour = new Date().getHours();
     if (hour >= 5 && hour < 11) {
       setSelectedMealTime("Sarapan");
@@ -1086,50 +1178,54 @@ export default function ChatbotPage() {
                 </div>
               </div>
 
-              {/* Takaran Porsi (Gram) */}
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-xs font-bold text-slate-700">
-                    Takaran Porsi (Jumlah - gram)
-                  </label>
-                  <span className="text-xs font-mono font-bold text-emerald-700">
-                    {portionGrams} gram
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  {[50, 100, 150, 200].map((preset) => (
-                    <button
-                      key={preset}
-                      type="button"
-                      onClick={() => setPortionGrams(preset)}
-                      className={`flex-1 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${
-                        portionGrams === preset
-                          ? "bg-emerald-100 text-emerald-800 border-emerald-300"
-                          : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-                      }`}
-                    >
-                      {preset}g
-                    </button>
-                  ))}
-                </div>
-                <input
-                  type="number"
-                  min="10"
-                  max="1000"
-                  step="10"
-                  value={portionGrams}
-                  onChange={(e) => setPortionGrams(Math.max(1, Number(e.target.value) || 0))}
-                  className="mt-2 w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 bg-slate-50"
-                  placeholder="Atau ketik porsi kustom dalam gram..."
-                />
-              </div>
+              {/* Takaran Porsi Dinamis */}
+              {(() => {
+                const cfg = getPortionConfig(selectedFoodForLog);
+                return (
+                  <>
+                    <div>
+                      <div className="flex items-center justify-between mb-1.5">
+                        <label className="text-xs font-bold text-slate-700">
+                          {cfg.unitLabel}
+                        </label>
+                        <span className="text-xs font-mono font-bold text-emerald-700">
+                          {portionGrams} {cfg.unitName}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        {cfg.presets.map((preset) => (
+                          <button
+                            key={preset.value}
+                            type="button"
+                            onClick={() => setPortionGrams(preset.value)}
+                            className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                              portionGrams === preset.value
+                                ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                                : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                            }`}
+                          >
+                            {preset.label}
+                          </button>
+                        ))}
+                      </div>
+                      <input
+                        type="number"
+                        min={cfg.min}
+                        max="1000"
+                        step={cfg.step}
+                        value={portionGrams}
+                        onChange={(e) => setPortionGrams(Math.max(1, Number(e.target.value) || 0))}
+                        className="mt-2 w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 bg-slate-50"
+                        placeholder={`Atau ketik porsi kustom dalam ${cfg.unitName}...`}
+                      />
+                    </div>
 
-              {/* Realtime Calculated Nutrition Summary */}
-              <div className="bg-slate-50 rounded-2xl p-3 border border-slate-100">
-                <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-2 flex items-center justify-between">
-                  <span>Estimasi Gizi ({portionGrams}g):</span>
-                  <span className="text-[10px] text-emerald-600 font-bold lowercase">sesuai takaran</span>
-                </div>
+                    {/* Realtime Calculated Nutrition Summary */}
+                    <div className="bg-slate-50 rounded-2xl p-3 border border-slate-100">
+                      <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-2 flex items-center justify-between">
+                        <span>Estimasi Gizi ({portionGrams}{cfg.unitShort}):</span>
+                        <span className="text-[10px] text-emerald-600 font-bold lowercase">sesuai takaran</span>
+                      </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="bg-white p-2 rounded-xl border border-slate-100 shadow-2xs">
                     <span className="block text-[10px] text-slate-400 font-bold uppercase">Kalori</span>
@@ -1159,8 +1255,11 @@ export default function ChatbotPage() {
                     </span>
                     <span className="text-[9px] text-slate-400 block">lemak</span>
                   </div>
-                </div>
-              </div>
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
             </div>
 
             {/* Footer */}
