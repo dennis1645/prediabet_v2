@@ -1250,7 +1250,7 @@ export default function DashboardPage() {
                               </div>
 
                               {/* Tombol aksi cepat jika belum dikonsumsi */}
-                              {!itemConsumed && !isConsumed && (
+                              {!itemConsumed && (
                                 <button
                                   type="button"
                                   onClick={() => handleMarkMealConsumed(slot, item)}

@@ -335,62 +335,75 @@ export function generateDailyMealPlan(
     return picked.filter(Boolean);
   };
 
-  // Susun slot secara fleksibel berdasarkan mainMeals (1-3) dan snacks (0-3)
+  // Susun slot dengan proporsi Kemenkes RI / PERKENI (Sarapan 25%, Makan Siang 30%, Makan Malam 25%, 2x Selingan 20%)
+  const isStandard3J = mainMeals === 3 && snacks === 2;
   const mainWeightTotal = mainMeals * 3;
   const snackWeightTotal = snacks * 1;
   const totalWeight = Math.max(1, mainWeightTotal + snackWeightTotal);
 
   const mainSlotDefs =
     mainMeals === 1
-      ? [{ waktu: "Makan Siang Utama", jam: "12:30", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true }]
+      ? [{ waktu: "Makan Siang Utama", jam: "12:30", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: 1 }]
       : mainMeals === 2
       ? [
-          { waktu: dietKey === "intermittent_fasting" ? "Makan Siang (Buka Jendela 12:00)" : "Makan Siang", jam: "12:00", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true },
-          { waktu: dietKey === "intermittent_fasting" ? "Makan Malam (Tutup Jendela 19:30)" : "Makan Malam", jam: "19:30", pool: DEFAULT_MEAL_POOL.makan_malam, isBalanced: false },
+          { waktu: dietKey === "intermittent_fasting" ? "Makan Siang (Buka Jendela 12:00)" : "Makan Siang", jam: "12:00", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: snacks > 0 ? 0.45 : 0.55 },
+          { waktu: dietKey === "intermittent_fasting" ? "Makan Malam (Tutup Jendela 19:30)" : "Makan Malam", jam: "19:30", pool: DEFAULT_MEAL_POOL.makan_malam, isBalanced: false, ratio: snacks > 0 ? 0.40 : 0.45 },
         ]
       : [
-          { waktu: "Sarapan Pagi", jam: "07:00", pool: DEFAULT_MEAL_POOL.sarapan, isBreakfast: true },
-          { waktu: "Makan Siang", jam: "12:30", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true },
-          { waktu: "Makan Malam", jam: "19:00", pool: DEFAULT_MEAL_POOL.makan_malam, isBalanced: false },
+          { waktu: "Sarapan Pagi", jam: "07:00", pool: DEFAULT_MEAL_POOL.sarapan, isBreakfast: true, ratio: isStandard3J ? 0.25 : 3 / totalWeight },
+          { waktu: "Makan Siang", jam: "12:30", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: isStandard3J ? 0.30 : 3 / totalWeight },
+          { waktu: "Makan Malam", jam: "19:00", pool: DEFAULT_MEAL_POOL.makan_malam, isBalanced: false, ratio: isStandard3J ? 0.25 : 3 / totalWeight },
         ];
 
+  const snackRatio = isStandard3J ? 0.10 : 1 / totalWeight;
   const snackSlotDefs = [
-    { waktu: "Selingan Pagi", jam: "10:00", pool: DEFAULT_MEAL_POOL.selingan_pagi },
-    { waktu: "Selingan Sore", jam: "16:00", pool: DEFAULT_MEAL_POOL.selingan_sore },
-    { waktu: "Selingan Malam", jam: "21:00", pool: DEFAULT_MEAL_POOL.selingan_pagi },
+    { waktu: "Selingan Pagi", jam: "10:00", pool: DEFAULT_MEAL_POOL.selingan_pagi, ratio: snackRatio },
+    { waktu: "Selingan Sore", jam: "16:00", pool: DEFAULT_MEAL_POOL.selingan_sore, ratio: snackRatio },
+    { waktu: "Selingan Malam", jam: "21:00", pool: DEFAULT_MEAL_POOL.selingan_pagi, ratio: snackRatio },
   ].slice(0, snacks);
 
   const combinedSlots = [];
   mainSlotDefs.forEach((def, idx) => {
+    const slotTarget = Math.round(targetKalori * def.ratio);
     combinedSlots.push({
       waktu: def.waktu,
       jam: def.jam,
-      target_kalori_slot: Math.round((targetKalori * 3) / totalWeight),
+      target_kalori_slot: slotTarget,
       items: def.isBreakfast ? pickByDiet(def.pool, 2) : pickBalancedMainMeal(def.pool, def.isBalanced),
     });
     if (snackSlotDefs[idx]) {
+      const sTarget = Math.round(targetKalori * snackSlotDefs[idx].ratio);
+      const snackCount = sTarget >= 160 && snackSlotDefs[idx].pool.length >= 2 ? 2 : 1;
       combinedSlots.push({
         waktu: snackSlotDefs[idx].waktu,
         jam: snackSlotDefs[idx].jam,
-        target_kalori_slot: Math.round(targetKalori / totalWeight),
-        items: pickByDiet(snackSlotDefs[idx].pool, 1),
+        target_kalori_slot: sTarget,
+        items: pickByDiet(snackSlotDefs[idx].pool, snackCount),
       });
     }
   });
 
   // Jika snacks > mainMeals (misal 1 makan + 3 selingan), tambahkan sisa selingan
   for (let i = mainSlotDefs.length; i < snackSlotDefs.length; i++) {
+    const sTarget = Math.round(targetKalori * snackSlotDefs[i].ratio);
+    const snackCount = sTarget >= 160 && snackSlotDefs[i].pool.length >= 2 ? 2 : 1;
     combinedSlots.push({
       waktu: snackSlotDefs[i].waktu,
       jam: snackSlotDefs[i].jam,
-      target_kalori_slot: Math.round(targetKalori / totalWeight),
-      items: pickByDiet(snackSlotDefs[i].pool, 1),
+      target_kalori_slot: sTarget,
+      items: pickByDiet(snackSlotDefs[i].pool, snackCount),
     });
+  }
+
+  // Pastikan jumlah target_kalori_slot persis sama dengan targetKalori harian
+  if (combinedSlots.length > 0) {
+    const sumTargets = combinedSlots.reduce((acc, s) => acc + s.target_kalori_slot, 0);
+    combinedSlots[combinedSlots.length - 1].target_kalori_slot += targetKalori - sumTargets;
   }
 
   const slots = combinedSlots;
 
-  // Auto-scale porsi item secara proporsional agar total kalori slot mendekati target_kalori_slot
+  // Auto-scale porsi item agar total kalori per slot & harian sesuai target_kalori user
   let runningDailyKarbo = slots.reduce(
     (sum, s) => sum + s.items.reduce((acc, it) => acc + (it.karbo || 0), 0),
     0
@@ -400,7 +413,7 @@ export function generateDailyMealPlan(
     const rawTotal = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
     if (rawTotal > 0 && slot.target_kalori_slot > 0) {
       const rawRatio = slot.target_kalori_slot / rawTotal;
-      const scale = Math.max(0.75, Math.min(1.75, Math.round(rawRatio * 4) / 4));
+      const scale = Math.max(0.5, Math.min(2.5, Math.round(rawRatio * 20) / 20));
       if (scale !== 1) {
         slot.items = slot.items.map((item) => {
           const isHighCarbBlocked =
