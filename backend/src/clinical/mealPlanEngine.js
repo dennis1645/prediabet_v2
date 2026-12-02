@@ -413,7 +413,7 @@ export function generateDailyMealPlan(
     const rawTotal = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
     if (rawTotal > 0 && slot.target_kalori_slot > 0) {
       const rawRatio = slot.target_kalori_slot / rawTotal;
-      const scale = Math.max(0.5, Math.min(2.5, Math.round(rawRatio * 20) / 20));
+      const scale = Math.max(0.5, Math.min(2.5, Math.floor(rawRatio * 20) / 20));
       if (scale !== 1) {
         slot.items = slot.items.map((item) => {
           const isHighCarbBlocked =

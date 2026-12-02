@@ -1078,6 +1078,9 @@ export default function ChatbotPage() {
             <div className="p-3 sm:p-4 bg-white border-t border-slate-100">
               <form onSubmit={handleSend} className="relative flex items-center gap-2">
                 <input
+                  id="chatbot-query-input"
+                  name="message"
+                  aria-label="Tanyakan makanan atau nutrisi ramah prediabetes"
                   ref={inputRef}
                   type="text"
                   value={input}

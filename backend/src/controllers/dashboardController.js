@@ -51,16 +51,16 @@ export function getDashboard(req, res) {
       }
     }
 
-    // Ambil log progress hari ini jika ada
-    const today = new Date().toISOString().split("T")[0];
+    // Ambil log progress hari ini (WIB / Asia/Jakarta agar sinkron dengan Jurnal Harian & Chatbot)
+    const wibFmt = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" });
+    const today = wibFmt.format(new Date());
     const todayLog = db
       .prepare("SELECT * FROM daily_progress_logs WHERE user_id = ? AND tanggal = ?")
       .get(req.user.id, today);
 
     // Hitung Health Score & Ringkasan Progress Mingguan secara dinamis dari 7 hari terakhir
-    const sevenDaysAgoDate = new Date();
-    sevenDaysAgoDate.setDate(sevenDaysAgoDate.getDate() - 6);
-    const sevenDaysAgoStr = sevenDaysAgoDate.toISOString().split("T")[0];
+    const sevenDaysAgoDate = new Date(Date.now() - 6 * 24 * 60 * 60 * 1000);
+    const sevenDaysAgoStr = wibFmt.format(sevenDaysAgoDate);
 
     const weeklyLogs = db
       .prepare("SELECT * FROM daily_progress_logs WHERE user_id = ? AND tanggal >= ? ORDER BY tanggal DESC")
@@ -153,9 +153,8 @@ export function getDashboard(req, res) {
     const logByDate = new Map(weeklyLogs.map((l) => [l.tanggal, l]));
     const weeklyTrend = [];
     for (let offset = 6; offset >= 0; offset--) {
-      const d = new Date();
-      d.setDate(d.getDate() - offset);
-      const dateStr = d.toISOString().split("T")[0];
+      const d = new Date(Date.now() - offset * 24 * 60 * 60 * 1000);
+      const dateStr = wibFmt.format(d);
       const row = logByDate.get(dateStr);
       weeklyTrend.push({
         tanggal: dateStr,
