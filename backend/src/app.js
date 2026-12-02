@@ -40,7 +40,17 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 
 // Serve static built frontend files if available (Production / Docker combined image)
 if (fs.existsSync(publicPath)) {
-  app.use(express.static(publicPath));
+  app.use(
+    express.static(publicPath, {
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith("index.html")) {
+          res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+          res.setHeader("Pragma", "no-cache");
+          res.setHeader("Expires", "0");
+        }
+      },
+    })
+  );
 } else {
   // Health Check Endpoint for Dev mode
   app.get("/", (req, res) => {
@@ -84,6 +94,9 @@ if (fs.existsSync(publicPath)) {
 
     const indexPath = path.join(publicPath, "index.html");
     if (fs.existsSync(indexPath)) {
+      res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+      res.setHeader("Pragma", "no-cache");
+      res.setHeader("Expires", "0");
       try {
         const protocol = req.headers["x-forwarded-proto"] || req.protocol || "https";
         const host = req.headers["x-forwarded-host"] || req.headers.host || "localhost:5000";

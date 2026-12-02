@@ -177,7 +177,8 @@ export default function DashboardPage() {
         const calories = match[3] ? parseInt(match[3], 10) : 0;
 
         let key = "Selingan";
-        if (slotRaw.includes("sarapan") || slotRaw.includes("pagi")) key = "Sarapan";
+        if (slotRaw.includes("selingan") || slotRaw.includes("snack")) key = "Selingan";
+        else if (slotRaw.includes("sarapan") || slotRaw.includes("pagi")) key = "Sarapan";
         else if (slotRaw.includes("siang")) key = "Makan Siang";
         else if (slotRaw.includes("malam")) key = "Makan Malam";
 
@@ -1182,7 +1183,7 @@ export default function DashboardPage() {
                     {/* Meal Item Cards */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                       {slot.items.map((item, itemIdx) => {
-                        const itemConsumed = isConsumed && (matchesPlanned || loggedNames.some((l) => l.includes(item.nama.toLowerCase())));
+                        const itemConsumed = isConsumed && loggedNames.some((l) => l.includes(item.nama.toLowerCase()));
 
                         return (
                           <div

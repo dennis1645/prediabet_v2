@@ -334,7 +334,7 @@ async def chat_endpoint(request: ChatRequest):
                     response=nutri_msg,
                     user_id=user_context.userId,
                     safe_foods_recommended=safe_food_names,
-                    food_card=specific_food,
+                    food_card=None if specific_food.get("is_condiment") else specific_food,
                     guardrail=GuardrailReport(
                         zero_allergen_verified=True,
                         allergens_checked=user_allergens,

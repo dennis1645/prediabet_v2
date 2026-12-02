@@ -628,6 +628,41 @@ class Neo4jClinicalGraphManager:
         for typo, fix in typo_map.items():
             q = re.sub(rf"\b{typo}\b", fix, q)
 
+        # Override otoritatif untuk pemanis/gula murni agar tidak salah cocok ke sayur/buah
+        condiment_overrides = [
+            (r"\bgula\s+pasir\b", {
+                "nama": "Gula Pasir",
+                "nama_makanan": "Gula Pasir",
+                "kategori": "Pemanis / Gula Sederhana (Batasi Ketat)",
+                "kalori": 387.0,
+                "karbohidrat": 100.0,
+                "protein": 0.0,
+                "lemak": 0.0,
+                "gula": 100.0,
+                "gi": 65.0,
+                "porsi_label": "Gula Pasir (per 100 gram; 1 sdt = 5g ≈ 19 kkal)",
+                "cara_olah": "Batasi ketat! Gunakan maksimal 1–2 sdt/hari hanya sebagai campuran masakan/minuman, tidak dikonsumsi langsung.",
+                "is_condiment": True,
+            }),
+            (r"\b(gula\s+(?:merah|aren|jawa))\b", {
+                "nama": "Gula Merah / Aren",
+                "nama_makanan": "Gula Merah / Aren",
+                "kategori": "Pemanis / Gula Sederhana (Batasi Ketat)",
+                "kalori": 377.0,
+                "karbohidrat": 97.0,
+                "protein": 0.0,
+                "lemak": 0.0,
+                "gula": 95.0,
+                "gi": 54.0,
+                "porsi_label": "Gula Merah / Aren (per 100 gram; 1 sdt = 5g ≈ 19 kkal)",
+                "cara_olah": "Batasi ketat! Gunakan seperlunya untuk bumbu masakan (maks. 1–2 sdt/hari), bukan dikonsumsi langsung.",
+                "is_condiment": True,
+            }),
+        ]
+        for pat, override_data in condiment_overrides:
+            if re.search(pat, q, re.IGNORECASE):
+                return dict(override_data)
+
         COMMON_FOOD_ALIASES = {
             # Hidangan Olahan Populer & Porsi Lengkap (Diprioritaskan sebelum kata tunggal)
             "nasi padang ayam pop": ["Nasi Padang Ayam Pop", "nasi padang"],
