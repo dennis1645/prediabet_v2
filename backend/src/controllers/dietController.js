@@ -40,6 +40,13 @@ export function activateDiet(req, res) {
     const { dietId } = req.body;
     const selectedDiet = DIET_CATALOG[dietId];
 
+    if (dietId && DIET_CATALOG[dietId] && dietId !== "mediterania") {
+      return res.status(400).json({
+        success: false,
+        message: `Program ${DIET_CATALOG[dietId].nama} masih dalam tahap pengembangan (Coming Soon). Saat ini program yang aktif penuh adalah Diet Mediterania.`,
+      });
+    }
+
     if (!selectedDiet) {
       return res.status(400).json({
         success: false,
@@ -68,6 +75,7 @@ export function activateDiet(req, res) {
       dietId
     );
 
+    analysis.target_kalori = macro.targetKalori;
     analysis.target_karbo = macro.karboGram;
     analysis.target_protein = macro.proteinGram;
     analysis.target_lemak = macro.lemakGram;
@@ -137,6 +145,7 @@ export function deactivateDiet(req, res) {
       ""
     );
 
+    analysis.target_kalori = macro.targetKalori;
     analysis.target_karbo = macro.karboGram;
     analysis.target_protein = macro.proteinGram;
     analysis.target_lemak = macro.lemakGram;

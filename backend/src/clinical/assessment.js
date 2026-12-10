@@ -8,12 +8,12 @@ export const DIET_CATALOG = {
     id: "mediterania",
     nama: "Diet Mediterania",
     slug: "mediterania",
-    gambar: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1200&q=80",
+    gambar: "/food-images/pepes-ikan.jpg",
     ringkas: "Pola makan sehat yang menekankan sayur, buah utuh, ikan, kacang/legum, karbo kompleks, dan lemak tak jenuh.",
     untuk_apa: "Membantu menstabilkan gula darah jangka panjang, menjaga fungsi endotel jantung, dan menurunkan peradangan metabolik.",
-    efek_makro: "Target kalori dan makro harian mengikuti analisis tubuh. Prioritas bahan dipilih dari pola ramah Mediterania.",
+    efek_makro: "Penyesuaian defisit kalori moderat (-150 kkal pada batas aman klinis) dengan rasio makro Mediterania: Karbohidrat kompleks GI rendah 45%, Protein 22%, Lemak sehat (MUFA/PUFA) 33%.",
     komposisi: [
-      "Target makro harian seimbang: Karbohidrat 45-50%, Protein 20-25%, Lemak 30-35%.",
+      "Target makro harian Mediterania: Karbohidrat kompleks GI rendah 45%, Protein 22%, Lemak sehat 33%.",
       "Karbohidrat diprioritaskan dari karbohidrat kompleks rendah indeks glikemik (GI < 55).",
       "Protein diutamakan dari ikan tinggi Omega-3, ayam tanpa kulit, telur, tempe, dan tahu.",
       "Lemak sehat berasal dari asam lemak tak jenuh tunggal dan ganda (MUFA & PUFA).",
@@ -319,7 +319,12 @@ export function hitungTargetKaloriMakro(tdee, kategoriRisiko, bmi, jenisKelamin,
 
     catatanDiet = "Diet Rendah Karbohidrat aktif: Karbohidrat dibatasi maksimal 130 g/hari guna menekan lonjakan glukosa pasca makan.";
   } else if (activeDiet === "mediterania") {
-    catatanDiet = "Diet Mediterania aktif: Fokus pada karbohidrat kompleks rendah GI, ikan berlemak sehat, sayuran hijau, dan minyak zaitun.";
+    const minSafe = gender === "laki-laki" ? 1500 : 1200;
+    targetKalori = Math.round(Math.max(minSafe, targetKalori - 150));
+    karboGram = Math.round((targetKalori * 0.45) / 4);
+    proteinGram = Math.round((targetKalori * 0.22) / 4);
+    lemakGram = Math.round((targetKalori * 0.33) / 9);
+    catatanDiet = `Diet Mediterania aktif (${targetKalori} kkal/hari): Karbo kompleks GI rendah 45% (${karboGram}g), Protein 22% (${proteinGram}g), Lemak sehat MUFA/PUFA 33% (${lemakGram}g). Utamakan ikan Omega-3, sayur berdaun hijau, tahu/tempe, dan minyak zaitun.`;
   } else if (activeDiet === "dash") {
     catatanDiet = "Diet DASH aktif: Pembatasan garam natrium <2.000 mg/hari dan peningkatan asupan kalium alami.";
   }
@@ -418,7 +423,16 @@ export function hitungKesesuaianDiet(profil = {}, bmi = 23, kategoriRisiko = "")
     },
   ];
 
-  return scores.sort((a, b) => b.match_score - a.match_score);
+  return scores
+    .map((s) => ({
+      ...s,
+      available: s.id === "mediterania",
+      coming_soon: s.id !== "mediterania",
+    }))
+    .sort((a, b) => {
+      if (a.available !== b.available) return a.available ? -1 : 1;
+      return b.match_score - a.match_score;
+    });
 }
 
 /**
