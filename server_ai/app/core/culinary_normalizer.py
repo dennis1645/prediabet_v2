@@ -153,6 +153,11 @@ class CulinaryNormalizer:
             return query, None
 
         ql = query.lower().strip()
+        for typo, fix in [
+            ("gule", "gulai"), ("gulee", "gulai"), ("telor", "telur"), ("baso", "bakso"),
+            ("nassi", "nasi"), ("aym", "ayam"), ("sotoo", "soto"), ("sotto", "soto"),
+        ]:
+            ql = re.sub(rf"\b{typo}\b", fix, ql)
         words = re.findall(r'[a-zA-Z0-9]+', ql)
 
         # 1. Cek Pemetaan Istilah Kuliner Nusantara
@@ -255,6 +260,11 @@ class CulinaryNormalizer:
         if not query or not last_suggested_recipe:
             return None
         ql = query.lower().strip()
+        for typo, fix in [
+            ("gule", "gulai"), ("gulee", "gulai"), ("telor", "telur"), ("baso", "bakso"),
+            ("nassi", "nasi"), ("aym", "ayam"), ("sotoo", "soto"), ("sotto", "soto"),
+        ]:
+            ql = re.sub(rf"\b{typo}\b", fix, ql)
         for pattern in CONTEXTUAL_RECIPE_PATTERNS:
             if re.search(pattern, ql):
                 return {
@@ -273,6 +283,11 @@ class CulinaryNormalizer:
             return {"items": [], "sweet_beverage": None, "total_kalori_known": 0}
 
         ql = query.lower().strip()
+        for typo, fix in [
+            ("gule", "gulai"), ("gulee", "gulai"), ("telor", "telur"), ("baso", "bakso"),
+            ("nassi", "nasi"), ("aym", "ayam"), ("sotoo", "soto"), ("sotto", "soto"),
+        ]:
+            ql = re.sub(rf"\b{typo}\b", fix, ql)
 
         # 1. Cegah eksekusi jika ini hanya pertanyaan nutrisi, bukan laporan makan
         # Misal: 'Berapa protein pada dada ayam?', 'Bolehkan saya makan nasi?', 'Saranin resep...'
@@ -307,8 +322,29 @@ class CulinaryNormalizer:
                         return num_val
             return 1
 
-        # 1. Deteksi protein & lauk hewani
-        if "ayam goreng" in ql:
+        # 1. Deteksi protein & lauk hewani / hidangan utama (frasa spesifik dulu sebelum kata tunggal)
+        has_soup_dish = False
+        if "soto ayam" in ql:
+            q_soto = get_qty(["soto ayam"])
+            items.append({"nama": f"Soto Ayam ({q_soto} Mangkok)" if q_soto > 1 else "Soto Ayam (1 Mangkok)", "kalori": 220 * q_soto, "protein": 25 * q_soto, "karbo": 8 * q_soto, "lemak": 8 * q_soto})
+            has_soup_dish = True
+        elif "sop ayam" in ql or "sup ayam" in ql:
+            q_sop = get_qty(["sop ayam", "sup ayam"])
+            items.append({"nama": f"Sup Ayam ({q_sop} Mangkok)" if q_sop > 1 else "Sup Ayam (1 Mangkok)", "kalori": 210 * q_sop, "protein": 24 * q_sop, "karbo": 5 * q_sop, "lemak": 9 * q_sop})
+            has_soup_dish = True
+        elif "gulai ayam" in ql or "ayam gulai" in ql:
+            q_gul = get_qty(["gulai ayam", "ayam gulai"])
+            items.append({"nama": f"Gulai Ayam ({q_gul} Porsi)" if q_gul > 1 else "Gulai Ayam (1 Porsi)", "kalori": 336 * q_gul, "protein": round(28.6 * q_gul, 1), "karbo": 8 * q_gul, "lemak": 20 * q_gul})
+        elif "bubur ayam" in ql:
+            q_bub = get_qty(["bubur ayam"])
+            items.append({"nama": f"Bubur Ayam ({q_bub} Mangkok)" if q_bub > 1 else "Bubur Ayam (1 Mangkok)", "kalori": 260 * q_bub, "protein": 12 * q_bub, "karbo": 38 * q_bub, "lemak": 6 * q_bub})
+        elif "mie ayam" in ql or "mi ayam" in ql:
+            q_mie = get_qty(["mie ayam", "mi ayam"])
+            items.append({"nama": f"Mie Ayam ({q_mie} Mangkok)" if q_mie > 1 else "Mie Ayam (1 Mangkok)", "kalori": 420 * q_mie, "protein": 18 * q_mie, "karbo": 58 * q_mie, "lemak": 12 * q_mie})
+        elif "ayam geprek" in ql:
+            q_aym = get_qty(["ayam geprek"])
+            items.append({"nama": f"Ayam Geprek ({q_aym} Potong)" if q_aym > 1 else "Ayam Geprek (1 Potong)", "kalori": 310 * q_aym, "protein": 22 * q_aym, "karbo": 14 * q_aym, "lemak": 18 * q_aym})
+        elif "ayam goreng" in ql:
             q_aym = get_qty(["ayam goreng", "ayam krispi"])
             items.append({"nama": f"Ayam Goreng ({q_aym} Potong)" if q_aym > 1 else "Ayam Goreng (1 Potong)", "kalori": 245 * q_aym, "protein": 18 * q_aym, "karbo": 0, "lemak": 15 * q_aym})
         elif "dada ayam" in ql or "ayam dada" in ql:
@@ -320,6 +356,21 @@ class CulinaryNormalizer:
         elif "ayam" in ql:
             q_aym = get_qty(["ayam"])
             items.append({"nama": f"Ayam ({q_aym} Potong)" if q_aym > 1 else "Ayam (1 Potong)", "kalori": 200 * q_aym, "protein": 22 * q_aym, "karbo": 0, "lemak": 10 * q_aym})
+
+        if "bakso" in ql:
+            q_bks = get_qty(["bakso"])
+            items.append({"nama": f"Bakso ({q_bks} Mangkok)" if q_bks > 1 else "Bakso (1 Mangkok)", "kalori": 280 * q_bks, "protein": 16 * q_bks, "karbo": 24 * q_bks, "lemak": 12 * q_bks})
+        if "rawon" in ql:
+            q_rw = get_qty(["rawon"])
+            items.append({"nama": f"Rawon ({q_rw} Mangkok)" if q_rw > 1 else "Rawon (1 Mangkok)", "kalori": 230 * q_rw, "protein": 24 * q_rw, "karbo": 8 * q_rw, "lemak": 10 * q_rw})
+        if "gado-gado" in ql or "gado gado" in ql:
+            items.append({"nama": "Gado-Gado (1 Porsi)", "kalori": 280, "protein": 11, "karbo": 24, "lemak": 15})
+        if "pepes ikan" in ql:
+            items.append({"nama": "Pepes Ikan (1 Ekor)", "kalori": 180, "protein": 26, "karbo": 2, "lemak": 7.5})
+        elif "ikan bakar" in ql:
+            items.append({"nama": "Ikan Bakar (1 Ekor)", "kalori": 190, "protein": 25, "karbo": 2, "lemak": 8})
+        elif "ikan goreng" in ql:
+            items.append({"nama": "Ikan Goreng (1 Ekor)", "kalori": 240, "protein": 24, "karbo": 2, "lemak": 14})
 
         if "telur rebus" in ql:
             q_tlr = get_qty(["telur rebus", "telor rebus"])
@@ -354,7 +405,7 @@ class CulinaryNormalizer:
             items.append({"nama": f"Tempe ({q_tmp} Potong)" if q_tmp > 1 else "Tempe (1 Potong)", "kalori": 75 * q_tmp, "protein": round(7.0 * q_tmp, 1), "karbo": round(4.0 * q_tmp, 1), "lemak": round(3.5 * q_tmp, 1)})
         if "bayam" in ql or "sayur bening" in ql:
             items.append({"nama": "Sayur Bening Bayam", "kalori": 45, "protein": 2, "karbo": 6, "lemak": 0.5})
-        if "sop" in ql or "sayur sop" in ql:
+        if not has_soup_dish and ("sop" in ql or "sayur sop" in ql):
             items.append({"nama": "Sayur Sop", "kalori": 60, "protein": 3, "karbo": 8, "lemak": 1.2})
 
         sweet_bev = self.detect_sweet_beverage_verification(query)
