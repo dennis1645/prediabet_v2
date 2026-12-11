@@ -45,6 +45,12 @@ const PRESET_KOMORBID = [
   { label: "Penyakit Jantung / Kardiovaskular", value: "Jantung", icon: "❤️" },
   { label: "Asma / Gangguan Pernapasan", value: "Asma", icon: "🫁" },
   { label: "Perlemakan Hati (Fatty Liver)", value: "Fatty Liver", icon: "🛡️" },
+  { label: "Hamil / Menyusui / Program Hamil", value: "Hamil / Menyusui", icon: "🤱" },
+  { label: "Riwayat Gangguan Makan", value: "Riwayat Gangguan Makan", icon: "🍽️" },
+  { label: "Diabetes Tipe 1 / Pemakai Insulin", value: "Diabetes Tipe 1 / Insulin", icon: "💉" },
+  { label: "Gangguan Ginjal", value: "Gangguan Ginjal", icon: "🫘" },
+  { label: "Maag / GERD Parah", value: "Maag / GERD", icon: "🔥" },
+  { label: "Tekanan Darah Rendah (Hipotensi)", value: "Tekanan Darah Rendah", icon: "📉" },
 ];
 
 export default function QuestionnairePage() {

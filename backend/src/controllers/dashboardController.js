@@ -201,18 +201,26 @@ export function regenerateMealPlan(req, res) {
     }
 
     const allergies = extractAllergies(profile);
-    const excludeNames = Array.isArray(analysis.meal_plan)
+    const currentNames = Array.isArray(analysis.meal_plan)
       ? analysis.meal_plan.flatMap((s) => (Array.isArray(s.items) ? s.items.map((it) => it.nama) : []))
       : [];
+    const recentHistory = Array.isArray(analysis.recent_meal_names) ? analysis.recent_meal_names : [];
+    const excludeNames = Array.from(new Set([...currentNames, ...recentHistory])).slice(-24);
 
     const newMealPlan = generateDailyMealPlan(
       analysis.target_kalori || 1850,
       allergies,
       analysis.active_diet || "",
       profile.meal_frequency || "",
-      { profile, excludeNames }
+      {
+        profile,
+        excludeNames,
+        if_pattern: analysis.if_pattern || profile.if_pattern,
+        if_start_hour: analysis.if_start_hour ?? profile.if_start_hour,
+      }
     );
 
+    analysis.recent_meal_names = Array.from(new Set([...currentNames, ...recentHistory])).slice(-18);
     analysis.meal_plan = newMealPlan;
 
     // Update profiles table

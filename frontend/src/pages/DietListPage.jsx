@@ -33,7 +33,6 @@ export default function DietListPage() {
   const [eatingDisorderHistory, setEatingDisorderHistory] = useState(false);
   const [specialConditions, setSpecialConditions] = useState({
     type1OrInsulin: false,
-    type2WithMeds: false,
     kidneyDisorder: false,
     severeGerdOrLowBp: false,
   });
@@ -50,15 +49,17 @@ export default function DietListPage() {
   const komorbidText = (
     Array.isArray(profile?.komorbiditas) ? profile.komorbiditas.join(" ") : String(profile?.komorbiditas || "")
   ).toLowerCase();
+  const hasProfileAbsoluteCondition = /hamil|menyusui|program hamil|gangguan makan|eating disorder/.test(
+    komorbidText
+  );
   const hasProfileSpecialCondition = /insulin|diabetes tipe 1|ginjal|maag|gerd|tekanan darah rendah|hipotensi/.test(
     komorbidText
   );
 
-  const hasAbsoluteBlock = isUnder18 || pregnantOrNursing || eatingDisorderHistory;
+  const hasAbsoluteBlock = isUnder18 || hasProfileAbsoluteCondition || pregnantOrNursing || eatingDisorderHistory;
   const needsDoctorApproval =
     hasProfileSpecialCondition ||
     specialConditions.type1OrInsulin ||
-    specialConditions.type2WithMeds ||
     specialConditions.kidneyDisorder ||
     specialConditions.severeGerdOrLowBp;
   const canSubmitIf = !hasAbsoluteBlock && (!needsDoctorApproval || doctorApproved);
@@ -565,17 +566,6 @@ export default function DietListPage() {
                   <label className="flex items-start gap-2 cursor-pointer">
                     <input
                       type="checkbox"
-                      checked={specialConditions.type2WithMeds}
-                      onChange={(e) =>
-                        setSpecialConditions((prev) => ({ ...prev, type2WithMeds: e.target.checked }))
-                      }
-                      className="mt-0.5 rounded"
-                    />
-                    <span>Diabetes tipe 2 dengan obat tertentu</span>
-                  </label>
-                  <label className="flex items-start gap-2 cursor-pointer">
-                    <input
-                      type="checkbox"
                       checked={specialConditions.kidneyDisorder}
                       onChange={(e) =>
                         setSpecialConditions((prev) => ({ ...prev, kidneyDisorder: e.target.checked }))
@@ -584,7 +574,7 @@ export default function DietListPage() {
                     />
                     <span>Gangguan ginjal</span>
                   </label>
-                  <label className="flex items-start gap-2 cursor-pointer">
+                  <label className="flex items-start gap-2 cursor-pointer sm:col-span-2">
                     <input
                       type="checkbox"
                       checked={specialConditions.severeGerdOrLowBp}

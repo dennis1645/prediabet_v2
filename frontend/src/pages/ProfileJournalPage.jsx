@@ -104,8 +104,16 @@ const PRESET_KOMORBID = [
   { label: "Kolesterol Tinggi", value: "Kolesterol" },
   { label: "Asam Urat", value: "Asam Urat" },
   { label: "PCOS", value: "PCOS" },
+  { label: "Riwayat Diabetes Gestasional", value: "Gestasional" },
   { label: "Penyakit Jantung", value: "Jantung" },
+  { label: "Asma", value: "Asma" },
   { label: "Fatty Liver", value: "Fatty Liver" },
+  { label: "Hamil / Menyusui / Program Hamil", value: "Hamil / Menyusui" },
+  { label: "Riwayat Gangguan Makan", value: "Riwayat Gangguan Makan" },
+  { label: "Diabetes Tipe 1 / Pemakai Insulin", value: "Diabetes Tipe 1 / Insulin" },
+  { label: "Gangguan Ginjal", value: "Gangguan Ginjal" },
+  { label: "Maag / GERD Parah", value: "Maag / GERD" },
+  { label: "Tekanan Darah Rendah (Hipotensi)", value: "Tekanan Darah Rendah" },
 ];
 
 const parseList = (val) => {

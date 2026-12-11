@@ -76,7 +76,16 @@ export function activateDiet(req, res) {
     if (dietId === "intermittent_fasting") {
       const usia = parseFloat(profile.usia) || 0;
       const isUnder18 = usia > 0 && usia < 18;
-      if (isUnder18 || absoluteFlags?.pregnantOrNursing || absoluteFlags?.eatingDisorderHistory) {
+      const komorbidStr = (
+        Array.isArray(profile.komorbiditas) ? profile.komorbiditas.join(" ") : String(profile.komorbiditas || "")
+      ).toLowerCase();
+      const hasProfileAbsolute = /hamil|menyusui|program hamil|gangguan makan|eating disorder/.test(komorbidStr);
+      if (
+        isUnder18 ||
+        hasProfileAbsolute ||
+        absoluteFlags?.pregnantOrNursing ||
+        absoluteFlags?.eatingDisorderHistory
+      ) {
         return res.status(400).json({
           success: false,
           message:
@@ -84,15 +93,11 @@ export function activateDiet(req, res) {
         });
       }
 
-      const komorbidStr = (
-        Array.isArray(profile.komorbiditas) ? profile.komorbiditas.join(" ") : String(profile.komorbiditas || "")
-      ).toLowerCase();
       const hasProfileSpecial = /insulin|diabetes tipe 1|ginjal|maag|gerd|tekanan darah rendah|hipotensi/.test(komorbidStr);
       const hasAnySpecial =
         hasProfileSpecial ||
         Boolean(
           specialConditions?.type1OrInsulin ||
-            specialConditions?.type2WithMeds ||
             specialConditions?.kidneyDisorder ||
             specialConditions?.severeGerdOrLowBp
         );
@@ -100,7 +105,7 @@ export function activateDiet(req, res) {
         return res.status(400).json({
           success: false,
           message:
-            "Kondisi medis khusus terdeteksi (Diabetes Tipe 1/Insulin, Diabetes Tipe 2 dengan obat tertentu, Gangguan Ginjal, atau Maag/GERD parah/Tekanan Darah Rendah). Wajib berkonsultasi dan mendapat persetujuan dokter terlebih dahulu sebelum mengaktifkan Intermittent Fasting.",
+            "Kondisi medis khusus terdeteksi (Diabetes Tipe 1/Insulin, Gangguan Ginjal, atau Maag/GERD parah/Tekanan Darah Rendah). Wajib berkonsultasi dan mendapat persetujuan dokter terlebih dahulu sebelum mengaktifkan Intermittent Fasting.",
         });
       }
 
