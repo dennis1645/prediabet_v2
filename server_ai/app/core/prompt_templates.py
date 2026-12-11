@@ -311,6 +311,16 @@ def is_progress_tracker_query(user_query: str) -> bool:
     return any(p in ql for p in patterns)
 
 
+def is_diet_status_query(user_query: str) -> bool:
+    """Mendeteksi pertanyaan seputar program diet aktif dan target kalori/makro harian pasien."""
+    ql = (user_query or "").lower().strip()
+    patterns = [
+        "diet apa", "menjalani diet", "program diet", "diet aktif", "diet saya",
+        "target kalori", "kalori harian saya", "target makro"
+    ]
+    return any(p in ql for p in patterns)
+
+
 def build_vllm_messages(
     user_query: str,
     clinical_dossier: str,
@@ -440,6 +450,26 @@ def build_vllm_messages(
             f"- Jika pasien bertanya kombinasi (misal 'Saya siapa? berapa berat badan saya?'): Jawab KEDUA pertanyaan tersebut secara runtut, jelas, ramah, dan percaya diri!\n"
             f"- DILARANG menyodorkan resep masakan jika pasien hanya bertanya identitas atau data fisik!\n"
             f"- Berikan kalimat penutup yang hangat dan tanyakan kebutuhan nutrisi atau menu yang ingin dikonsultasikan hari ini."
+        )
+    # 3.1. Jika pertanyaan tentang Program Diet Aktif & Target Kalori/Makro Harian
+    elif is_diet_status_query(user_query):
+        cal_val = getattr(user_context, "target_kalori", 1850) or 1850
+        karbo_val = getattr(user_context, "target_karbo", 200) or 200
+        prot_val = getattr(user_context, "target_protein", 90) or 90
+        lemak_val = getattr(user_context, "target_lemak", 60) or 60
+        current_user_content = (
+            f"Pesan Pasien: \"{user_query}\"\n\n"
+            f"[DATA PROGRAM DIET & TARGET RESMI PASIEN ({patient_name})]:\n"
+            f"- Program Diet Aktif: **{active_diet}**\n"
+            f"- Target Kalori Harian: **{cal_val} kkal/hari**\n"
+            f"- Target Makronutrien: Karbohidrat **{karbo_val}g** | Protein **{prot_val}g** | Lemak **{lemak_val}g**\n"
+            f"- Pantangan Alergi: {allergen_str}\n"
+            f"- Komorbiditas: {komorbid_str}\n\n"
+            f"[Instruksi Respon Program Diet & Target Kalori]:\n"
+            f"- Sapa '{patient_name}' dengan singkat dan ramah.\n"
+            f"- SEBUTKAN SECARA EKSPLISIT DAN PERSIS: Program Diet Aktif (**{active_diet}**), Target Kalori Harian (**{cal_val} kkal/hari**), dan Target Makronutrien (**{karbo_val}g karbo / {prot_val}g protein / {lemak_val}g lemak**).\n"
+            f"- Jika pasien juga meminta saran menu (misal makan malam), berikan **1 menu singkat saja** yang sesuai dengan **{active_diet}** serta 100% bebas dari pantangan ({allergen_str}) dan komorbiditas ({komorbid_str}).\n"
+            f"- DILARANG membacakan log sarapan atau daftar seluruh meal plan! Jawab ringkas dan jelas (maksimal 90 kata)."
         )
     # 4. Jika hanya sapaan pendek, test, atau ucapan terima kasih
     elif is_short_greeting_or_test(user_query):
