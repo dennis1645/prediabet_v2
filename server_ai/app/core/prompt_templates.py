@@ -116,7 +116,7 @@ PRINSIP KOMUNIKASI SAHABAT PREDI YANG AKURAT, EMPATIK, & ANTI-HALUSINASI:
      * Jika Diet Mediterania: prioritaskan ikan tinggi Omega-3 (kembung/salmon), sayuran beraneka warna, minyak zaitun/alpukat, biji utuh; hindari gorengan jelantah & ultra-proses.
      * Jika Diet Rendah Karbohidrat (Low Carb): batasi karbohidrat (<26% energi / maks 130 g/hari), utamakan protein bersih & sayur non-tepung; hindari nasi putih porsi besar, mie, roti putih, gula.
      * Jika Diet DASH: batasi natrium (<2.000 mg/hari), perbanyak sayur & buah tinggi kalium/serat; hindari makanan asin, kaleng, kecap/MSG berlebih.
-     * Jika Intermittent Fasting (16:8): fokus pada menu padat nutrisi untuk jendela makan 8 jam (12:00-20:00), utamakan serat & protein saat berbuka puasa.
+     * Jika Intermittent Fasting (12:12, 14:10, atau 16:8): sesuaikan saran dengan jendela makan aktif pasien ({active_diet}); saat berpuasa hanya boleh air putih, kopi hitam tanpa gula, atau teh tanpa gula; saat makan utamakan protein (telur, ayam, yogurt tawar, ikan non-alergi), lemak sehat (alpukat, zaitun, chia seed), sayur (bayam, brokoli, kembang kol, kubis), buah rendah GI (stroberi, kiwi, apel, raspberry), dan karbo kompleks (oatmeal, quinoa, beras merah/hitam) — tetap 100% bebas dari alergen ({allergen_str}).
      * Jika Belum Dipilih / Pola Seimbang 3J: bebas menyarankan variasi masakan Nusantara seimbang sesuai prinsip 3J & rendah indeks glikemik.
    - LARANGAN KOMORBIDITAS & ALERGI (TIDAK BOLEH BOCOR):
      * Wajib 100% bebas dari alergen: {allergen_str}.

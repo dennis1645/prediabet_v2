@@ -37,13 +37,20 @@ export function getDietDetail(req, res) {
 
 export function activateDiet(req, res) {
   try {
-    const { dietId } = req.body;
+    const {
+      dietId,
+      ifPattern: rawIfPattern,
+      ifStartHour: rawIfStartHour,
+      absoluteFlags = {},
+      specialConditions = {},
+      doctorApproved = false,
+    } = req.body;
     const selectedDiet = DIET_CATALOG[dietId];
 
-    if (dietId && DIET_CATALOG[dietId] && dietId !== "mediterania") {
+    if (dietId && DIET_CATALOG[dietId] && !["mediterania", "intermittent_fasting"].includes(dietId)) {
       return res.status(400).json({
         success: false,
-        message: `Program ${DIET_CATALOG[dietId].nama} masih dalam tahap pengembangan (Coming Soon). Saat ini program yang aktif penuh adalah Diet Mediterania.`,
+        message: `Program ${DIET_CATALOG[dietId].nama} masih dalam tahap pengembangan (Coming Soon). Saat ini program yang aktif penuh adalah Diet Mediterania dan Intermittent Fasting.`,
       });
     }
 
@@ -62,9 +69,78 @@ export function activateDiet(req, res) {
     const profile = JSON.parse(profileRow.full_profile_data);
     const analysis = JSON.parse(profileRow.analysis_result);
 
+    // Validasi keamanan klinis khusus Intermittent Fasting
+    let ifPattern = null;
+    let ifStartHour = null;
+    let ifWindowLabel = null;
+    if (dietId === "intermittent_fasting") {
+      const usia = parseFloat(profile.usia) || 0;
+      const isUnder18 = usia > 0 && usia < 18;
+      if (isUnder18 || absoluteFlags?.pregnantOrNursing || absoluteFlags?.eatingDisorderHistory) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Intermittent Fasting TIDAK DIPERBOLEHKAN bagi ibu hamil/menyusui/program hamil, anak & remaja (<18 tahun), atau individu dengan riwayat gangguan makan.",
+        });
+      }
+
+      const komorbidStr = (
+        Array.isArray(profile.komorbiditas) ? profile.komorbiditas.join(" ") : String(profile.komorbiditas || "")
+      ).toLowerCase();
+      const hasProfileSpecial = /insulin|diabetes tipe 1|ginjal|maag|gerd|tekanan darah rendah|hipotensi/.test(komorbidStr);
+      const hasAnySpecial =
+        hasProfileSpecial ||
+        Boolean(
+          specialConditions?.type1OrInsulin ||
+            specialConditions?.type2WithMeds ||
+            specialConditions?.kidneyDisorder ||
+            specialConditions?.severeGerdOrLowBp
+        );
+      if (hasAnySpecial && !doctorApproved) {
+        return res.status(400).json({
+          success: false,
+          message:
+            "Kondisi medis khusus terdeteksi (Diabetes Tipe 1/Insulin, Diabetes Tipe 2 dengan obat tertentu, Gangguan Ginjal, atau Maag/GERD parah/Tekanan Darah Rendah). Wajib berkonsultasi dan mendapat persetujuan dokter terlebih dahulu sebelum mengaktifkan Intermittent Fasting.",
+        });
+      }
+
+      ifPattern = ["12:12", "14:10", "16:8"].includes(rawIfPattern) ? rawIfPattern : "16:8";
+      const eatHoursMap = { "12:12": 12, "14:10": 10, "16:8": 8 };
+      const defaultStartMap = { "12:12": 8, "14:10": 10, "16:8": 12 };
+      const parsedStart = Number(rawIfStartHour);
+      ifStartHour =
+        rawIfStartHour !== undefined && rawIfStartHour !== null && Number.isFinite(parsedStart)
+          ? Math.max(0, Math.min(23, Math.floor(parsedStart)))
+          : defaultStartMap[ifPattern];
+      const endHour = (ifStartHour + eatHoursMap[ifPattern]) % 24;
+      const fmtH = (h) => `${String(h).padStart(2, "0")}:00`;
+      ifWindowLabel = `${fmtH(ifStartHour)}–${fmtH(endHour)}`;
+
+      profile.if_pattern = ifPattern;
+      profile.if_start_hour = ifStartHour;
+      profile.if_window_label = ifWindowLabel;
+      profile.if_doctor_approved = Boolean(doctorApproved);
+      analysis.if_pattern = ifPattern;
+      analysis.if_start_hour = ifStartHour;
+      analysis.if_window_label = ifWindowLabel;
+      analysis.if_doctor_approved = Boolean(doctorApproved);
+    } else {
+      delete profile.if_pattern;
+      delete profile.if_start_hour;
+      delete profile.if_window_label;
+      delete analysis.if_pattern;
+      delete analysis.if_start_hour;
+      delete analysis.if_window_label;
+    }
+
+    const activeDietLabel =
+      dietId === "intermittent_fasting"
+        ? `Intermittent Fasting (${ifPattern} • ${ifWindowLabel})`
+        : selectedDiet.nama;
+
     // Update active diet
     profile.active_diet = dietId;
-    profile.active_diet_label = selectedDiet.nama;
+    profile.active_diet_label = activeDietLabel;
 
     // Recalculate macro targets based on chosen diet
     const macro = hitungTargetKaloriMakro(
@@ -72,7 +148,8 @@ export function activateDiet(req, res) {
       analysis.kategori_risiko,
       analysis.bmi,
       profile.jenis_kelamin,
-      dietId
+      dietId,
+      { ifPattern, ifWindow: ifWindowLabel }
     );
 
     analysis.target_kalori = macro.targetKalori;
@@ -83,13 +160,24 @@ export function activateDiet(req, res) {
       analysis.catatan_pola_makan[0] = macro.catatanDiet;
     }
     analysis.active_diet = dietId;
-    analysis.active_diet_label = selectedDiet.nama;
+    analysis.active_diet_label = activeDietLabel;
 
     // Regenerate meal plan for new diet
     const allergies = extractAllergies(profile);
 
-    const nextFreq = dietId === "intermittent_fasting" ? "2_kali" : (profile.meal_frequency || "normal_3j");
-    const freqMeta = MEAL_FREQUENCY_OPTIONS[nextFreq] || MEAL_FREQUENCY_OPTIONS.normal_3j;
+    const nextFreq =
+      dietId === "intermittent_fasting"
+        ? ifPattern === "12:12"
+          ? "normal_3j"
+          : "2_kali"
+        : profile.meal_frequency || "normal_3j";
+    const freqMeta =
+      dietId === "intermittent_fasting"
+        ? {
+            label: `Jendela Makan IF ${ifPattern} (${ifWindowLabel})`,
+            short: ifPattern === "12:12" ? `3x makan + 1x selingan (${ifWindowLabel})` : `2x makan + 1x selingan (${ifWindowLabel})`,
+          }
+        : MEAL_FREQUENCY_OPTIONS[nextFreq] || MEAL_FREQUENCY_OPTIONS.normal_3j;
     profile.meal_frequency = nextFreq;
     profile.pola_waktu_makan = freqMeta.label;
     analysis.meal_frequency = nextFreq;
@@ -99,7 +187,12 @@ export function activateDiet(req, res) {
     const excludeNames = Array.isArray(analysis.meal_plan)
       ? analysis.meal_plan.flatMap((s) => (Array.isArray(s.items) ? s.items.map((it) => it.nama) : []))
       : [];
-    analysis.meal_plan = generateDailyMealPlan(analysis.target_kalori, allergies, dietId, nextFreq, { profile, excludeNames });
+    analysis.meal_plan = generateDailyMealPlan(analysis.target_kalori, allergies, dietId, nextFreq, {
+      profile,
+      excludeNames,
+      if_pattern: ifPattern,
+      if_start_hour: ifStartHour,
+    });
 
     const now = new Date().toISOString();
     db.prepare("UPDATE profiles SET full_profile_data = ?, analysis_result = ?, updated_at = ? WHERE user_id = ?").run(
@@ -111,10 +204,10 @@ export function activateDiet(req, res) {
 
     res.json({
       success: true,
-      message: `Program ${selectedDiet.nama} berhasil diaktifkan! Target makro dan meal plan telah diperbarui.`,
+      message: `Program ${activeDietLabel} berhasil diaktifkan! Target makro dan jadwal meal plan telah diperbarui.`,
       data: {
         active_diet: dietId,
-        active_diet_label: selectedDiet.nama,
+        active_diet_label: activeDietLabel,
         analysis,
       },
     });
@@ -139,6 +232,12 @@ export function deactivateDiet(req, res) {
     profile.active_diet_label = "Belum Dipilih (Pola Seimbang 3J)";
     analysis.active_diet = "";
     analysis.active_diet_label = "Belum Dipilih (Pola Seimbang 3J)";
+    delete profile.if_pattern;
+    delete profile.if_start_hour;
+    delete profile.if_window_label;
+    delete analysis.if_pattern;
+    delete analysis.if_start_hour;
+    delete analysis.if_window_label;
 
     const macro = hitungTargetKaloriMakro(
       analysis.tdee,

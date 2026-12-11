@@ -98,10 +98,10 @@ export const api = {
   // Diets
   getDiets: () => request("/diet"),
   getDietDetail: (slug) => request(`/diet/${slug}`),
-  activateDiet: (dietId) =>
+  activateDiet: (dietId, options = {}) =>
     request("/diet/activate", {
       method: "POST",
-      body: JSON.stringify({ dietId }),
+      body: JSON.stringify({ dietId, ...options }),
     }),
   deactivateDiet: () =>
     request("/diet/deactivate", {

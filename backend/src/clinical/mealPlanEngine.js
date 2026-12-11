@@ -1,9 +1,11 @@
 export const DEFAULT_MEAL_POOL = {
   sarapan: [
     { nama: "Bubur Oatmeal Ayam Suwir", kalori: 320, porsi: "1 mangkok (200g)", gi: "Rendah (48)", kategori: "Karbo", karbo: 42, protein: 22, lemak: 6, gambar: "/food-images/bubur-oatmeal.jpg", tags: ["dash", "standar"] },
-    { nama: "Oatmeal Chia & Alpukat Mediterania", kalori: 290, porsi: "1 mangkok (200g)", gi: "Rendah (40)", kategori: "Karbo", karbo: 32, protein: 10, lemak: 13, gambar: "/food-images/oatmeal.jpg", tags: ["mediterania", "vegetarian"] },
-    { nama: "Bubur Oatmeal Kacang Hijau & Chia", kalori: 260, porsi: "1 mangkok (200g)", gi: "Rendah (42)", kategori: "Karbo", karbo: 38, protein: 11, lemak: 6, gambar: "/food-images/bubur-oatmeal.jpg", tags: ["mediterania", "dash", "vegetarian"] },
-    { nama: "Telur Rebus Setengah Matang", kalori: 78, porsi: "1 butir", gi: "Rendah (0)", kategori: "Lauk", karbo: 0.6, protein: 6.3, lemak: 5.3, gambar: "/food-images/telur-rebus.jpg", tags: ["rendah_karbo", "dash", "standar"] },
+    { nama: "Oatmeal Chia & Alpukat Mediterania", kalori: 290, porsi: "1 mangkok (200g)", gi: "Rendah (40)", kategori: "Karbo", karbo: 32, protein: 10, lemak: 13, gambar: "/food-images/oatmeal.jpg", tags: ["mediterania", "intermittent_fasting", "vegetarian"] },
+    { nama: "Yogurt Tawar, Chia Seed & Stroberi", kalori: 185, porsi: "1 mangkok (180g)", gi: "Rendah (25)", kategori: "Lauk", karbo: 14, protein: 12, lemak: 8, gambar: "/food-images/buah-apel.jpg", tags: ["intermittent_fasting", "vegetarian"] },
+    { nama: "Quinoa Panggang & Telur Rebus Alpukat", kalori: 310, porsi: "1 porsi (200g)", gi: "Rendah (38)", kategori: "Karbo", karbo: 30, protein: 15, lemak: 14, gambar: "/food-images/telur-rebus.jpg", tags: ["intermittent_fasting", "mediterania"] },
+    { nama: "Bubur Oatmeal Kacang Hijau & Chia", kalori: 260, porsi: "1 mangkok (200g)", gi: "Rendah (42)", kategori: "Karbo", karbo: 38, protein: 11, lemak: 6, gambar: "/food-images/bubur-oatmeal.jpg", tags: ["mediterania", "dash", "intermittent_fasting", "vegetarian"] },
+    { nama: "Telur Rebus Setengah Matang", kalori: 78, porsi: "1 butir", gi: "Rendah (0)", kategori: "Lauk", karbo: 0.6, protein: 6.3, lemak: 5.3, gambar: "/food-images/telur-rebus.jpg", tags: ["rendah_karbo", "dash", "standar", "intermittent_fasting"] },
     { nama: "Telur Dadar Sayur Minyak Zaitun", kalori: 155, porsi: "1 porsi", gi: "Rendah (10)", kategori: "Lauk", karbo: 3, protein: 12, lemak: 10, gambar: "/food-images/telur-dadar.jpg", tags: ["mediterania", "rendah_karbo"] },
     { nama: "Roti Gandum Utuh Panggang", kalori: 140, porsi: "2 lembar", gi: "Rendah (50)", kategori: "Karbo", karbo: 24, protein: 6, lemak: 2, gambar: "/food-images/roti-gandum.jpg", tags: ["mediterania", "dash", "vegetarian"] },
     { nama: "Omelet Bayam Jamur Minyak Zaitun", kalori: 165, porsi: "1 porsi", gi: "Rendah (10)", kategori: "Lauk", karbo: 3, protein: 14, lemak: 11, gambar: "/food-images/omelet.jpg", tags: ["rendah_karbo", "mediterania"] },
@@ -11,24 +13,29 @@ export const DEFAULT_MEAL_POOL = {
     { nama: "Ubi Rebus Gurih", kalori: 130, porsi: "1 buah sedang", gi: "Sedang (54)", kategori: "Karbo", karbo: 30, protein: 2, lemak: 0.5, gambar: "/food-images/ubi-rebus.jpg", tags: ["dash", "standar", "vegetarian"] },
   ],
   selingan_pagi: [
-    { nama: "Apel Malang Segar", kalori: 65, porsi: "1 buah sedang", gi: "Rendah (36)", kategori: "Buah", karbo: 15, protein: 0.3, lemak: 0.2, gambar: "/food-images/buah-apel.jpg", tags: ["dash", "rendah_karbo", "standar", "vegetarian"] },
+    { nama: "Apel Malang Segar", kalori: 65, porsi: "1 buah sedang", gi: "Rendah (36)", kategori: "Buah", karbo: 15, protein: 0.3, lemak: 0.2, gambar: "/food-images/buah-apel.jpg", tags: ["dash", "rendah_karbo", "standar", "intermittent_fasting", "vegetarian"] },
+    { nama: "Stroberi, Kiwi & Raspberry Segar", kalori: 75, porsi: "1 mangkok kecil (150g)", gi: "Rendah (28)", kategori: "Buah", karbo: 16, protein: 1.2, lemak: 0.4, gambar: "/food-images/buah-pir.jpg", tags: ["intermittent_fasting", "mediterania", "vegetarian"] },
     { nama: "Pir Hijau Potong", kalori: 75, porsi: "1 buah sedang", gi: "Rendah (38)", kategori: "Buah", karbo: 18, protein: 0.5, lemak: 0.2, gambar: "/food-images/buah-pir.jpg", tags: ["mediterania", "dash", "vegetarian"] },
-    { nama: "Kacang Almond Panggang Tawar", kalori: 95, porsi: "12 butir (15g)", gi: "Rendah (15)", kategori: "Snack", karbo: 3, protein: 3.5, lemak: 8, gambar: "/food-images/almond.jpg", tags: ["mediterania", "rendah_karbo", "dash", "vegetarian"] },
+    { nama: "Kacang Almond Panggang Tawar", kalori: 95, porsi: "12 butir (15g)", gi: "Rendah (15)", kategori: "Snack", karbo: 3, protein: 3.5, lemak: 8, gambar: "/food-images/almond.jpg", tags: ["mediterania", "rendah_karbo", "dash", "intermittent_fasting", "vegetarian"] },
     { nama: "Pisang Kepok Kukus", kalori: 90, porsi: "1 buah sedang", gi: "Rendah (45)", kategori: "Buah", karbo: 22, protein: 1.1, lemak: 0.3, gambar: "/food-images/pisang.jpg", tags: ["dash", "standar", "vegetarian"] },
     { nama: "Salad Sayur Segar Saus Lemon", kalori: 85, porsi: "1 mangkuk kecil", gi: "Rendah (15)", kategori: "Sayur", karbo: 8, protein: 2, lemak: 5, gambar: "/food-images/salad-sayur.jpg", tags: ["mediterania", "rendah_karbo", "vegetarian"] },
   ],
   makan_siang: [
-    { nama: "Nasi Beras Merah Pulen", kalori: 215, porsi: "1 centong (150g)", gi: "Sedang (55)", kategori: "Karbo", karbo: 45, protein: 4.5, lemak: 1.6, gambar: "/food-images/nasi-merah.jpg", tags: ["mediterania", "dash", "standar", "vegetarian"] },
+    { nama: "Nasi Beras Merah Pulen", kalori: 215, porsi: "1 centong (150g)", gi: "Sedang (55)", kategori: "Karbo", karbo: 45, protein: 4.5, lemak: 1.6, gambar: "/food-images/nasi-merah.jpg", tags: ["mediterania", "dash", "standar", "intermittent_fasting", "vegetarian"] },
+    { nama: "Beras Hitam & Quinoa Pulen", kalori: 195, porsi: "1 centong (130g)", gi: "Rendah (42)", kategori: "Karbo", karbo: 39, protein: 5.5, lemak: 1.8, gambar: "/food-images/nasi-merah.jpg", tags: ["intermittent_fasting", "mediterania", "vegetarian"] },
     { nama: "Nasi Putih Porsi Terukur (100g)", kalori: 175, porsi: "1 centong kecil (100g)", gi: "Sedang (65)", kategori: "Karbo", karbo: 38, protein: 3.2, lemak: 0.3, gambar: "/food-images/nasi-putih.jpg", tags: ["standar", "vegetarian"] },
     { nama: "Kentang Rebus Bumbu Oregano", kalori: 120, porsi: "1 buah sedang", gi: "Sedang (56)", kategori: "Karbo", karbo: 26, protein: 2.5, lemak: 0.2, gambar: "/food-images/kentang-rebus.jpg", tags: ["mediterania", "dash", "vegetarian"] },
-    { nama: "Pepes Ikan Mas Bumbu Kuning", kalori: 180, porsi: "1 ekor sedang", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 26, lemak: 7.5, gambar: "/food-images/pepes-ikan.jpg", tags: ["mediterania", "rendah_karbo", "dash"] },
+    { nama: "Ikan Salmon Panggang Brokoli & Kembang Kol", kalori: 230, porsi: "1 fillet (120g)", gi: "Rendah (0)", kategori: "Lauk", karbo: 4, protein: 27, lemak: 11, gambar: "/food-images/ikan-bakar.jpg", tags: ["intermittent_fasting", "mediterania", "rendah_karbo"] },
+    { nama: "Pepes Ikan Mas Bumbu Kuning", kalori: 180, porsi: "1 ekor sedang", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 26, lemak: 7.5, gambar: "/food-images/pepes-ikan.jpg", tags: ["mediterania", "rendah_karbo", "dash", "intermittent_fasting"] },
     { nama: "Ikan Bakar Bumbu Rempah Tanpa Minyak", kalori: 190, porsi: "1 ekor sedang", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 25, lemak: 8, gambar: "/food-images/ikan-bakar.jpg", tags: ["mediterania", "rendah_karbo"] },
-    { nama: "Dada Ayam Bakar Bumbu Rujak", kalori: 210, porsi: "1 potong (120g)", gi: "Rendah (0)", kategori: "Lauk", karbo: 3, protein: 31, lemak: 8, gambar: "/food-images/dada-ayam.jpg", tags: ["rendah_karbo", "dash", "standar"] },
+    { nama: "Dada Ayam Bakar Bumbu Rujak", kalori: 210, porsi: "1 potong (120g)", gi: "Rendah (0)", kategori: "Lauk", karbo: 3, protein: 31, lemak: 8, gambar: "/food-images/dada-ayam.jpg", tags: ["rendah_karbo", "dash", "standar", "intermittent_fasting"] },
+    { nama: "Dada Ayam Panggang Kembang Kol & Kubis", kalori: 205, porsi: "1 porsi (150g)", gi: "Rendah (15)", kategori: "Lauk", karbo: 6, protein: 29, lemak: 6.5, gambar: "/food-images/dada-ayam.jpg", tags: ["intermittent_fasting", "mediterania", "rendah_karbo"] },
     { nama: "Ayam Taliwang Panggang Tanpa Kulit", kalori: 205, porsi: "1 potong dada", gi: "Rendah (0)", kategori: "Lauk", karbo: 3, protein: 28, lemak: 8, gambar: "/food-images/ayam-taliwang.jpg", tags: ["standar", "rendah_karbo"] },
     { nama: "Ayam Ungkep Panggang Lengkuas Tanpa Kulit", kalori: 195, porsi: "1 potong dada", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 29, lemak: 7.5, gambar: "/food-images/ayam-goreng.jpg", tags: ["rendah_karbo", "dash", "standar"] },
     { nama: "Pepes Tahu Jamur Kemangi", kalori: 135, porsi: "2 bungkus sedang", gi: "Rendah (15)", kategori: "Lauk", karbo: 5, protein: 13, lemak: 6.5, gambar: "/food-images/tahu.jpg", tags: ["rendah_karbo", "mediterania", "dash", "vegetarian"] },
-    { nama: "Sayur Bening Bayam Oyong Jagung", kalori: 85, porsi: "1 mangkuk kecil", gi: "Rendah (35)", kategori: "Sayur", karbo: 14, protein: 3.5, lemak: 0.8, gambar: "/food-images/sayur-bening.jpg", tags: ["dash", "standar", "vegetarian"] },
-    { nama: "Salad Sayur Mediterania Minyak Zaitun", kalori: 110, porsi: "1 porsi", gi: "Rendah (15)", kategori: "Sayur", karbo: 8, protein: 3, lemak: 7, gambar: "/food-images/salad-sayur.jpg", tags: ["mediterania", "rendah_karbo", "vegetarian"] },
+    { nama: "Sayur Bening Bayam Oyong Jagung", kalori: 85, porsi: "1 mangkuk kecil", gi: "Rendah (35)", kategori: "Sayur", karbo: 14, protein: 3.5, lemak: 0.8, gambar: "/food-images/sayur-bening.jpg", tags: ["dash", "standar", "intermittent_fasting", "vegetarian"] },
+    { nama: "Salad Sayur Mediterania Minyak Zaitun", kalori: 110, porsi: "1 porsi", gi: "Rendah (15)", kategori: "Sayur", karbo: 8, protein: 3, lemak: 7, gambar: "/food-images/salad-sayur.jpg", tags: ["mediterania", "rendah_karbo", "intermittent_fasting", "vegetarian"] },
+    { nama: "Tumis Brokoli, Kembang Kol & Kubis", kalori: 95, porsi: "1 mangkok", gi: "Rendah (18)", kategori: "Sayur", karbo: 9, protein: 4.5, lemak: 4.5, gambar: "/food-images/capcay.jpg", tags: ["intermittent_fasting", "mediterania", "rendah_karbo", "vegetarian"] },
     { nama: "Tumis Kangkung Bawang Putih", kalori: 90, porsi: "1 porsi", gi: "Rendah (20)", kategori: "Sayur", karbo: 7, protein: 3, lemak: 5, gambar: "/food-images/kangkung.jpg", tags: ["standar", "mediterania", "vegetarian"] },
     { nama: "Tempe Bacem Kukus Tanpa Minyak", kalori: 95, porsi: "2 potong sedang", gi: "Rendah (20)", kategori: "Lauk", karbo: 6, protein: 9, lemak: 4, gambar: "/food-images/tempe.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
     { nama: "Gado-Gado Sayur Saus Sedang", kalori: 190, porsi: "1 porsi", gi: "Rendah (40)", kategori: "Sayur", karbo: 16, protein: 8, lemak: 9, gambar: "/food-images/gado-gado.jpg", tags: ["standar", "vegetarian"] },
@@ -38,7 +45,8 @@ export const DEFAULT_MEAL_POOL = {
   ],
   selingan_sore: [
     { nama: "Pepaya Potong Jeruk Nipis", kalori: 70, porsi: "1 piring kecil", gi: "Rendah (40)", kategori: "Buah", karbo: 16, protein: 0.8, lemak: 0.3, gambar: "/food-images/buah-pepaya.jpg", tags: ["dash", "standar", "vegetarian"] },
-    { nama: "Alpukat Potong Segar", kalori: 110, porsi: "1/2 buah", gi: "Rendah (15)", kategori: "Buah", karbo: 6, protein: 1.5, lemak: 9, gambar: "/food-images/alpukat.jpg", tags: ["rendah_karbo", "mediterania", "vegetarian"] },
+    { nama: "Alpukat Potong Segar", kalori: 110, porsi: "1/2 buah", gi: "Rendah (15)", kategori: "Buah", karbo: 6, protein: 1.5, lemak: 9, gambar: "/food-images/alpukat.jpg", tags: ["rendah_karbo", "mediterania", "intermittent_fasting", "vegetarian"] },
+    { nama: "Kiwi & Stroberi Segar", kalori: 80, porsi: "1 mangkok kecil", gi: "Rendah (32)", kategori: "Buah", karbo: 17, protein: 1.3, lemak: 0.5, gambar: "/food-images/buah-pir.jpg", tags: ["intermittent_fasting", "mediterania", "vegetarian"] },
     { nama: "Jagung Manis Rebus", kalori: 95, porsi: "1/2 tongkol", gi: "Sedang (52)", kategori: "Snack", karbo: 20, protein: 3.2, lemak: 1.2, gambar: "/food-images/jagung-rebus.jpg", tags: ["dash", "standar", "vegetarian"] },
     { nama: "Apel Malang & Kayu Manis", kalori: 70, porsi: "1 buah sedang", gi: "Rendah (36)", kategori: "Buah", karbo: 15, protein: 0.4, lemak: 0.2, gambar: "/food-images/buah-apel.jpg", tags: ["mediterania", "vegetarian"] },
   ],
@@ -52,10 +60,11 @@ export const DEFAULT_MEAL_POOL = {
     { nama: "Pepes Ikan Mas Kemangi", kalori: 180, porsi: "1 ekor sedang", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 26, lemak: 7.5, gambar: "/food-images/pepes-ikan.jpg", tags: ["mediterania", "rendah_karbo"] },
     { nama: "Tahu Sutra Kukus Tabur Daun Bawang", kalori: 75, porsi: "1 potong besar", gi: "Rendah (15)", kategori: "Lauk", karbo: 2, protein: 8, lemak: 4, gambar: "/food-images/tahu.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
     { nama: "Sup Tahu Jamur Kuah Bening", kalori: 130, porsi: "1 mangkok", gi: "Rendah (18)", kategori: "Lauk", karbo: 6, protein: 11, lemak: 5.5, gambar: "/food-images/tahu.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
-    { nama: "Tumis Brokoli Edamame & Tempe", kalori: 165, porsi: "1 porsi", gi: "Rendah (22)", kategori: "Lauk", karbo: 10, protein: 14, lemak: 7, gambar: "/food-images/tempe.jpg", tags: ["mediterania", "dash", "rendah_karbo", "vegetarian"] },
+    { nama: "Tumis Brokoli Edamame & Tempe", kalori: 165, porsi: "1 porsi", gi: "Rendah (22)", kategori: "Lauk", karbo: 10, protein: 14, lemak: 7, gambar: "/food-images/tempe.jpg", tags: ["mediterania", "dash", "rendah_karbo", "intermittent_fasting", "vegetarian"] },
+    { nama: "Ikan Salmon / Kembung Kukus Brokoli", kalori: 215, porsi: "1 porsi", gi: "Rendah (0)", kategori: "Lauk", karbo: 4, protein: 26, lemak: 10, gambar: "/food-images/pepes-ikan.jpg", tags: ["intermittent_fasting", "mediterania", "rendah_karbo"] },
     { nama: "Tumis Buncis & Wortel Minyak Jagung", kalori: 95, porsi: "1 porsi", gi: "Rendah (30)", kategori: "Sayur", karbo: 12, protein: 2.8, lemak: 3.5, gambar: "/food-images/buncis-wortel.jpg", tags: ["dash", "rendah_karbo", "standar", "vegetarian"] },
-    { nama: "Sayur Bayam Bening Segar", kalori: 65, porsi: "1 mangkok", gi: "Rendah (15)", kategori: "Sayur", karbo: 9, protein: 3, lemak: 0.6, gambar: "/food-images/sayur-bayam.jpg", tags: ["standar", "mediterania", "vegetarian"] },
-    { nama: "Salad Sayur & Minyak Zaitun", kalori: 95, porsi: "1 porsi", gi: "Rendah (15)", kategori: "Sayur", karbo: 7, protein: 2.5, lemak: 6.5, gambar: "/food-images/salad-sayur.jpg", tags: ["mediterania", "rendah_karbo", "vegetarian"] },
+    { nama: "Sayur Bayam Bening Segar", kalori: 65, porsi: "1 mangkok", gi: "Rendah (15)", kategori: "Sayur", karbo: 9, protein: 3, lemak: 0.6, gambar: "/food-images/sayur-bayam.jpg", tags: ["standar", "mediterania", "intermittent_fasting", "vegetarian"] },
+    { nama: "Salad Sayur & Minyak Zaitun", kalori: 95, porsi: "1 porsi", gi: "Rendah (15)", kategori: "Sayur", karbo: 7, protein: 2.5, lemak: 6.5, gambar: "/food-images/salad-sayur.jpg", tags: ["mediterania", "rendah_karbo", "intermittent_fasting", "vegetarian"] },
     { nama: "Lalapan Segar & Sambal Tomat Tanpa Gula", kalori: 55, porsi: "1 piring kecil (120g)", gi: "Rendah (15)", kategori: "Sayur", karbo: 9, protein: 2, lemak: 0.8, gambar: "/food-images/sayur-bening.jpg", tags: ["dash", "rendah_karbo", "standar", "vegetarian"] },
   ],
 };
@@ -288,7 +297,7 @@ export function generateDailyMealPlan(
     if (dietKey === "rendah_karbo") {
       const lowCarbOnly = list.filter((item) => item.tags?.includes("rendah_karbo") || (item.karbo || 0) <= 18);
       if (lowCarbOnly.length >= minRequired) prioritized = lowCarbOnly;
-    } else if (dietKey !== "intermittent_fasting") {
+    } else {
       const tagged = list.filter((item) => item.tags?.includes(dietKey));
       if (tagged.length >= minRequired) prioritized = tagged;
     }
@@ -355,64 +364,109 @@ export function generateDailyMealPlan(
     return picked.filter(Boolean);
   };
 
-  // Susun slot dengan proporsi Kemenkes RI / PERKENI (Sarapan 25%, Makan Siang 30%, Makan Malam 25%, 2x Selingan 20%)
-  const isStandard3J = mainMeals === 3 && snacks === 2;
-  const mainWeightTotal = mainMeals * 3;
-  const snackWeightTotal = snacks * 1;
-  const totalWeight = Math.max(1, mainWeightTotal + snackWeightTotal);
+  // Susun slot dengan proporsi Kemenkes RI / PERKENI atau jadwal jendela makan IF (12:12 / 14:10 / 16:8)
+  const fmtHour = (hFloat) => {
+    const totalMins = Math.round(((hFloat % 24) + 24) % 24 * 60);
+    const hh = String(Math.floor(totalMins / 60)).padStart(2, "0");
+    const mm = String(totalMins % 60).padStart(2, "0");
+    return `${hh}:${mm}`;
+  };
 
-  const mainSlotDefs =
-    mainMeals === 1
-      ? [{ waktu: "Makan Siang Utama", jam: "12:30", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: 1 }]
-      : mainMeals === 2
-      ? [
-          { waktu: dietKey === "intermittent_fasting" ? "Makan Siang (Buka Jendela 12:00)" : "Makan Siang", jam: "12:00", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: snacks > 0 ? 0.45 : 0.55 },
-          { waktu: dietKey === "intermittent_fasting" ? "Makan Malam (Tutup Jendela 19:30)" : "Makan Malam", jam: "19:30", pool: DEFAULT_MEAL_POOL.makan_malam, isBalanced: false, ratio: snacks > 0 ? 0.40 : 0.45 },
-        ]
-      : [
-          { waktu: "Sarapan Pagi", jam: "07:00", pool: DEFAULT_MEAL_POOL.sarapan, isBreakfast: true, ratio: isStandard3J ? 0.25 : 3 / totalWeight },
-          { waktu: "Makan Siang", jam: "12:30", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: isStandard3J ? 0.30 : 3 / totalWeight },
-          { waktu: "Makan Malam", jam: "19:00", pool: DEFAULT_MEAL_POOL.makan_malam, isBalanced: false, ratio: isStandard3J ? 0.25 : 3 / totalWeight },
-        ];
+  let combinedSlots = [];
+  if (dietKey === "intermittent_fasting") {
+    const ifPattern = options?.if_pattern || options?.profile?.if_pattern || "16:8";
+    const defaultStartMap = { "12:12": 8, "14:10": 10, "16:8": 12 };
+    const rawStart = options?.if_start_hour ?? options?.profile?.if_start_hour;
+    const startH = Number.isFinite(Number(rawStart)) ? Number(rawStart) : (defaultStartMap[ifPattern] ?? 12);
 
-  const snackRatio = isStandard3J ? 0.10 : 1 / totalWeight;
-  const snackSlotDefs = [
-    { waktu: "Selingan Pagi", jam: "10:00", pool: DEFAULT_MEAL_POOL.selingan_pagi, ratio: snackRatio },
-    { waktu: "Selingan Sore", jam: "16:00", pool: DEFAULT_MEAL_POOL.selingan_sore, ratio: snackRatio },
-    { waktu: "Selingan Malam", jam: "21:00", pool: DEFAULT_MEAL_POOL.selingan_pagi, ratio: snackRatio },
-  ].slice(0, snacks);
+    if (ifPattern === "12:12") {
+      const t1 = fmtHour(startH);
+      const t2 = fmtHour(startH + 5);
+      const t3 = fmtHour(startH + 8.5);
+      const t4 = fmtHour(startH + 11.5);
+      combinedSlots = [
+        { waktu: `Mulai Makan / Sarapan (${t1})`, jam: t1, target_kalori_slot: Math.round(targetKalori * 0.30), items: pickByDiet(DEFAULT_MEAL_POOL.sarapan, 2) },
+        { waktu: `Makan Siang IF (${t2})`, jam: t2, target_kalori_slot: Math.round(targetKalori * 0.35), items: pickBalancedMainMeal(DEFAULT_MEAL_POOL.makan_siang) },
+        { waktu: `Camilan Jendela Makan (${t3})`, jam: t3, target_kalori_slot: Math.round(targetKalori * 0.10), items: pickByDiet(DEFAULT_MEAL_POOL.selingan_sore, 1) },
+        { waktu: `Makan Terakhir Sebelum Puasa (${t4})`, jam: t4, target_kalori_slot: Math.round(targetKalori * 0.25), items: pickBalancedMainMeal(DEFAULT_MEAL_POOL.makan_malam) },
+      ];
+    } else if (ifPattern === "14:10") {
+      const t1 = fmtHour(startH);
+      const t2 = fmtHour(startH + 5);
+      const t3 = fmtHour(startH + 9.5);
+      combinedSlots = [
+        { waktu: `Buka Jendela Makan (${t1})`, jam: t1, target_kalori_slot: Math.round(targetKalori * 0.45), items: pickBalancedMainMeal(DEFAULT_MEAL_POOL.makan_siang) },
+        { waktu: `Camilan Sehat IF (${t2})`, jam: t2, target_kalori_slot: Math.round(targetKalori * 0.15), items: pickByDiet(DEFAULT_MEAL_POOL.selingan_pagi, 2) },
+        { waktu: `Makan Terakhir Sebelum Puasa (${t3})`, jam: t3, target_kalori_slot: Math.round(targetKalori * 0.40), items: pickBalancedMainMeal(DEFAULT_MEAL_POOL.makan_malam) },
+      ];
+    } else {
+      // 16:8 (default 12:00 - 20:00)
+      const t1 = fmtHour(startH);
+      const t2 = fmtHour(startH + 4);
+      const t3 = fmtHour(startH + 7.5);
+      combinedSlots = [
+        { waktu: `Mulai Makan / Buka Jendela (${t1})`, jam: t1, target_kalori_slot: Math.round(targetKalori * 0.45), items: pickBalancedMainMeal(DEFAULT_MEAL_POOL.makan_siang) },
+        { waktu: `Makan / Camilan Sehat (${t2})`, jam: t2, target_kalori_slot: Math.round(targetKalori * 0.15), items: pickByDiet(DEFAULT_MEAL_POOL.selingan_sore, 2) },
+        { waktu: `Makan Terakhir Sebelum Puasa (${t3})`, jam: t3, target_kalori_slot: Math.round(targetKalori * 0.40), items: pickBalancedMainMeal(DEFAULT_MEAL_POOL.makan_malam) },
+      ];
+    }
+  } else {
+    const isStandard3J = mainMeals === 3 && snacks === 2;
+    const mainWeightTotal = mainMeals * 3;
+    const snackWeightTotal = snacks * 1;
+    const totalWeight = Math.max(1, mainWeightTotal + snackWeightTotal);
 
-  const combinedSlots = [];
-  mainSlotDefs.forEach((def, idx) => {
-    const slotTarget = Math.round(targetKalori * def.ratio);
-    combinedSlots.push({
-      waktu: def.waktu,
-      jam: def.jam,
-      target_kalori_slot: slotTarget,
-      items: def.isBreakfast ? pickByDiet(def.pool, 2) : pickBalancedMainMeal(def.pool, def.isBalanced),
-    });
-    if (snackSlotDefs[idx]) {
-      const sTarget = Math.round(targetKalori * snackSlotDefs[idx].ratio);
-      const snackCount = sTarget >= 160 && snackSlotDefs[idx].pool.length >= 2 ? 2 : 1;
+    const mainSlotDefs =
+      mainMeals === 1
+        ? [{ waktu: "Makan Siang Utama", jam: "12:30", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: 1 }]
+        : mainMeals === 2
+        ? [
+            { waktu: "Makan Siang", jam: "12:00", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: snacks > 0 ? 0.45 : 0.55 },
+            { waktu: "Makan Malam", jam: "19:30", pool: DEFAULT_MEAL_POOL.makan_malam, isBalanced: false, ratio: snacks > 0 ? 0.40 : 0.45 },
+          ]
+        : [
+            { waktu: "Sarapan Pagi", jam: "07:00", pool: DEFAULT_MEAL_POOL.sarapan, isBreakfast: true, ratio: isStandard3J ? 0.25 : 3 / totalWeight },
+            { waktu: "Makan Siang", jam: "12:30", pool: DEFAULT_MEAL_POOL.makan_siang, isBalanced: true, ratio: isStandard3J ? 0.30 : 3 / totalWeight },
+            { waktu: "Makan Malam", jam: "19:00", pool: DEFAULT_MEAL_POOL.makan_malam, isBalanced: false, ratio: isStandard3J ? 0.25 : 3 / totalWeight },
+          ];
+
+    const snackRatio = isStandard3J ? 0.10 : 1 / totalWeight;
+    const snackSlotDefs = [
+      { waktu: "Selingan Pagi", jam: "10:00", pool: DEFAULT_MEAL_POOL.selingan_pagi, ratio: snackRatio },
+      { waktu: "Selingan Sore", jam: "16:00", pool: DEFAULT_MEAL_POOL.selingan_sore, ratio: snackRatio },
+      { waktu: "Selingan Malam", jam: "21:00", pool: DEFAULT_MEAL_POOL.selingan_pagi, ratio: snackRatio },
+    ].slice(0, snacks);
+
+    mainSlotDefs.forEach((def, idx) => {
+      const slotTarget = Math.round(targetKalori * def.ratio);
       combinedSlots.push({
-        waktu: snackSlotDefs[idx].waktu,
-        jam: snackSlotDefs[idx].jam,
+        waktu: def.waktu,
+        jam: def.jam,
+        target_kalori_slot: slotTarget,
+        items: def.isBreakfast ? pickByDiet(def.pool, 2) : pickBalancedMainMeal(def.pool, def.isBalanced),
+      });
+      if (snackSlotDefs[idx]) {
+        const sTarget = Math.round(targetKalori * snackSlotDefs[idx].ratio);
+        const snackCount = sTarget >= 160 && snackSlotDefs[idx].pool.length >= 2 ? 2 : 1;
+        combinedSlots.push({
+          waktu: snackSlotDefs[idx].waktu,
+          jam: snackSlotDefs[idx].jam,
+          target_kalori_slot: sTarget,
+          items: pickByDiet(snackSlotDefs[idx].pool, snackCount),
+        });
+      }
+    });
+
+    for (let i = mainSlotDefs.length; i < snackSlotDefs.length; i++) {
+      const sTarget = Math.round(targetKalori * snackSlotDefs[i].ratio);
+      const snackCount = sTarget >= 160 && snackSlotDefs[i].pool.length >= 2 ? 2 : 1;
+      combinedSlots.push({
+        waktu: snackSlotDefs[i].waktu,
+        jam: snackSlotDefs[i].jam,
         target_kalori_slot: sTarget,
-        items: pickByDiet(snackSlotDefs[idx].pool, snackCount),
+        items: pickByDiet(snackSlotDefs[i].pool, snackCount),
       });
     }
-  });
-
-  // Jika snacks > mainMeals (misal 1 makan + 3 selingan), tambahkan sisa selingan
-  for (let i = mainSlotDefs.length; i < snackSlotDefs.length; i++) {
-    const sTarget = Math.round(targetKalori * snackSlotDefs[i].ratio);
-    const snackCount = sTarget >= 160 && snackSlotDefs[i].pool.length >= 2 ? 2 : 1;
-    combinedSlots.push({
-      waktu: snackSlotDefs[i].waktu,
-      jam: snackSlotDefs[i].jam,
-      target_kalori_slot: sTarget,
-      items: pickByDiet(snackSlotDefs[i].pool, snackCount),
-    });
   }
 
   // Pastikan jumlah target_kalori_slot persis sama dengan targetKalori harian

@@ -56,19 +56,19 @@ export const DIET_CATALOG = {
   },
   intermittent_fasting: {
     id: "intermittent_fasting",
-    nama: "Intermittent Fasting (Jendela Makan 16:8)",
+    nama: "Intermittent Fasting (12:12 / 14:10 / 16:8)",
     slug: "intermittent-fasting",
-    gambar: "https://images.unsplash.com/photo-1505576399279-565b52d4ac71?auto=format&fit=crop&w=1200&q=80",
-    ringkas: "Mengatur jendela waktu makan selama 8 jam (misal 12:00–20:00) dan puasa 16 jam untuk meningkatkan sensitivitas insulin basal.",
-    untuk_apa: "Membantu menurunkan kadar insulin puasa dan memperbaiki resistensi insulin apabila tidak disertai riwayat maag akut atau hipoglikemia.",
-    efek_makro: "Total kebutuhan kalori harian tetap terpenuhi penuh dalam 3 sesi makan terstruktur di jendela 12:00–20:00.",
+    gambar: "/food-images/alpukat.jpg",
+    ringkas: "Mengatur jendela waktu makan fleksibel (12:12, 14:10, atau 16:8) untuk membantu sensitivitas insulin basal dan keteraturan jadwal makan.",
+    untuk_apa: "Membantu menurunkan kadar insulin puasa dan memperbaiki resistensi insulin bila tidak ada kontraindikasi medis.",
+    efek_makro: "Penyesuaian kalori moderat (-100 kkal pada batas aman klinis) dengan fokus protein 25%, karbo kompleks 45%, dan lemak sehat 30% di dalam jendela makan.",
     komposisi: [
-      "Jendela makan aktif 8 jam (12:00–20:00), puasa air putih/teh tawar 16 jam.",
-      "Saat buka puasa (12:00), utamakan serat dan protein terlebih dahulu sebelum karbohidrat kompleks.",
-      "Tetap penuhi target protein dan hidrasi 2 liter air per hari.",
+      "Pilihan pola jendela makan: 12:12 (12 jam makan / 12 jam puasa), 14:10 (10 jam makan / 14 jam puasa), atau 16:8 (8 jam makan / 16 jam puasa).",
+      "Saat berpuasa hanya diperbolehkan: air putih, kopi hitam tanpa gula, atau teh tanpa gula.",
+      "Saat jendela makan dibuka, utamakan protein (telur, ikan/salmon, ayam, yogurt tawar), sayuran (bayam, brokoli, kembang kol, kubis), lemak sehat (alpukat, minyak zaitun, chia seed), buah rendah GI (stroberi, kiwi, apel, raspberry), dan karbohidrat kompleks (oatmeal, quinoa, beras merah/hitam).",
     ],
-    dianjurkan: ["Air putih & teh tawar saat puasa", "Protein tanpa lemak saat buka", "Sayuran berserat tinggi", "Karbohidrat kompleks porsi terukur"],
-    dibatasi: ["Balas dendam makan berlebih saat buka", "Minuman manis saat berbuka", "Tidur langsung setelah makan malam"],
+    dianjurkan: ["Protein: Telur, Salmon/Ikan, Ayam, Yogurt Tawar, Kacang (non-alergi)", "Lemak Sehat: Alpukat, Minyak Zaitun, Chia Seed", "Sayur & Buah: Bayam, Brokoli, Kembang Kol, Kubis, Stroberi, Kiwi, Apel, Raspberry", "Karbo Kompleks: Oatmeal, Quinoa, Beras Merah, Beras Hitam", "Saat Puasa: Air putih, Kopi hitam tanpa gula, Teh tanpa gula"],
+    dibatasi: ["Balas dendam makan berlebih saat buka jendela makan", "Minuman manis / gula saat berpuasa maupun berbuka", "Tidur langsung setelah makan terakhir"],
   },
 };
 
@@ -259,7 +259,7 @@ export function hitungSkorRisiko(profil, bmi) {
 /**
  * 4. Hitung Target Kalori & Makronutrien Harian — Prinsip 3J PERKENI
  */
-export function hitungTargetKaloriMakro(tdee, kategoriRisiko, bmi, jenisKelamin, activeDiet = null) {
+export function hitungTargetKaloriMakro(tdee, kategoriRisiko, bmi, jenisKelamin, activeDiet = null, dietOptions = {}) {
   let targetKalori = tdee;
 
   // Defisit kalori klinis untuk manajemen berat badan
@@ -327,6 +327,15 @@ export function hitungTargetKaloriMakro(tdee, kategoriRisiko, bmi, jenisKelamin,
     catatanDiet = `Diet Mediterania aktif (${targetKalori} kkal/hari): Karbo kompleks GI rendah 45% (${karboGram}g), Protein 22% (${proteinGram}g), Lemak sehat MUFA/PUFA 33% (${lemakGram}g). Utamakan ikan Omega-3, sayur berdaun hijau, tahu/tempe, dan minyak zaitun.`;
   } else if (activeDiet === "dash") {
     catatanDiet = "Diet DASH aktif: Pembatasan garam natrium <2.000 mg/hari dan peningkatan asupan kalium alami.";
+  } else if (activeDiet === "intermittent_fasting") {
+    const minSafe = gender === "laki-laki" ? 1500 : 1200;
+    targetKalori = Math.round(Math.max(minSafe, targetKalori - 100));
+    karboGram = Math.round((targetKalori * 0.45) / 4);
+    proteinGram = Math.round((targetKalori * 0.25) / 4);
+    lemakGram = Math.round((targetKalori * 0.30) / 9);
+    const ifPattern = dietOptions?.ifPattern || "16:8";
+    const ifWindow = dietOptions?.ifWindow || "12:00–20:00";
+    catatanDiet = `Intermittent Fasting (${ifPattern}, jendela makan ${ifWindow}) aktif (${targetKalori} kkal/hari): Karbo kompleks 45% (${karboGram}g), Protein 25% (${proteinGram}g), Lemak sehat 30% (${lemakGram}g). Saat berpuasa hanya minum air putih, kopi hitam tanpa gula, atau teh tanpa gula.`;
   }
 
   return {
@@ -426,8 +435,8 @@ export function hitungKesesuaianDiet(profil = {}, bmi = 23, kategoriRisiko = "")
   return scores
     .map((s) => ({
       ...s,
-      available: s.id === "mediterania",
-      coming_soon: s.id !== "mediterania",
+      available: s.id === "mediterania" || s.id === "intermittent_fasting",
+      coming_soon: s.id !== "mediterania" && s.id !== "intermittent_fasting",
     }))
     .sort((a, b) => {
       if (a.available !== b.available) return a.available ? -1 : 1;
