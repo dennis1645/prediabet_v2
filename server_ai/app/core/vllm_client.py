@@ -96,14 +96,15 @@ class VLLMInferenceClient:
             fitted_messages.pop(1)  # Hapus giliran chat_history tertua
 
         est_in = _est_tokens(fitted_messages)
-        if est_in > 2800 and len(fitted_messages[-1].get("content", "")) > 3000:
+        if est_in > 2700 and len(fitted_messages[-1].get("content", "")) > 2400:
+            last_txt = fitted_messages[-1]["content"]
             fitted_messages[-1] = {
                 **fitted_messages[-1],
-                "content": fitted_messages[-1]["content"][:3000] + "\n\n[Ringkasan konteks dipadatkan agar jawaban lengkap.]"
+                "content": last_txt[:900] + "\n...[dipadatkan]...\n" + last_txt[-1400:]
             }
             est_in = _est_tokens(fitted_messages)
 
-        safe_max_tokens = min(max_tokens, max(512, 4096 - est_in - 140))
+        safe_max_tokens = min(max_tokens, max(384, 4096 - est_in - 180))
         payload = {
             "model": target_model,
             "messages": fitted_messages,
@@ -117,10 +118,14 @@ class VLLMInferenceClient:
             vllm_logger.info("Mengirim payload chat completion ke %s (Max Tokens: %d, Est In: %d, Temp: %s)...", url, safe_max_tokens, est_in, temperature)
             async with httpx.AsyncClient(timeout=self.timeout) as client:
                 res = await client.post(url, headers=headers, json=payload)
-                if res.status_code == 400 and "maximum context length" in res.text.lower() and len(fitted_messages) > 2:
-                    vllm_logger.warning("Context overflow di vLLM, mencoba ulang tanpa chat_history...")
-                    compact_msgs = [fitted_messages[0], fitted_messages[-1]]
-                    compact_payload = {**payload, "messages": compact_msgs, "max_tokens": 900}
+                if res.status_code == 400 and "maximum context length" in res.text.lower():
+                    vllm_logger.warning("Context overflow di vLLM, mencoba ulang dengan prompt ringkas...")
+                    last_c = fitted_messages[-1].get("content", "")
+                    compact_msgs = [
+                        fitted_messages[0],
+                        {**fitted_messages[-1], "content": last_c[-1800:] if len(last_c) > 1800 else last_c},
+                    ]
+                    compact_payload = {**payload, "messages": compact_msgs, "max_tokens": 512}
                     res = await client.post(url, headers=headers, json=compact_payload)
 
                 if res.status_code == 200:
