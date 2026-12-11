@@ -96,7 +96,10 @@ export function activateDiet(req, res) {
     analysis.pola_waktu_makan = freqMeta.label;
     analysis.frekuensi_makan = freqMeta.short;
 
-    analysis.meal_plan = generateDailyMealPlan(analysis.target_kalori, allergies, dietId, nextFreq, { profile });
+    const excludeNames = Array.isArray(analysis.meal_plan)
+      ? analysis.meal_plan.flatMap((s) => (Array.isArray(s.items) ? s.items.map((it) => it.nama) : []))
+      : [];
+    analysis.meal_plan = generateDailyMealPlan(analysis.target_kalori, allergies, dietId, nextFreq, { profile, excludeNames });
 
     const now = new Date().toISOString();
     db.prepare("UPDATE profiles SET full_profile_data = ?, analysis_result = ?, updated_at = ? WHERE user_id = ?").run(
@@ -163,7 +166,10 @@ export function deactivateDiet(req, res) {
     analysis.pola_waktu_makan = resetFreqMeta.label;
     analysis.frekuensi_makan = resetFreqMeta.short;
 
-    analysis.meal_plan = generateDailyMealPlan(analysis.target_kalori, allergies, "", resetFreq, { profile });
+    const excludeNames = Array.isArray(analysis.meal_plan)
+      ? analysis.meal_plan.flatMap((s) => (Array.isArray(s.items) ? s.items.map((it) => it.nama) : []))
+      : [];
+    analysis.meal_plan = generateDailyMealPlan(analysis.target_kalori, allergies, "", resetFreq, { profile, excludeNames });
 
     const now = new Date().toISOString();
     db.prepare("UPDATE profiles SET full_profile_data = ?, analysis_result = ?, updated_at = ? WHERE user_id = ?").run(

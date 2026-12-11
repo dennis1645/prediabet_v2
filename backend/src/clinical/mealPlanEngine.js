@@ -1,47 +1,62 @@
 export const DEFAULT_MEAL_POOL = {
   sarapan: [
-    { nama: "Bubur Oatmeal Ayam Suwir", kalori: 320, porsi: "1 mangkok (200g)", gi: "Rendah (48)", kategori: "Karbo", karbo: 42, protein: 22, lemak: 6, gambar: "/food-images/bubur-oatmeal.jpg", tags: ["mediterania", "dash", "standar"] },
-    { nama: "Bubur Oatmeal Kacang Hijau & Chia", kalori: 260, porsi: "1 mangkok (200g)", gi: "Rendah (42)", kategori: "Karbo", karbo: 38, protein: 11, lemak: 6, gambar: "/food-images/bubur-oatmeal.jpg", tags: ["mediterania", "dash", "standar", "vegetarian"] },
-    { nama: "Telur Rebus Setengah Matang", kalori: 78, porsi: "1 butir", gi: "Rendah (0)", kategori: "Lauk", karbo: 0.6, protein: 6.3, lemak: 5.3, gambar: "/food-images/telur-rebus.jpg", tags: ["rendah_karbo", "mediterania", "dash", "standar"] },
-    { nama: "Roti Gandum Utuh Panggang", kalori: 140, porsi: "2 lembar", gi: "Rendah (50)", kategori: "Karbo", karbo: 24, protein: 6, lemak: 2, gambar: "/food-images/roti-gandum.jpg", tags: ["mediterania", "dash", "standar", "vegetarian"] },
-    { nama: "Omelet Bayam Jamur Minyak Zaitun", kalori: 165, porsi: "1 porsi", gi: "Rendah (10)", kategori: "Lauk", karbo: 3, protein: 14, lemak: 11, gambar: "/food-images/omelet.jpg", tags: ["rendah_karbo", "mediterania", "dash", "standar"] },
-    { nama: "Tahu Orak-Arik Bayam & Jamur", kalori: 145, porsi: "1 porsi", gi: "Rendah (15)", kategori: "Lauk", karbo: 5, protein: 13, lemak: 8, gambar: "/food-images/tahu.jpg", tags: ["rendah_karbo", "mediterania", "dash", "standar", "vegetarian"] },
+    { nama: "Bubur Oatmeal Ayam Suwir", kalori: 320, porsi: "1 mangkok (200g)", gi: "Rendah (48)", kategori: "Karbo", karbo: 42, protein: 22, lemak: 6, gambar: "/food-images/bubur-oatmeal.jpg", tags: ["dash", "standar"] },
+    { nama: "Oatmeal Chia & Alpukat Mediterania", kalori: 290, porsi: "1 mangkok (200g)", gi: "Rendah (40)", kategori: "Karbo", karbo: 32, protein: 10, lemak: 13, gambar: "/food-images/oatmeal.jpg", tags: ["mediterania", "vegetarian"] },
+    { nama: "Bubur Oatmeal Kacang Hijau & Chia", kalori: 260, porsi: "1 mangkok (200g)", gi: "Rendah (42)", kategori: "Karbo", karbo: 38, protein: 11, lemak: 6, gambar: "/food-images/bubur-oatmeal.jpg", tags: ["mediterania", "dash", "vegetarian"] },
+    { nama: "Telur Rebus Setengah Matang", kalori: 78, porsi: "1 butir", gi: "Rendah (0)", kategori: "Lauk", karbo: 0.6, protein: 6.3, lemak: 5.3, gambar: "/food-images/telur-rebus.jpg", tags: ["rendah_karbo", "dash", "standar"] },
+    { nama: "Telur Dadar Sayur Minyak Zaitun", kalori: 155, porsi: "1 porsi", gi: "Rendah (10)", kategori: "Lauk", karbo: 3, protein: 12, lemak: 10, gambar: "/food-images/telur-dadar.jpg", tags: ["mediterania", "rendah_karbo"] },
+    { nama: "Roti Gandum Utuh Panggang", kalori: 140, porsi: "2 lembar", gi: "Rendah (50)", kategori: "Karbo", karbo: 24, protein: 6, lemak: 2, gambar: "/food-images/roti-gandum.jpg", tags: ["mediterania", "dash", "vegetarian"] },
+    { nama: "Omelet Bayam Jamur Minyak Zaitun", kalori: 165, porsi: "1 porsi", gi: "Rendah (10)", kategori: "Lauk", karbo: 3, protein: 14, lemak: 11, gambar: "/food-images/omelet.jpg", tags: ["rendah_karbo", "mediterania"] },
+    { nama: "Tahu Orak-Arik Bayam & Jamur", kalori: 145, porsi: "1 porsi", gi: "Rendah (15)", kategori: "Lauk", karbo: 5, protein: 13, lemak: 8, gambar: "/food-images/tahu.jpg", tags: ["rendah_karbo", "dash", "standar", "vegetarian"] },
     { nama: "Ubi Rebus Gurih", kalori: 130, porsi: "1 buah sedang", gi: "Sedang (54)", kategori: "Karbo", karbo: 30, protein: 2, lemak: 0.5, gambar: "/food-images/ubi-rebus.jpg", tags: ["dash", "standar", "vegetarian"] },
   ],
   selingan_pagi: [
-    { nama: "Apel Malang Segar", kalori: 65, porsi: "1 buah sedang", gi: "Rendah (36)", kategori: "Buah", karbo: 15, protein: 0.3, lemak: 0.2, gambar: "/food-images/buah-apel.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
-    { nama: "Pir Hijau Potong", kalori: 75, porsi: "1 buah sedang", gi: "Rendah (38)", kategori: "Buah", karbo: 18, protein: 0.5, lemak: 0.2, gambar: "/food-images/buah-pir.jpg", tags: ["mediterania", "dash", "standar", "vegetarian"] },
-    { nama: "Kacang Almond Panggang Tawar", kalori: 95, porsi: "12 butir (15g)", gi: "Rendah (15)", kategori: "Snack", karbo: 3, protein: 3.5, lemak: 8, gambar: "/food-images/almond.jpg", tags: ["mediterania", "rendah_karbo", "dash", "standar", "vegetarian"] },
+    { nama: "Apel Malang Segar", kalori: 65, porsi: "1 buah sedang", gi: "Rendah (36)", kategori: "Buah", karbo: 15, protein: 0.3, lemak: 0.2, gambar: "/food-images/buah-apel.jpg", tags: ["dash", "rendah_karbo", "standar", "vegetarian"] },
+    { nama: "Pir Hijau Potong", kalori: 75, porsi: "1 buah sedang", gi: "Rendah (38)", kategori: "Buah", karbo: 18, protein: 0.5, lemak: 0.2, gambar: "/food-images/buah-pir.jpg", tags: ["mediterania", "dash", "vegetarian"] },
+    { nama: "Kacang Almond Panggang Tawar", kalori: 95, porsi: "12 butir (15g)", gi: "Rendah (15)", kategori: "Snack", karbo: 3, protein: 3.5, lemak: 8, gambar: "/food-images/almond.jpg", tags: ["mediterania", "rendah_karbo", "dash", "vegetarian"] },
     { nama: "Pisang Kepok Kukus", kalori: 90, porsi: "1 buah sedang", gi: "Rendah (45)", kategori: "Buah", karbo: 22, protein: 1.1, lemak: 0.3, gambar: "/food-images/pisang.jpg", tags: ["dash", "standar", "vegetarian"] },
+    { nama: "Salad Sayur Segar Saus Lemon", kalori: 85, porsi: "1 mangkuk kecil", gi: "Rendah (15)", kategori: "Sayur", karbo: 8, protein: 2, lemak: 5, gambar: "/food-images/salad-sayur.jpg", tags: ["mediterania", "rendah_karbo", "vegetarian"] },
   ],
   makan_siang: [
     { nama: "Nasi Beras Merah Pulen", kalori: 215, porsi: "1 centong (150g)", gi: "Sedang (55)", kategori: "Karbo", karbo: 45, protein: 4.5, lemak: 1.6, gambar: "/food-images/nasi-merah.jpg", tags: ["mediterania", "dash", "standar", "vegetarian"] },
-    { nama: "Pepes Ikan Mas Bumbu Kuning", kalori: 180, porsi: "1 ekor sedang", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 26, lemak: 7.5, gambar: "/food-images/pepes-ikan.jpg", tags: ["mediterania", "rendah_karbo", "dash", "standar"] },
-    { nama: "Dada Ayam Bakar Bumbu Rujak", kalori: 210, porsi: "1 potong (120g)", gi: "Rendah (0)", kategori: "Lauk", karbo: 3, protein: 31, lemak: 8, gambar: "/food-images/dada-ayam.jpg", tags: ["rendah_karbo", "mediterania", "dash", "standar"] },
-    { nama: "Ayam Ungkep Panggang Lengkuas Tanpa Kulit", kalori: 195, porsi: "1 potong dada", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 29, lemak: 7.5, gambar: "/food-images/ayam-goreng.jpg", tags: ["rendah_karbo", "mediterania", "dash", "standar"] },
-    { nama: "Pepes Tahu Jamur Kemangi", kalori: 135, porsi: "2 bungkus sedang", gi: "Rendah (15)", kategori: "Lauk", karbo: 5, protein: 13, lemak: 6.5, gambar: "/food-images/tahu.jpg", tags: ["rendah_karbo", "mediterania", "dash", "standar", "vegetarian"] },
-    { nama: "Sayur Bening Bayam Oyong Jagung", kalori: 85, porsi: "1 mangkuk kecil", gi: "Rendah (35)", kategori: "Sayur", karbo: 14, protein: 3.5, lemak: 0.8, gambar: "/food-images/sayur-bening.jpg", tags: ["dash", "mediterania", "rendah_karbo", "standar", "vegetarian"] },
+    { nama: "Nasi Putih Porsi Terukur (100g)", kalori: 175, porsi: "1 centong kecil (100g)", gi: "Sedang (65)", kategori: "Karbo", karbo: 38, protein: 3.2, lemak: 0.3, gambar: "/food-images/nasi-putih.jpg", tags: ["standar", "vegetarian"] },
+    { nama: "Kentang Rebus Bumbu Oregano", kalori: 120, porsi: "1 buah sedang", gi: "Sedang (56)", kategori: "Karbo", karbo: 26, protein: 2.5, lemak: 0.2, gambar: "/food-images/kentang-rebus.jpg", tags: ["mediterania", "dash", "vegetarian"] },
+    { nama: "Pepes Ikan Mas Bumbu Kuning", kalori: 180, porsi: "1 ekor sedang", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 26, lemak: 7.5, gambar: "/food-images/pepes-ikan.jpg", tags: ["mediterania", "rendah_karbo", "dash"] },
+    { nama: "Ikan Bakar Bumbu Rempah Tanpa Minyak", kalori: 190, porsi: "1 ekor sedang", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 25, lemak: 8, gambar: "/food-images/ikan-bakar.jpg", tags: ["mediterania", "rendah_karbo"] },
+    { nama: "Dada Ayam Bakar Bumbu Rujak", kalori: 210, porsi: "1 potong (120g)", gi: "Rendah (0)", kategori: "Lauk", karbo: 3, protein: 31, lemak: 8, gambar: "/food-images/dada-ayam.jpg", tags: ["rendah_karbo", "dash", "standar"] },
+    { nama: "Ayam Taliwang Panggang Tanpa Kulit", kalori: 205, porsi: "1 potong dada", gi: "Rendah (0)", kategori: "Lauk", karbo: 3, protein: 28, lemak: 8, gambar: "/food-images/ayam-taliwang.jpg", tags: ["standar", "rendah_karbo"] },
+    { nama: "Ayam Ungkep Panggang Lengkuas Tanpa Kulit", kalori: 195, porsi: "1 potong dada", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 29, lemak: 7.5, gambar: "/food-images/ayam-goreng.jpg", tags: ["rendah_karbo", "dash", "standar"] },
+    { nama: "Pepes Tahu Jamur Kemangi", kalori: 135, porsi: "2 bungkus sedang", gi: "Rendah (15)", kategori: "Lauk", karbo: 5, protein: 13, lemak: 6.5, gambar: "/food-images/tahu.jpg", tags: ["rendah_karbo", "mediterania", "dash", "vegetarian"] },
+    { nama: "Sayur Bening Bayam Oyong Jagung", kalori: 85, porsi: "1 mangkuk kecil", gi: "Rendah (35)", kategori: "Sayur", karbo: 14, protein: 3.5, lemak: 0.8, gambar: "/food-images/sayur-bening.jpg", tags: ["dash", "standar", "vegetarian"] },
+    { nama: "Salad Sayur Mediterania Minyak Zaitun", kalori: 110, porsi: "1 porsi", gi: "Rendah (15)", kategori: "Sayur", karbo: 8, protein: 3, lemak: 7, gambar: "/food-images/salad-sayur.jpg", tags: ["mediterania", "rendah_karbo", "vegetarian"] },
+    { nama: "Tumis Kangkung Bawang Putih", kalori: 90, porsi: "1 porsi", gi: "Rendah (20)", kategori: "Sayur", karbo: 7, protein: 3, lemak: 5, gambar: "/food-images/kangkung.jpg", tags: ["standar", "mediterania", "vegetarian"] },
     { nama: "Tempe Bacem Kukus Tanpa Minyak", kalori: 95, porsi: "2 potong sedang", gi: "Rendah (20)", kategori: "Lauk", karbo: 6, protein: 9, lemak: 4, gambar: "/food-images/tempe.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
-    { nama: "Gado-Gado Sayur Saus Sedang", kalori: 190, porsi: "1 porsi", gi: "Rendah (40)", kategori: "Sayur", karbo: 16, protein: 8, lemak: 9, gambar: "/food-images/gado-gado.jpg", tags: ["standar", "mediterania", "vegetarian"] },
-    { nama: "Capcay Kuah Bening Ayam", kalori: 140, porsi: "1 mangkok", gi: "Rendah (32)", kategori: "Sayur", karbo: 10, protein: 12, lemak: 4, gambar: "/food-images/capcay.jpg", tags: ["rendah_karbo", "dash", "mediterania", "standar"] },
-    { nama: "Capcay Kuah Bening Jamur & Tahu", kalori: 125, porsi: "1 mangkok", gi: "Rendah (28)", kategori: "Sayur", karbo: 9, protein: 9, lemak: 4.5, gambar: "/food-images/capcay.jpg", tags: ["rendah_karbo", "dash", "mediterania", "standar", "vegetarian"] },
+    { nama: "Gado-Gado Sayur Saus Sedang", kalori: 190, porsi: "1 porsi", gi: "Rendah (40)", kategori: "Sayur", karbo: 16, protein: 8, lemak: 9, gambar: "/food-images/gado-gado.jpg", tags: ["standar", "vegetarian"] },
+    { nama: "Capcay Kuah Bening Ayam", kalori: 140, porsi: "1 mangkok", gi: "Rendah (32)", kategori: "Sayur", karbo: 10, protein: 12, lemak: 4, gambar: "/food-images/capcay.jpg", tags: ["rendah_karbo", "dash", "standar"] },
+    { nama: "Capcay Kuah Bening Jamur & Tahu", kalori: 125, porsi: "1 mangkok", gi: "Rendah (28)", kategori: "Sayur", karbo: 9, protein: 9, lemak: 4.5, gambar: "/food-images/capcay.jpg", tags: ["rendah_karbo", "dash", "mediterania", "vegetarian"] },
     { nama: "Lalapan Segar (Timun, Kemangi, Kol, Tomat)", kalori: 45, porsi: "1 piring kecil (120g)", gi: "Rendah (15)", kategori: "Sayur", karbo: 8, protein: 2, lemak: 0.4, gambar: "/food-images/sayur-bening.jpg", tags: ["rendah_karbo", "dash", "mediterania", "standar", "vegetarian"] },
   ],
   selingan_sore: [
-    { nama: "Pepaya Potong Jeruk Nipis", kalori: 70, porsi: "1 piring kecil", gi: "Rendah (40)", kategori: "Buah", karbo: 16, protein: 0.8, lemak: 0.3, gambar: "/food-images/buah-pepaya.jpg", tags: ["dash", "mediterania", "standar", "vegetarian"] },
-    { nama: "Alpukat Kocok Tawar Madu Sedikit", kalori: 110, porsi: "1/2 buah", gi: "Rendah (15)", kategori: "Buah", karbo: 6, protein: 1.5, lemak: 9, gambar: "/food-images/alpukat.jpg", tags: ["rendah_karbo", "mediterania", "dash", "standar", "vegetarian"] },
+    { nama: "Pepaya Potong Jeruk Nipis", kalori: 70, porsi: "1 piring kecil", gi: "Rendah (40)", kategori: "Buah", karbo: 16, protein: 0.8, lemak: 0.3, gambar: "/food-images/buah-pepaya.jpg", tags: ["dash", "standar", "vegetarian"] },
+    { nama: "Alpukat Potong Segar", kalori: 110, porsi: "1/2 buah", gi: "Rendah (15)", kategori: "Buah", karbo: 6, protein: 1.5, lemak: 9, gambar: "/food-images/alpukat.jpg", tags: ["rendah_karbo", "mediterania", "vegetarian"] },
     { nama: "Jagung Manis Rebus", kalori: 95, porsi: "1/2 tongkol", gi: "Sedang (52)", kategori: "Snack", karbo: 20, protein: 3.2, lemak: 1.2, gambar: "/food-images/jagung-rebus.jpg", tags: ["dash", "standar", "vegetarian"] },
+    { nama: "Apel Malang & Kayu Manis", kalori: 70, porsi: "1 buah sedang", gi: "Rendah (36)", kategori: "Buah", karbo: 15, protein: 0.4, lemak: 0.2, gambar: "/food-images/buah-apel.jpg", tags: ["mediterania", "vegetarian"] },
   ],
   makan_malam: [
-    { nama: "Sup Ayam Kampung Kaldu Bening", kalori: 210, porsi: "1 mangkok", gi: "Rendah (0)", kategori: "Lauk", karbo: 5, protein: 24, lemak: 9, gambar: "/food-images/sop-ayam.jpg", tags: ["rendah_karbo", "mediterania", "dash", "standar"] },
+    { nama: "Kentang Rebus Bumbu Oregano", kalori: 120, porsi: "1 buah sedang", gi: "Sedang (56)", kategori: "Karbo", karbo: 26, protein: 2.5, lemak: 0.2, gambar: "/food-images/kentang-rebus.jpg", tags: ["dash", "mediterania", "vegetarian"] },
+    { nama: "Ubi Rebus Panggang Rosemary", kalori: 130, porsi: "1 buah sedang", gi: "Sedang (54)", kategori: "Karbo", karbo: 29, protein: 2, lemak: 0.5, gambar: "/food-images/ubi-rebus.jpg", tags: ["mediterania", "standar", "vegetarian"] },
+    { nama: "Nasi Beras Merah Porsi Kecil (100g)", kalori: 145, porsi: "2/3 centong (100g)", gi: "Sedang (55)", kategori: "Karbo", karbo: 30, protein: 3, lemak: 1, gambar: "/food-images/nasi-merah.jpg", tags: ["standar", "dash", "vegetarian"] },
+    { nama: "Sup Ayam Kampung Kaldu Bening", kalori: 210, porsi: "1 mangkok", gi: "Rendah (0)", kategori: "Lauk", karbo: 5, protein: 24, lemak: 9, gambar: "/food-images/sop-ayam.jpg", tags: ["rendah_karbo", "dash", "standar"] },
     { nama: "Soto Ayam Bening Tanpa Santan", kalori: 220, porsi: "1 mangkok", gi: "Rendah (30)", kategori: "Lauk", karbo: 8, protein: 25, lemak: 8, gambar: "/food-images/soto-ayam.jpg", tags: ["rendah_karbo", "dash", "standar"] },
+    { nama: "Ikan Kembung Panggang Sambal Matah", kalori: 195, porsi: "1 ekor", gi: "Rendah (0)", kategori: "Lauk", karbo: 1, protein: 24, lemak: 10, gambar: "/food-images/ikan-kembung.jpg", tags: ["mediterania", "rendah_karbo", "dash"] },
+    { nama: "Pepes Ikan Mas Kemangi", kalori: 180, porsi: "1 ekor sedang", gi: "Rendah (0)", kategori: "Lauk", karbo: 2, protein: 26, lemak: 7.5, gambar: "/food-images/pepes-ikan.jpg", tags: ["mediterania", "rendah_karbo"] },
     { nama: "Tahu Sutra Kukus Tabur Daun Bawang", kalori: 75, porsi: "1 potong besar", gi: "Rendah (15)", kategori: "Lauk", karbo: 2, protein: 8, lemak: 4, gambar: "/food-images/tahu.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
     { nama: "Sup Tahu Jamur Kuah Bening", kalori: 130, porsi: "1 mangkok", gi: "Rendah (18)", kategori: "Lauk", karbo: 6, protein: 11, lemak: 5.5, gambar: "/food-images/tahu.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
-    { nama: "Tumis Brokoli Edamame & Tempe", kalori: 165, porsi: "1 porsi", gi: "Rendah (22)", kategori: "Lauk", karbo: 10, protein: 14, lemak: 7, gambar: "/food-images/tempe.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
-    { nama: "Tumis Buncis & Wortel Minyak Jagung", kalori: 95, porsi: "1 porsi", gi: "Rendah (30)", kategori: "Sayur", karbo: 12, protein: 2.8, lemak: 3.5, gambar: "/food-images/buncis-wortel.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
-    { nama: "Lalapan Segar & Sambal Tomat Tanpa Gula", kalori: 55, porsi: "1 piring kecil (120g)", gi: "Rendah (15)", kategori: "Sayur", karbo: 9, protein: 2, lemak: 0.8, gambar: "/food-images/sayur-bening.jpg", tags: ["mediterania", "dash", "rendah_karbo", "standar", "vegetarian"] },
-    { nama: "Ikan Kembung Panggang Sambal Matah", kalori: 195, porsi: "1 ekor", gi: "Rendah (0)", kategori: "Lauk", karbo: 1, protein: 24, lemak: 10, gambar: "/food-images/ikan-kembung.jpg", tags: ["mediterania", "rendah_karbo", "dash", "standar"] },
-    { nama: "Kentang Rebus Bumbu Oregano", kalori: 120, porsi: "1 buah sedang", gi: "Sedang (56)", kategori: "Karbo", karbo: 26, protein: 2.5, lemak: 0.2, gambar: "/food-images/kentang-rebus.jpg", tags: ["dash", "mediterania", "standar", "vegetarian"] },
+    { nama: "Tumis Brokoli Edamame & Tempe", kalori: 165, porsi: "1 porsi", gi: "Rendah (22)", kategori: "Lauk", karbo: 10, protein: 14, lemak: 7, gambar: "/food-images/tempe.jpg", tags: ["mediterania", "dash", "rendah_karbo", "vegetarian"] },
+    { nama: "Tumis Buncis & Wortel Minyak Jagung", kalori: 95, porsi: "1 porsi", gi: "Rendah (30)", kategori: "Sayur", karbo: 12, protein: 2.8, lemak: 3.5, gambar: "/food-images/buncis-wortel.jpg", tags: ["dash", "rendah_karbo", "standar", "vegetarian"] },
+    { nama: "Sayur Bayam Bening Segar", kalori: 65, porsi: "1 mangkok", gi: "Rendah (15)", kategori: "Sayur", karbo: 9, protein: 3, lemak: 0.6, gambar: "/food-images/sayur-bayam.jpg", tags: ["standar", "mediterania", "vegetarian"] },
+    { nama: "Salad Sayur & Minyak Zaitun", kalori: 95, porsi: "1 porsi", gi: "Rendah (15)", kategori: "Sayur", karbo: 7, protein: 2.5, lemak: 6.5, gambar: "/food-images/salad-sayur.jpg", tags: ["mediterania", "rendah_karbo", "vegetarian"] },
+    { nama: "Lalapan Segar & Sambal Tomat Tanpa Gula", kalori: 55, porsi: "1 piring kecil (120g)", gi: "Rendah (15)", kategori: "Sayur", karbo: 9, protein: 2, lemak: 0.8, gambar: "/food-images/sayur-bening.jpg", tags: ["dash", "rendah_karbo", "standar", "vegetarian"] },
   ],
 };
 
@@ -264,13 +279,16 @@ export function generateDailyMealPlan(
   const freqCfg = resolveMealFrequencyConfig(mealFrequency, dietKey);
   const { mainMeals, snacks } = freqCfg;
   const usedNames = new Set();
+  const excludeSet = new Set(
+    (Array.isArray(options?.excludeNames) ? options.excludeNames : []).map((n) => String(n).toLowerCase())
+  );
 
   const applyDietAndComorbidityFilter = (list, minRequired = 1) => {
     let prioritized = list;
     if (dietKey === "rendah_karbo") {
       const lowCarbOnly = list.filter((item) => item.tags?.includes("rendah_karbo") || (item.karbo || 0) <= 18);
       if (lowCarbOnly.length >= minRequired) prioritized = lowCarbOnly;
-    } else if (dietKey !== "standar" && dietKey !== "intermittent_fasting") {
+    } else if (dietKey !== "intermittent_fasting") {
       const tagged = list.filter((item) => item.tags?.includes(dietKey));
       if (tagged.length >= minRequired) prioritized = tagged;
     }
@@ -281,7 +299,9 @@ export function generateDailyMealPlan(
     }
 
     const fresh = prioritized.filter((item) => !usedNames.has(item.nama.toLowerCase()));
-    return fresh.length >= minRequired ? fresh : prioritized;
+    const pool = fresh.length >= minRequired ? fresh : prioritized;
+    const nonExcluded = pool.filter((item) => !excludeSet.has(item.nama.toLowerCase()));
+    return nonExcluded.length >= minRequired ? nonExcluded : pool;
   };
 
   const pickByDiet = (arr, count) => {

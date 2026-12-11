@@ -201,13 +201,16 @@ export function regenerateMealPlan(req, res) {
     }
 
     const allergies = extractAllergies(profile);
+    const excludeNames = Array.isArray(analysis.meal_plan)
+      ? analysis.meal_plan.flatMap((s) => (Array.isArray(s.items) ? s.items.map((it) => it.nama) : []))
+      : [];
 
     const newMealPlan = generateDailyMealPlan(
       analysis.target_kalori || 1850,
       allergies,
       analysis.active_diet || "",
       profile.meal_frequency || "",
-      { profile }
+      { profile, excludeNames }
     );
 
     analysis.meal_plan = newMealPlan;
