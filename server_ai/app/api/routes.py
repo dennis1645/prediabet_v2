@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends
 from fastapi.responses import StreamingResponse
+import re
 import httpx
 from app.config import settings
 from app.models.schemas import ChatRequest, ChatResponse, GuardrailReport, UserClinicalContext
@@ -255,6 +256,35 @@ async def chat_endpoint(request: ChatRequest):
                 ),
                 telemetry={"latency_ms": 8, "tokens_per_second": 0, "vllm_connected": False}
             )
+
+        if user_allergens and (not specific_food or not specific_food.get("allergen_conflict")):
+            ql_allergy = (request.message or "").lower()
+            asks_food_safety = any(k in ql_allergy for k in ["boleh", "aman", "makan", "konsumsi", "bisa", "bahaya", "pantangan"])
+            if asks_food_safety:
+                expanded_kw = allergen_guardrail.expand_allergen_keywords(user_allergens)
+                matched_kw = sorted({kw for kw in expanded_kw if kw and re.search(rf"\b{re.escape(kw)}\b", ql_allergy)})
+                if matched_kw:
+                    safe_alts = ", ".join(safe_food_names[:3]) if safe_food_names else "Tahu Kukus, Tempe Bacem Kukus, Sayur Bening Bayam"
+                    conflict_msg = (
+                        f"Halo {display_name}! Mohon perhatikan bahwa makanan yang Anda tanyakan mengandung bahan pantangan/alergi Anda "
+                        f"(**{', '.join(matched_kw)}** dari daftar pantangan **{', '.join(user_allergens)}**), sehingga **tidak disarankan** untuk dikonsumsi.\n\n"
+                        f"Sebagai alternatif aman yang sesuai diet aktif dan pantangan Anda, Anda dapat memilih: **{safe_alts}**."
+                    )
+                    return ChatResponse(
+                        success=True,
+                        response=conflict_msg,
+                        user_id=user_context.userId,
+                        safe_foods_recommended=safe_food_names,
+                        food_card=None,
+                        guardrail=GuardrailReport(
+                            zero_allergen_verified=True,
+                            allergens_checked=user_allergens,
+                            allergens_detected_and_blocked=matched_kw,
+                            deterministic_graph_used=True,
+                            safety_message="Peringatan pantangan/alergi aktif"
+                        ),
+                        telemetry={"latency_ms": 6, "tokens_per_second": 0, "vllm_connected": False}
+                    )
 
         if specific_food and specific_food.get("allergen_conflict"):
             ql_req = (request.message or "").lower()
