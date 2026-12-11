@@ -812,7 +812,12 @@ class Neo4jClinicalGraphManager:
             "saya", "aku", "gue", "gw", "anda", "kamu", "kita", "kami", "orang", "pasien",
             "banyak", "sedikit", "porsi", "piring", "mangkok", "gelas", "cup", "gram", "kkal",
             "kalori", "makro", "protein", "karbo", "karbohidrat", "lemak", "gula", "serat",
-            "biasa", "aja", "saja", "dong", "nih", "ya", "kah", "lah", "kan", "nya", "satu", "dua"
+            "biasa", "aja", "saja", "dong", "nih", "ya", "kah", "lah", "kan", "nya", "satu", "dua",
+            "ada", "ngga", "nggak", "gak", "ga", "tidak", "tak", "belum", "sudah", "udah", "bukan",
+            "sama", "bersama", "dengan", "pakai", "pake", "tanpa", "kalau", "kalo", "jika", "bila",
+            "mau", "ingin", "pengen", "suka", "coba", "tolong", "kasih", "minta", "cari", "tanya",
+            "jelasin", "makan", "minum", "konsumsi", "masak", "bikin", "menu", "resep", "saran",
+            "sih", "kok", "deh", "yah", "loh", "enak", "segar"
         }
 
         # Cek 1: Frasa 2-kata <base> <modifier> (misal "nasi bakar", "nasi liwet", "sate taichan", "es boba")
