@@ -1,6 +1,6 @@
 import db from "../database/connection.js";
 import { generateDailyMealPlan, containsAllergen, extractAllergies, MEAL_FREQUENCY_OPTIONS, resolveMealFrequencyConfig } from "../clinical/mealPlanEngine.js";
-import { hitungKesesuaianDiet } from "../clinical/assessment.js";
+import { hitungKesesuaianDiet, hitungTDEE, hitungTargetKaloriMakro } from "../clinical/assessment.js";
 
 export function getDashboard(req, res) {
   try {
@@ -17,8 +17,36 @@ export function getDashboard(req, res) {
     const profile = JSON.parse(profileRow.full_profile_data);
     const analysis = JSON.parse(profileRow.analysis_result);
 
+    // Sinkronkan TDEE/BMR/Target Kalori apabila profil aktivitas atau rumus klinis diperbarui
+    let needsAnalysisSync = false;
+    const { bmr: freshBmr, tdee: freshTdee } = hitungTDEE(profile);
+    if (analysis.bmr !== freshBmr || analysis.tdee !== freshTdee) {
+      const freshMacro = hitungTargetKaloriMakro(
+        freshTdee,
+        analysis.kategori_risiko || "",
+        analysis.bmi || 23,
+        profile.jenis_kelamin,
+        analysis.active_diet || "",
+        {
+          ifPattern: profile.if_pattern || analysis.if_pattern,
+          ifWindow: profile.if_window_label || analysis.if_window_label,
+        }
+      );
+      analysis.bmr = freshBmr;
+      analysis.tdee = freshTdee;
+      analysis.target_kalori = freshMacro.targetKalori;
+      analysis.target_karbo = freshMacro.karboGram;
+      analysis.target_protein = freshMacro.proteinGram;
+      analysis.target_lemak = freshMacro.lemakGram;
+      if (freshMacro.catatanDiet && Array.isArray(analysis.catatan_pola_makan)) {
+        analysis.catatan_pola_makan[0] = freshMacro.catatanDiet;
+      }
+      needsAnalysisSync = true;
+    }
+
     if (!Array.isArray(analysis.diet_recommendations) || analysis.diet_recommendations.length === 0) {
       analysis.diet_recommendations = hitungKesesuaianDiet(profile, analysis.bmi, analysis.kategori_risiko);
+      needsAnalysisSync = true;
     }
 
     // Pastikan meal plan selalu terisi & bebas dari alergen/pantangan terbaru (misal vegetarian)
@@ -30,7 +58,7 @@ export function getDashboard(req, res) {
         (slot) => Array.isArray(slot.items) && slot.items.some((item) => containsAllergen(item.nama, allergies))
       );
 
-    if (!analysis.meal_plan || analysis.meal_plan.length === 0 || hasAllergenViolation) {
+    if (needsAnalysisSync || !analysis.meal_plan || analysis.meal_plan.length === 0 || hasAllergenViolation) {
       analysis.meal_plan = generateDailyMealPlan(
         analysis.target_kalori || 1850,
         allergies,

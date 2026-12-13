@@ -37,6 +37,22 @@ import {
   isValidWhatsAppNumber,
 } from "../utils/validation";
 
+const ACTIVITY_LABELS = {
+  sedentary: "Sangat Sedikit Gerak (Banyak duduk)",
+  ringan: "Ringan (Olahraga ringan 1–3 hari/minggu)",
+  sedang: "Sedang (Olahraga teratur 3–5 hari/minggu)",
+  berat: "Sangat Aktif (Latihan berat / pekerja lapangan)",
+};
+
+const resolveActivityKey = (val) => {
+  const s = String(val || "").toLowerCase();
+  if (!s || s.includes("sedentary") || s.includes("tidak pernah") || s.includes("jarang")) return "sedentary";
+  if (s.includes("1-2") || s.includes("1-3") || s.includes("ringan")) return "ringan";
+  if (s.includes("3-4") || s.includes("3-5") || s.includes("sedang")) return "sedang";
+  if (s.includes("berat") || s.includes("sangat aktif") || s.includes("5")) return "berat";
+  return "ringan";
+};
+
 const JOURNAL_CHAPTERS = [
   {
     id: 0,
@@ -49,30 +65,38 @@ const JOURNAL_CHAPTERS = [
   {
     id: 1,
     num: "02",
+    tab: "Profil Fisik & TDEE",
+    title: "Profil Dasar & Data Fisik",
+    subtitle: "Digunakan untuk menghitung BMR, TDEE, dan Indeks Massa Tubuh (BMI) secara akurat.",
+    icon: Activity,
+  },
+  {
+    id: 2,
+    num: "03",
     tab: "Keamanan & Sandi",
     title: "Keamanan Akun",
     subtitle: "Perbarui kata sandi secara berkala untuk menjaga privasi data rekam medis Anda.",
     icon: Lock,
   },
   {
-    id: 2,
-    num: "03",
+    id: 3,
+    num: "04",
     tab: "Frekuensi Makan 3J",
     title: "Preferensi Jadwal Makan",
     subtitle: "Bebas atur jumlah makan utama (1–3x) dan selingan (0–3x) sesuai ritme harian Anda.",
     icon: Clock,
   },
   {
-    id: 3,
-    num: "04",
+    id: 4,
+    num: "05",
     tab: "Alergi & Komorbid",
     title: "Alergi & Kondisi Klinis",
     subtitle: "Catat pantangan alergi dan riwayat penyakit penyerta agar Sahabat Predi & Meal Plan 100% aman.",
     icon: ShieldAlert,
   },
   {
-    id: 4,
-    num: "05",
+    id: 5,
+    num: "06",
     tab: "Pengingat WhatsApp",
     title: "Notifikasi & Bot WhatsApp",
     subtitle: "Atur jadwal pengingat jam makan, minum obat, dan olahraga otomatis via Bot WhatsApp.",
@@ -137,7 +161,18 @@ export default function ProfileJournalPage() {
   const [phoneNumber, setPhoneNumber] = useState(user?.phone_number || profile?.phone_number || "");
   const [savingIdentity, setSavingIdentity] = useState(false);
 
-  // Bab 2: Keamanan & Password
+  // Bab 2: Profil Dasar & Data Fisik (BMR, TDEE, BMI)
+  const [usia, setUsia] = useState(profile?.usia ?? "");
+  const [jenisKelamin, setJenisKelamin] = useState(profile?.jenis_kelamin || "Laki-laki");
+  const [tinggiBadan, setTinggiBadan] = useState(profile?.tinggi_badan ?? "");
+  const [beratBadan, setBeratBadan] = useState(profile?.berat_badan ?? "");
+  const [lingkarPinggang, setLingkarPinggang] = useState(profile?.lingkar_pinggang ?? "");
+  const [aktivitas, setAktivitas] = useState(() =>
+    resolveActivityKey(profile?.aktivitas || profile?.frekuensi_olahraga)
+  );
+  const [savingPhysical, setSavingPhysical] = useState(false);
+
+  // Bab 3: Keamanan & Password
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -444,6 +479,56 @@ export default function ProfileJournalPage() {
     }
   };
 
+  const handleSavePhysicalProfile = async (e) => {
+    e.preventDefault();
+    const usiaNum = parseInt(usia, 10);
+    const tbNum = parseFloat(tinggiBadan);
+    const bbNum = parseFloat(beratBadan);
+    const lpNum = parseFloat(lingkarPinggang);
+
+    if (!usiaNum || usiaNum < 10 || usiaNum > 120) {
+      showErrorAlert("Validasi Usia", "Masukkan usia yang valid (10–120 tahun).");
+      return;
+    }
+    if (!tbNum || tbNum < 100 || tbNum > 250) {
+      showErrorAlert("Validasi Tinggi Badan", "Masukkan tinggi badan yang valid (100–250 cm).");
+      return;
+    }
+    if (!bbNum || bbNum < 25 || bbNum > 300) {
+      showErrorAlert("Validasi Berat Badan", "Masukkan berat badan yang valid (25–300 kg).");
+      return;
+    }
+    if (lingkarPinggang !== "" && (!lpNum || lpNum < 40 || lpNum > 200)) {
+      showErrorAlert("Validasi Lingkar Pinggang", "Masukkan lingkar pinggang yang valid (40–200 cm).");
+      return;
+    }
+
+    setSavingPhysical(true);
+    try {
+      const updatedPayload = {
+        ...(profile || {}),
+        usia: usiaNum,
+        jenis_kelamin: jenisKelamin,
+        tinggi_badan: tbNum,
+        berat_badan: bbNum,
+        lingkar_pinggang: lpNum || profile?.lingkar_pinggang || 85,
+        aktivitas,
+      };
+      const res = await updateProfileAndAnalysis(updatedPayload);
+      const nextAnalysis = res?.data?.analysis;
+      await showSuccessAlert(
+        "Data Fisik & TDEE Diperbarui",
+        nextAnalysis
+          ? `BMR: ${nextAnalysis.bmr} kkal · TDEE: ${nextAnalysis.tdee} kkal · Target Kalori: ${nextAnalysis.target_kalori} kkal/hari.`
+          : "Profil dasar & data fisik berhasil disimpan."
+      );
+    } catch (err) {
+      showErrorAlert("Gagal Menyimpan", err.message || "Tidak dapat memperbarui data fisik.");
+    } finally {
+      setSavingPhysical(false);
+    }
+  };
+
   const handleSavePassword = async (e) => {
     e.preventDefault();
     if (!currentPassword) {
@@ -703,6 +788,59 @@ export default function ProfileJournalPage() {
                       </span>
                     </div>
                   </div>
+
+                  {/* Profil Dasar & Data Fisik */}
+                  <div className="pt-2.5 border-t border-stone-100 space-y-2 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800">
+                        1. Profil Dasar &amp; Data Fisik
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => goToPage(1)}
+                        className="text-[10px] font-bold text-emerald-700 hover:underline cursor-pointer"
+                      >
+                        Ubah Data →
+                      </button>
+                    </div>
+                    <p className="text-[11px] text-stone-500 leading-snug">
+                      Digunakan untuk menghitung BMR, TDEE, dan Indeks Massa Tubuh (BMI).
+                    </p>
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 bg-stone-50/80 rounded-xl p-2.5 border border-stone-200/70">
+                      <div>
+                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Usia (Tahun)</span>
+                        <span className="font-extrabold text-slate-800">{profile?.usia ? `${profile.usia} tahun` : "-"}</span>
+                      </div>
+                      <div>
+                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Jenis Kelamin</span>
+                        <span className="font-extrabold text-slate-800">{profile?.jenis_kelamin || "-"}</span>
+                      </div>
+                      <div>
+                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Tinggi Badan (cm)</span>
+                        <span className="font-extrabold text-slate-800">{profile?.tinggi_badan ? `${profile.tinggi_badan} cm` : "-"}</span>
+                      </div>
+                      <div>
+                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Berat Badan (kg)</span>
+                        <span className="font-extrabold text-slate-800">{profile?.berat_badan ? `${profile.berat_badan} kg` : "-"}</span>
+                      </div>
+                      <div>
+                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Lingkar Pinggang (cm)</span>
+                        <span className="font-extrabold text-slate-800">{profile?.lingkar_pinggang ? `${profile.lingkar_pinggang} cm` : "-"}</span>
+                      </div>
+                      <div>
+                        <span className="text-stone-400 block text-[10px] font-bold uppercase">BMR / TDEE</span>
+                        <span className="font-extrabold text-emerald-800">
+                          {analysis?.bmr || "-"} / {analysis?.tdee || "-"} kkal
+                        </span>
+                      </div>
+                      <div className="col-span-2 pt-1 border-t border-stone-200/60">
+                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Aktivitas Fisik Sehari-hari</span>
+                        <span className="font-extrabold text-slate-800">
+                          {ACTIVITY_LABELS[resolveActivityKey(profile?.aktivitas || profile?.frekuensi_olahraga)]}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -793,6 +931,126 @@ export default function ProfileJournalPage() {
               )}
 
               {activePage === 1 && (
+                <form onSubmit={handleSavePhysicalProfile} className="space-y-4">
+                  <div>
+                    <h3 className="text-lg font-extrabold text-slate-900">1. Profil Dasar &amp; Data Fisik</h3>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Digunakan untuk menghitung BMR, TDEE, dan Indeks Massa Tubuh (BMI) Anda.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="journal-usia" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Usia (Tahun)
+                      </label>
+                      <input
+                        id="journal-usia"
+                        type="number"
+                        min="10"
+                        max="120"
+                        required
+                        value={usia}
+                        onChange={(e) => setUsia(e.target.value)}
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="journal-gender" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Jenis Kelamin
+                      </label>
+                      <select
+                        id="journal-gender"
+                        value={jenisKelamin}
+                        onChange={(e) => setJenisKelamin(e.target.value)}
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600 cursor-pointer"
+                      >
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="journal-tb" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Tinggi Badan (cm)
+                      </label>
+                      <input
+                        id="journal-tb"
+                        type="number"
+                        min="100"
+                        max="250"
+                        step="0.1"
+                        required
+                        value={tinggiBadan}
+                        onChange={(e) => setTinggiBadan(e.target.value)}
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="journal-bb" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Berat Badan (kg)
+                      </label>
+                      <input
+                        id="journal-bb"
+                        type="number"
+                        min="25"
+                        max="300"
+                        step="0.1"
+                        required
+                        value={beratBadan}
+                        onChange={(e) => setBeratBadan(e.target.value)}
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="journal-lp" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Lingkar Pinggang (cm)
+                      </label>
+                      <input
+                        id="journal-lp"
+                        type="number"
+                        min="40"
+                        max="200"
+                        step="0.1"
+                        value={lingkarPinggang}
+                        onChange={(e) => setLingkarPinggang(e.target.value)}
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="journal-aktivitas" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                        Aktivitas Fisik Sehari-hari
+                      </label>
+                      <select
+                        id="journal-aktivitas"
+                        value={aktivitas}
+                        onChange={(e) => setAktivitas(e.target.value)}
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600 cursor-pointer"
+                      >
+                        <option value="sedentary">Sangat Sedikit Gerak (Banyak duduk)</option>
+                        <option value="ringan">Ringan (Olahraga ringan 1–3 hari/minggu)</option>
+                        <option value="sedang">Sedang (Olahraga teratur 3–5 hari/minggu)</option>
+                        <option value="berat">Sangat Aktif (Latihan berat / pekerja lapangan)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={savingPhysical}
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
+                  >
+                    <Save className="w-4 h-4" />
+                    <span>{savingPhysical ? "Menghitung Ulang..." : "Simpan & Hitung Ulang BMR/TDEE"}</span>
+                  </button>
+                </form>
+              )}
+
+              {activePage === 2 && (
                 <form onSubmit={handleSavePassword} className="space-y-5">
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Ganti Kata Sandi</h3>
@@ -887,7 +1145,7 @@ export default function ProfileJournalPage() {
                 </form>
               )}
 
-              {activePage === 2 && (
+              {activePage === 3 && (
                 <div className="space-y-5">
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Atur Frekuensi Makan Bebas</h3>
@@ -974,7 +1232,7 @@ export default function ProfileJournalPage() {
                 </div>
               )}
 
-              {activePage === 3 && (
+              {activePage === 4 && (
                 <div className="space-y-4">
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Alergi &amp; Penyakit Komorbiditas</h3>
@@ -1116,8 +1374,8 @@ export default function ProfileJournalPage() {
                 </div>
               )}
 
-              {/* BAB 05: PENGINGAT & BOT WHATSAPP */}
-              {activePage === 4 && (
+              {/* BAB 06: PENGINGAT & BOT WHATSAPP */}
+              {activePage === 5 && (
                 <form onSubmit={handleSaveWaReminders} className="space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
                     <div>

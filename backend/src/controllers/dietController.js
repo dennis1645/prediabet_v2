@@ -256,9 +256,11 @@ export function deactivateDiet(req, res) {
     analysis.target_karbo = macro.karboGram;
     analysis.target_protein = macro.proteinGram;
     analysis.target_lemak = macro.lemakGram;
-    if (Array.isArray(analysis.catatan_pola_makan) && analysis.catatan_pola_makan.length > 0 && macro.catatanDiet) {
-      analysis.catatan_pola_makan[0] = macro.catatanDiet;
-    }
+    analysis.catatan_pola_makan = [
+      "Konsumsi sayur atau serat larut terlebih dahulu sebelum karbohidrat untuk memperlambat penyerapan glukosa.",
+      "Jaga jeda makan teratur 3–4 jam agar pelepasan insulin alami tubuh tetap stabil.",
+      "Batasi konsumsi gorengan bertepung dan minuman berpemanis tambahan.",
+    ];
 
     const allergies = extractAllergies(profile);
 

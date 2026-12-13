@@ -104,17 +104,28 @@ export function hitungTDEE(profil) {
   const bb = parseFloat(profil.berat_badan) || 70;
   const tb = parseFloat(profil.tinggi_badan) || 165;
   const age = parseInt(profil.usia, 10) || 40;
-  const olahraga = (profil.frekuensi_olahraga || "").toLowerCase();
+  const rawAktivitas = String(profil.aktivitas || profil.frekuensi_olahraga || "").toLowerCase().trim();
   const gender = (profil.jenis_kelamin || "laki-laki").toLowerCase();
 
-  let am = 1.2; // Sedentary
-  if (olahraga.includes("tidak pernah") || olahraga.includes("jarang")) {
+  let am = 1.2; // Sedentary default aman
+  if (
+    !rawAktivitas ||
+    rawAktivitas.includes("sedentary") ||
+    rawAktivitas.includes("tidak pernah") ||
+    rawAktivitas.includes("jarang") ||
+    rawAktivitas.includes("sedikit gerak")
+  ) {
     am = 1.2;
-  } else if (olahraga.includes("1-2") || olahraga.includes("ringan")) {
+  } else if (rawAktivitas.includes("1-2") || rawAktivitas.includes("1-3") || rawAktivitas.includes("ringan")) {
     am = 1.375;
-  } else if (olahraga.includes("3-4") || olahraga.includes("sedang")) {
+  } else if (rawAktivitas.includes("3-4") || rawAktivitas.includes("3-5") || rawAktivitas.includes("sedang")) {
     am = 1.55;
-  } else {
+  } else if (
+    rawAktivitas.includes("berat") ||
+    rawAktivitas.includes("sangat aktif") ||
+    rawAktivitas.includes("5") ||
+    rawAktivitas.includes("rutin")
+  ) {
     am = 1.725;
   }
 
@@ -203,10 +214,17 @@ export function hitungSkorRisiko(profil, bmi) {
   const rebahan = (profil.durasi_duduk_rebahan || "").toLowerCase();
   if (rebahan.includes("lebih dari 8 jam") || rebahan.includes("lebih dari 6 jam")) skor += 10;
 
-  const olahraga = (profil.frekuensi_olahraga || "").toLowerCase();
-  if (olahraga.includes("3-4") || olahraga.includes("5 hari") || olahraga.includes("rutin")) {
+  const olahraga = String(profil.aktivitas || profil.frekuensi_olahraga || "").toLowerCase();
+  if (
+    olahraga.includes("3-4") ||
+    olahraga.includes("3-5") ||
+    olahraga.includes("sedang") ||
+    olahraga.includes("berat") ||
+    olahraga.includes("5 hari") ||
+    olahraga.includes("rutin")
+  ) {
     skor -= 5;
-  } else if (olahraga.includes("tidak pernah")) {
+  } else if (olahraga.includes("tidak pernah") || olahraga.includes("sedentary") || olahraga.includes("jarang")) {
     skor += 5;
   }
 
@@ -465,7 +483,11 @@ export function prosesAnalisisKlinis(profil) {
     kategoriRisiko,
     bmi,
     profil.jenis_kelamin,
-    activeDiet
+    activeDiet,
+    {
+      ifPattern: profil.if_pattern,
+      ifWindow: profil.if_window_label,
+    }
   );
 
   const catatanPolaMakan = [
