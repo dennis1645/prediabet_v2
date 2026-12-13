@@ -104,7 +104,7 @@ class HybridGraphVectorFusion:
         ])
 
         # Pertanyaan keamanan / pantangan alergi atau koreksi nama makanan bukan permintaan resep acak
-        from app.core.prompt_templates import is_clarification_or_correction, is_meal_plan_query, is_progress_tracker_query
+        from app.core.prompt_templates import is_clarification_or_correction, is_meal_plan_query, is_progress_tracker_query, detect_raw_unsafe_food_query
         is_dietary_safety_inquiry = any(k in ql for k in [
             "alergi", "pantangan", "boleh", "bolehkah", "diperbolehkan",
             "bisa gak", "bisa makan", "bisa dimakan", "bisa di makan", "termasuk kategori", "aman", "bahaya"
@@ -122,9 +122,9 @@ class HybridGraphVectorFusion:
         if story_foods and story_foods.get("items") and not user_asks_nutrient_only and not is_dietary_safety_inquiry and not any(k in ql for k in ["makro", "kalori", "nilai gizi", "kandungan gizi"]):
             specific_food = None
 
-        # JIKA PENGGUNA MENANYAKAN MEAL PLAN ATAU PROGRESS TRACKER:
-        # SUPPRESS specific_food agar tidak terdistraksi oleh resep acak
-        if is_meal_plan_query(user_query) or is_progress_tracker_query(user_query):
+        # JIKA PENGGUNA MENANYAKAN MEAL PLAN, PROGRESS TRACKER, ATAU KEAMANAN MAKANAN MENTAH:
+        # SUPPRESS specific_food agar tidak terdistraksi oleh resep acak atau kartu log bahan mentah
+        if is_meal_plan_query(user_query) or is_progress_tracker_query(user_query) or detect_raw_unsafe_food_query(user_query):
             specific_food = None
             user_wants_recipe = False
 

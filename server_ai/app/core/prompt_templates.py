@@ -16,7 +16,8 @@ def get_patient_display_name(user_context: Optional[Any] = None) -> str:
         return "Sahabat Sehat"
 
     nama_clean = str(nama).strip()
-    nama_clean = re.sub(r'[_.-]+', ' ', nama_clean).strip().title()
+    nama_clean = re.sub(r'[_.-]+', ' ', nama_clean).strip()
+    nama_clean = " ".join(w if any(c.isupper() for c in w) else w.capitalize() for w in nama_clean.split())
     # Hapus awalan sapaan jika terlanjur tersimpan
     nama_clean = re.sub(r'^(?:pak|ibu|bapak|mas|mbak|kak)\s+', '', nama_clean, flags=re.IGNORECASE).strip()
     return nama_clean or "Sahabat Sehat"
@@ -258,12 +259,63 @@ def is_profile_metrics_query(user_query: str) -> bool:
     return has_metric and has_interrogative
 
 
+def detect_raw_unsafe_food_query(user_query: str) -> Optional[Dict[str, str]]:
+    """
+    Mendeteksi pertanyaan tentang konsumsi bahan pangan hewani/makanan mentah yang tidak aman dimakan langsung
+    (misal: ayam mentah, daging mentah, ikan mentah, telur mentah, udang mentah).
+    """
+    ql = (user_query or "").lower().strip()
+    raw_markers = [
+        "mentah", "belum dimasak", "tidak dimasak", "ga dimasak", "gak dimasak",
+        "nggak dimasak", "tanpa dimasak", "raw", "setengah matang"
+    ]
+    if not any(m in ql for m in raw_markers):
+        return None
+
+    # Abaikan jika pasien murni hanya menanyakan angka gizi per 100g bahan mentah atau resep memasaknya
+    pure_nutrition_only = any(k in ql for k in ["berapa kalori", "berapa protein", "berapa lemak", "berapa karbo", "nilai gizi", "kandungan gizi"]) and not any(
+        k in ql for k in ["boleh", "bisa", "aman", "dimakan", "di makan", "makan langsung", "bahaya", "efek"]
+    )
+    if pure_nutrition_only:
+        return None
+
+    raw_food_map = [
+        ("ayam", "daging ayam mentah", "bakteri berbahaya seperti *Salmonella* dan *Campylobacter*", "minimal 74°C hingga matang merata tanpa bagian merah muda"),
+        ("bebek", "daging bebek mentah", "bakteri *Salmonella* dan *Campylobacter*", "hingga matang merata dan tidak berdarah"),
+        ("sapi", "daging sapi mentah", "bakteri *E. coli*, *Salmonella*, dan parasit", "hingga matang sempurna (kukus, rebus, atau panggang)"),
+        ("kambing", "daging kambing mentah", "bakteri *E. coli*, *Salmonella*, dan parasit", "hingga matang sempurna"),
+        ("daging", "daging mentah", "bakteri *E. coli*, *Salmonella*, dan parasit", "hingga matang sempurna sebelum dikonsumsi"),
+        ("ikan", "ikan mentah", "parasit cacing (*Anisakis*) dan bakteri patogen (*Vibrio* / *Listeria*)", "dengan dikukus, direbus, dipepes, atau dipanggang hingga matang sempurna"),
+        ("udang", "udang mentah", "bakteri *Vibrio* dan parasit laut", "hingga berubah warna dan matang sempurna"),
+        ("cumi", "cumi mentah", "bakteri patogen laut dan parasit", "hingga matang sempurna"),
+        ("kerang", "kerang mentah", "bakteri *Vibrio* dan virus pencernaan", "hingga cangkang terbuka dan daging matang sempurna"),
+        ("seafood", "seafood mentah", "bakteri *Vibrio* dan parasit", "hingga matang sempurna"),
+        ("telur", "telur mentah", "bakteri *Salmonella* pada cangkang/isi telur", "hingga putih dan kuning telur matang sempurna (direbus/orak-arik)"),
+        ("sushi", "sushi/sashimi ikan mentah", "parasit dan bakteri patogen (risiko infeksi lebih sensitif pada prediabetes)", "dengan memilih varian sushi matang (*cooked sushi* seperti tamago atau ikan panggang matang)"),
+        ("sashimi", "sashimi mentah", "parasit dan bakteri patogen", "dengan mengolah ikan hingga matang sempurna (kukus/panggang)"),
+    ]
+    for kw, label, risk, cook_tip in raw_food_map:
+        if re.search(rf"\b{re.escape(kw)}\b", ql):
+            return {"keyword": kw, "label": label, "risk": risk, "cook_tip": cook_tip}
+
+    # Jika tetap menyebut makanan mentah secara umum bersama pertanyaan makan langsung
+    if any(k in ql for k in ["boleh", "bisa", "aman", "dimakan", "di makan", "langsung"]):
+        return {
+            "keyword": "mentah",
+            "label": "bahan makanan mentah yang belum dimasak",
+            "risk": "bakteri patogen (*Salmonella*, *E. coli*) dan parasit penyebab keracunan makanan",
+            "cook_tip": "hingga matang sempurna dengan teknik sehat (kukus, rebus, atau panggang) sebelum dimakan",
+        }
+    return None
+
+
 def is_dietary_counseling_query(user_query: str) -> bool:
     """Mendeteksi pertanyaan konseling pola makan fleksibel: apakah boleh makan makanan tertentu (nasi padang, durian, mie instan, gorengan, es krim, dll)."""
     ql = (user_query or "").lower().strip()
     patterns = [
         "boleh gak", "boleh tidak", "bolehkah", "apakah boleh", "bisa gak", "bisa tidak", "bisakah",
         "bisa di makan", "bisa dimakan", "boleh dimakan", "boleh di makan", "aman dimakan", "aman di makan",
+        "makan langsung", "dimakan langsung", "di makan langsung", "emng bisa", "emang bisa",
         "termasuk kategori", "kategori boleh", "kategori aman",
         "aman gak", "aman tidak", "amankah", "bahaya gak", "bahayakah", "pantangan gak",
         "gimana kalau mau makan", "bagaimana kalau makan", "boleh makan", "boleh konsumsi",
@@ -395,6 +447,20 @@ def build_vllm_messages(
             f"- SAJIKAN RESEP MODIFIKASI RAMAH PREDIABETES: Berikan resep versi sehat dan aman: {sweet_info['solusi']}.\n"
             f"- Berikan langkah pengolahan praktis yang higienis dan nikmat.\n"
             f"- DILARANG menyarankan gula merah pekat, gula pasir, atau minyak jelantah!"
+        )
+    # 2.0.1. Pengecekan Keamanan Pangan Bahan Mentah (Raw Meat/Poultry/Fish/Egg Safety Guardrail)
+    elif detect_raw_unsafe_food_query(user_query):
+        raw_info = detect_raw_unsafe_food_query(user_query)
+        current_user_content = (
+            f"[Profil Pasien]: Pasien bernama {patient_name}. Pantangan/alergi: {allergen_str}. Komorbiditas: {komorbid_str}.\n"
+            f"Pesan Pasien: \"{user_query}\"\n\n"
+            f"[Instruksi Keamanan Pangan Klinis — Makanan Mentah ({raw_info['label']})]:\n"
+            f"- Pasien menanyakan apakah boleh/bisa mengonsumsi **{raw_info['label']}** secara langsung.\n"
+            f"- Sapa {patient_name} secara ramah, jelas, dan tegas.\n"
+            f"- **JAWABAN TEGAS (KEAMANAN PANGAN):** Tegaskan bahwa **{raw_info['label']} TIDAK BOLEH / TIDAK AMAN dimakan langsung dalam keadaan mentah**, baik untuk penderita prediabetes maupun orang sehat.\n"
+            f"- **RISIKO KLINIS:** Jelaskan secara singkat bahwa bahan mentah tersebut berisiko tinggi mengandung {raw_info['risk']}, yang dapat menyebabkan keracunan makanan, diare, muntah, dan infeksi; bagi penderita prediabetes/diabetes, infeksi dan dehidrasi juga dapat memicu ketidakstabilan atau lonjakan gula darah.\n"
+            f"- **SOLUSI PENGOLAHAN SEHAT (3J):** Sarankan untuk memasak bahan tersebut {raw_info['cook_tip']} menggunakan teknik sehat ramah gula darah (kukus, rebus, pepes, atau panggang tanpa minyak jelantah).\n"
+            f"- **LARANGAN KERAS:** DILARANG menyarankan untuk memakan bahan mentah tersebut dalam porsi kecil/terkontrol! DILARANG membacakan status log dashboard hari ini, sisa kalori, atau menyarankan menu lain seperti roti gandum jika tidak ditanyakan!"
         )
     # 2.1. Pengecekan Metrik Fisik Tidak Masuk Akal / Absurd (Guardrail Resiliensi AI)
     elif detect_absurd_metric(user_query):
@@ -539,6 +605,8 @@ def build_vllm_messages(
                     break
         if not food_name:
             food_name = "makanan tersebut"
+        if "mentah" in food_name.lower():
+            food_name = food_name.lower().replace("mentah", "").strip().title() + " (setelah dimasak matang)"
 
         is_padang = any(k in ql for k in ["padang", "nasi padang", "ansi padang"]) or "padang" in food_name.lower()
         if is_padang:
