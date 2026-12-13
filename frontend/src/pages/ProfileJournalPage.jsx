@@ -200,12 +200,27 @@ export default function ProfileJournalPage() {
   const [snacks, setSnacks] = useState(initFreq.snacks);
   const [savingFreq, setSavingFreq] = useState(false);
 
-  // Bab 4: Alergi & Komorbiditas
+  // Bab 5: Alergi & Komorbiditas
   const [selectedPantangan, setSelectedPantangan] = useState(() => parseList(profile?.pantangan_alergi || profile?.pantangan_makanan));
   const [selectedKomorbid, setSelectedKomorbid] = useState(() => parseList(profile?.komorbiditas || profile?.riwayat_kondisi_kesehatan));
   const [customPantangan, setCustomPantangan] = useState("");
   const [customKomorbid, setCustomKomorbid] = useState("");
   const [savingClinical, setSavingClinical] = useState(false);
+
+  // Sinkronkan state form saat profile berubah (misal setelah edit dari /questionnaire atau reload)
+  useEffect(() => {
+    if (!profile) return;
+    setSelectedPantangan(parseList(profile.pantangan_alergi || profile.pantangan_makanan));
+    setSelectedKomorbid(parseList(profile.komorbiditas || profile.riwayat_kondisi_kesehatan));
+    if (profile.usia !== undefined) setUsia(profile.usia);
+    if (profile.jenis_kelamin) setJenisKelamin(profile.jenis_kelamin);
+    if (profile.tinggi_badan !== undefined) setTinggiBadan(profile.tinggi_badan);
+    if (profile.berat_badan !== undefined) setBeratBadan(profile.berat_badan);
+    if (profile.lingkar_pinggang !== undefined) setLingkarPinggang(profile.lingkar_pinggang);
+    if (profile.aktivitas || profile.frekuensi_olahraga) {
+      setAktivitas(resolveActivityKey(profile.aktivitas || profile.frekuensi_olahraga));
+    }
+  }, [profile]);
 
   // Bab 5: Pengingat & Bot WhatsApp
   const [waSettings, setWaSettings] = useState({
@@ -584,9 +599,10 @@ export default function ProfileJournalPage() {
       setter(["Tidak Ada"]);
       return;
     }
-    const filtered = currentList.filter((item) => item !== "Tidak Ada");
-    if (filtered.includes(val)) {
-      setter(filtered.filter((item) => item !== val));
+    const valLower = val.toLowerCase();
+    const filtered = currentList.filter((item) => item.toLowerCase() !== "tidak ada");
+    if (filtered.some((item) => item.toLowerCase() === valLower)) {
+      setter(filtered.filter((item) => item.toLowerCase() !== valLower));
     } else {
       setter([...filtered, val]);
     }
@@ -782,8 +798,16 @@ export default function ProfileJournalPage() {
                     <div>
                       <span className="text-stone-400 block text-[10px] font-bold uppercase">Alergi Aktif</span>
                       <span className="font-extrabold text-rose-700 truncate block">
-                        {selectedPantangan.filter((p) => p !== "Tidak Ada").length > 0
-                          ? selectedPantangan.filter((p) => p !== "Tidak Ada").join(", ")
+                        {selectedPantangan.filter((p) => p.toLowerCase() !== "tidak ada").length > 0
+                          ? selectedPantangan.filter((p) => p.toLowerCase() !== "tidak ada").join(", ")
+                          : "Tidak ada"}
+                      </span>
+                    </div>
+                    <div className="col-span-2 pt-1 border-t border-stone-100">
+                      <span className="text-stone-400 block text-[10px] font-bold uppercase">Komorbiditas Aktif</span>
+                      <span className="font-extrabold text-teal-800 truncate block">
+                        {selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada").length > 0
+                          ? selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada").join(", ")
                           : "Tidak ada"}
                       </span>
                     </div>
@@ -1264,7 +1288,7 @@ export default function ProfileJournalPage() {
                     </p>
                     <div className="flex flex-wrap gap-1.5 mb-2">
                       {PRESET_PANTANGAN.map((item) => {
-                        const active = selectedPantangan.includes(item.value);
+                        const active = selectedPantangan.some((p) => p.toLowerCase() === item.value.toLowerCase());
                         return (
                           <button
                             key={item.value}
@@ -1300,10 +1324,10 @@ export default function ProfileJournalPage() {
                         <span>Tambah</span>
                       </button>
                     </div>
-                    {selectedPantangan.filter((p) => !PRESET_PANTANGAN.some((pr) => pr.value === p)).length > 0 && (
+                    {selectedPantangan.filter((p) => !PRESET_PANTANGAN.some((pr) => pr.value.toLowerCase() === p.toLowerCase())).length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {selectedPantangan
-                          .filter((p) => !PRESET_PANTANGAN.some((pr) => pr.value === p))
+                          .filter((p) => !PRESET_PANTANGAN.some((pr) => pr.value.toLowerCase() === p.toLowerCase()))
                           .map((p) => (
                             <span
                               key={p}
@@ -1330,7 +1354,7 @@ export default function ProfileJournalPage() {
                     </p>
                     <div className="flex flex-wrap gap-1.5 mb-2">
                       {PRESET_KOMORBID.map((item) => {
-                        const active = selectedKomorbid.includes(item.value);
+                        const active = selectedKomorbid.some((k) => k.toLowerCase() === item.value.toLowerCase());
                         return (
                           <button
                             key={item.value}
@@ -1366,6 +1390,28 @@ export default function ProfileJournalPage() {
                         <span>Tambah</span>
                       </button>
                     </div>
+                    {selectedKomorbid.filter((k) => !PRESET_KOMORBID.some((pr) => pr.value.toLowerCase() === k.toLowerCase())).length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {selectedKomorbid
+                          .filter((k) => !PRESET_KOMORBID.some((pr) => pr.value.toLowerCase() === k.toLowerCase()))
+                          .map((k) => (
+                            <span
+                              key={k}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold"
+                            >
+                              {k}
+                              <button
+                                type="button"
+                                onClick={() => setSelectedKomorbid((prev) => prev.filter((x) => x !== k))}
+                                className="cursor-pointer"
+                                aria-label={`Hapus ${k}`}
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </span>
+                          ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
