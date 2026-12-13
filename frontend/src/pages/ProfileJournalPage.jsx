@@ -797,7 +797,14 @@ export default function ProfileJournalPage() {
                       </span>
                       <button
                         type="button"
-                        onClick={() => goToPage(1)}
+                        onClick={() => {
+                          goToPage(1);
+                          setTimeout(() => {
+                            const el = document.getElementById("physical-profile-form");
+                            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                            document.getElementById("journal-usia")?.focus({ preventScroll: true });
+                          }, 80);
+                        }}
                         className="text-[10px] font-bold text-emerald-700 hover:underline cursor-pointer"
                       >
                         Ubah Data →
@@ -931,7 +938,7 @@ export default function ProfileJournalPage() {
               )}
 
               {activePage === 1 && (
-                <form onSubmit={handleSavePhysicalProfile} className="space-y-4">
+                <form id="physical-profile-form" onSubmit={handleSavePhysicalProfile} className="space-y-4 scroll-mt-6">
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">1. Profil Dasar &amp; Data Fisik</h3>
                     <p className="text-xs text-slate-500 mt-0.5">
