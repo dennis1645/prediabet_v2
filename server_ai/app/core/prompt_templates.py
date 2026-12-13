@@ -456,11 +456,11 @@ def build_vllm_messages(
             f"Pesan Pasien: \"{user_query}\"\n\n"
             f"[Instruksi Keamanan Pangan Klinis — Makanan Mentah ({raw_info['label']})]:\n"
             f"- Pasien menanyakan apakah boleh/bisa mengonsumsi **{raw_info['label']}** secara langsung.\n"
-            f"- Sapa {patient_name} secara ramah, jelas, dan tegas.\n"
-            f"- **JAWABAN TEGAS (KEAMANAN PANGAN):** Tegaskan bahwa **{raw_info['label']} TIDAK BOLEH / TIDAK AMAN dimakan langsung dalam keadaan mentah**, baik untuk penderita prediabetes maupun orang sehat.\n"
-            f"- **RISIKO KLINIS:** Jelaskan secara singkat bahwa bahan mentah tersebut berisiko tinggi mengandung {raw_info['risk']}, yang dapat menyebabkan keracunan makanan, diare, muntah, dan infeksi; bagi penderita prediabetes/diabetes, infeksi dan dehidrasi juga dapat memicu ketidakstabilan atau lonjakan gula darah.\n"
-            f"- **SOLUSI PENGOLAHAN SEHAT (3J):** Sarankan untuk memasak bahan tersebut {raw_info['cook_tip']} menggunakan teknik sehat ramah gula darah (kukus, rebus, pepes, atau panggang tanpa minyak jelantah).\n"
-            f"- **LARANGAN KERAS:** DILARANG menyarankan untuk memakan bahan mentah tersebut dalam porsi kecil/terkontrol! DILARANG membacakan status log dashboard hari ini, sisa kalori, atau menyarankan menu lain seperti roti gandum jika tidak ditanyakan!"
+            f"- Sapa {patient_name} secara ramah, jelas, dan tegas dalam bahasa percakapan yang natural (JANGAN menyalin label instruksi seperti 'JAWABAN TEGAS' atau 'LARANGAN KERAS').\n"
+            f"- Tegaskan secara jelas bahwa **{raw_info['label']} TIDAK BOLEH / TIDAK AMAN dimakan langsung dalam keadaan mentah**, baik untuk penderita prediabetes maupun orang sehat.\n"
+            f"- Jelaskan risikonya: bahan mentah tersebut berisiko tinggi mengandung {raw_info['risk']}, yang dapat menyebabkan keracunan makanan, diare, muntah, dan infeksi; bagi penderita prediabetes/diabetes, infeksi dan dehidrasi juga dapat memicu ketidakstabilan atau lonjakan gula darah.\n"
+            f"- Sarankan untuk memasak bahan tersebut {raw_info['cook_tip']} menggunakan teknik sehat ramah gula darah (kukus, rebus, pepes, atau panggang tanpa minyak jelantah).\n"
+            f"- Jangan menyarankan makan bahan mentah dalam porsi kecil, dan jangan membacakan log dashboard atau menyarankan menu lain seperti roti gandum."
         )
     # 2.1. Pengecekan Metrik Fisik Tidak Masuk Akal / Absurd (Guardrail Resiliensi AI)
     elif detect_absurd_metric(user_query):
@@ -594,6 +594,33 @@ def build_vllm_messages(
                 f"- Tanggapi dengan santun, bahas {corrected_topic} secara praktis sesuai pola 3J (Jadwal, Jumlah, Jenis).\n"
                 f"- DILARANG KERAS mengarang angka kalori/makro jika tidak tercantum di dossier!"
             )
+    # 6.0. Pertanyaan terbuka apakah boleh makan apa saja / bebas dengan kondisi saat ini
+    elif is_dietary_counseling_query(user_query) and not specific_food and any(
+        k in (user_query or "").lower()
+        for k in ["apa saja", "apapun", "apa pun", "bebas", "sembarangan", "semua makanan", "yang saya mau", "kondisi saya"]
+    ):
+        risk_str = getattr(user_context, "kategori_risiko", "Prediabetes") or "Prediabetes"
+        bmi_str = f"{getattr(user_context, 'bmi', '-')} ({getattr(user_context, 'kategori_bmi', '-')})"
+        cal_val = getattr(user_context, "target_kalori", 1850) or 1850
+        current_user_content = (
+            f"[Profil Klinis Resmi Pasien]:\n"
+            f"- Nama: {patient_name}\n"
+            f"- Kondisi Risiko: {risk_str} | BMI: {bmi_str}\n"
+            f"- Program Diet Aktif: {active_diet} | Target Kalori: {cal_val} kkal/hari\n"
+            f"- Alergi / Pantangan Wajib Dihindari: {allergen_str}\n"
+            f"- Komorbiditas: {komorbid_str}\n\n"
+            f"Pesan Pasien: \"{user_query}\"\n\n"
+            f"[Instruksi Konseling Klinis — Pertanyaan Boleh Makan Apa Saja]:\n"
+            f"- Pasien bertanya apakah dengan kondisinya saat ini ia boleh makan apa saja yang ia mau ({user_query}).\n"
+            f"- Sapa {patient_name} secara hangat, empatik, dan jujur secara klinis (JANGAN menyalin label instruksi).\n"
+            f"- Jawab langsung di kalimat pertama: Dengan kondisi **{risk_str}** (serta komorbiditas **{komorbid_str}** dan alergi **{allergen_str}**), pasien **belum disarankan makan bebas tanpa kendali / sembarangan**, karena makanan tinggi gula, tepung olahan, atau garam berlebih dapat memicu lonjakan gula darah dan tekanan darah.\n"
+            f"- Namun, tenangkan pasien bahwa prediabetes bukan berarti harus tersiksa: beragam makanan tetap bisa dinikmati dengan **prinsip 3J** (sesuai target **{cal_val} kkal/hari** & diet **{active_diet}**):\n"
+            f"  • **Jadwal:** Makan teratur sesuai jam makan / jendela diet aktif, hindari ngemil larut malam.\n"
+            f"  • **Jumlah:** Atur porsi karbohidrat (nasi/tepung) secukupnya, perbanyak sayur berserat terlebih dahulu sebelum karbohidrat (*food sequencing*).\n"
+            f"  • **Jenis & Pantangan:** Batasi gula tambahan, minuman manis, gorengan minyak jelantah, dan natrium berlebih (karena {komorbid_str}), serta **wajib hindari 100% pantangan alergi ({allergen_str})**.\n"
+            f"- Tutup dengan pertanyaan ramah seputar makanan favorit yang ingin {salutation} diskusikan cara aman mengonsumsinya.\n"
+            f"- DILARANG membacakan status log makan hari ini ('belum mencatat makanan') atau menyalin daftar menu meal plan dashboard!"
+        )
     # 6. Jika pertanyaan konseling edukasi pola makan (Boleh gak penderita prediabetes makan nasi padang / durian / mie / dll)
     elif is_dietary_counseling_query(user_query):
         ql = (user_query or "").lower().strip()
