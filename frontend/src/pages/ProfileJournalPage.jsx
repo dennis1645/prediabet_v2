@@ -29,7 +29,7 @@ import {
   Trash2,
   Pencil,
 } from "lucide-react";
-import { showSuccessAlert, showErrorAlert, showToast } from "../utils/alerts";
+import Swal, { showSuccessAlert, showErrorAlert, showToast } from "../utils/alerts";
 import {
   sanitizeNameInput,
   isValidName,
@@ -797,13 +797,22 @@ export default function ProfileJournalPage() {
                       </span>
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={async () => {
                           goToPage(1);
-                          setTimeout(() => {
-                            const el = document.getElementById("physical-profile-form");
-                            if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                            document.getElementById("journal-usia")?.focus({ preventScroll: true });
-                          }, 80);
+                          await Swal.fire({
+                            title: "Ubah Profil Dasar & Data Fisik",
+                            text: "Silakan perbarui Usia, Jenis Kelamin, Tinggi/Berat Badan, Lingkar Pinggang, atau Aktivitas Fisik pada formulir di bawah, lalu tekan 'Simpan & Hitung Ulang BMR/TDEE'.",
+                            icon: "info",
+                            confirmButtonColor: "#059669",
+                            confirmButtonText: "Mulai Ubah",
+                            customClass: {
+                              popup: "rounded-3xl shadow-2xl font-sans",
+                              confirmButton: "rounded-xl font-bold px-6 py-2.5",
+                            },
+                          });
+                          const el = document.getElementById("physical-profile-form");
+                          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                          document.getElementById("journal-usia")?.focus({ preventScroll: true });
                         }}
                         className="text-[10px] font-bold text-emerald-700 hover:underline cursor-pointer"
                       >
