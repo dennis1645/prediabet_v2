@@ -155,6 +155,71 @@ def is_other_patient_privacy_query(user_query: str, user_context: Optional[Any] 
     return False
 
 
+def extract_offered_recipe_from_history(user_query: str, chat_history: Optional[List[Any]] = None) -> Optional[str]:
+    """
+    Mendeteksi konfirmasi afirmatif singkat ('ya', 'iya', 'boleh', 'mau', 'oke', 'silakan', 'tolong buatkan')
+    ketika pesan asisten sebelumnya baru saja menawarkan pembuatan langkah-langkah resep hidangan tertentu.
+    """
+    if not user_query or not chat_history:
+        return None
+    q_clean = re.sub(r"[\s!?,.:;~]+", " ", user_query.lower()).strip()
+    if not q_clean or len(q_clean.split()) > 6:
+        return None
+
+    affirmatives = {
+        "ya", "iya", "iyaa", "iyaaa", "y", "yes", "ok", "oke", "okee", "baik",
+        "boleh", "mau", "mau dong", "ya boleh", "iya boleh", "ya mau", "iya mau",
+        "boleh banget", "silakan", "silahkan", "gas", "lanjut", "buatkan",
+        "tolong buatkan", "buatin", "tolong buatin", "mau resepnya", "resepnya",
+        "ya silakan", "iya silakan", "ya buatkan", "iya buatkan", "oke buatkan",
+    }
+    is_affirmative = (q_clean in affirmatives) or any(
+        q_clean.startswith(prefix) for prefix in ("ya ", "iya ", "boleh ", "mau ", "oke ", "tolong ")
+    ) and not any(neg in q_clean for neg in ("tidak", "nggak", "enggak", "gak", "ga ", "jangan", "bukan"))
+    if not is_affirmative:
+        return None
+
+    last_assistant_msg = ""
+    for turn in reversed(chat_history):
+        role = getattr(turn, "role", None) or (turn.get("role") if isinstance(turn, dict) else "")
+        if role == "assistant":
+            last_assistant_msg = (turn.content if hasattr(turn, "content") else turn.get("content", "")) or ""
+            break
+
+    if not last_assistant_msg:
+        return None
+
+    last_lower = last_assistant_msg.lower()
+    offer_markers = [
+        "langkah-langkah resep", "langkah resep", "buatkan langkah",
+        "buatkan resep", "buatin resep", "resep lengkap", "cara membuatnya",
+        "langkah memasak", "dibuatkan langkah",
+    ]
+    if not any(m in last_lower for m in offer_markers):
+        return None
+
+    # Ekstrak nama hidangan dari format Markdown (**Nama**) atau tanda kurung (Nama Hidangan)
+    m_paren = re.search(r"hari ini:\s*\n*\s*\(([^)\n]{3,60})\)", last_assistant_msg, re.IGNORECASE)
+    if m_paren:
+        return m_paren.group(1).strip()
+
+    m_emoji = re.search(r"🍲\s*\*\*([^*]{3,60})\*\*", last_assistant_msg)
+    if m_emoji:
+        return m_emoji.group(1).strip()
+
+    m_h3 = re.search(r"###\s*(?:🍲\s*)?\*\*([^*]{3,60})\*\*", last_assistant_msg)
+    if m_h3:
+        return m_h3.group(1).strip()
+
+    skip_bold = {"estimasi kalori", "makronutrisi", "indeks glikemik", "keunggulan klinis", "sahabat predi"}
+    for m_b in re.finditer(r"\*\*([^*]{3,60})\*\*", last_assistant_msg):
+        cand = m_b.group(1).strip()
+        if cand.lower() not in skip_bold and not any(x in cand.lower() for x in ("kkal", "protein", "karbo", "gi rendah", "gi sedang")):
+            return cand
+
+    return "hidangan sehat tersebut"
+
+
 def is_short_greeting_or_test(user_query: str) -> bool:
     """Mendeteksi apakah input pengguna sekadar sapaan singkat atau tes percakapan."""
     q = (user_query or "").strip().lower()
@@ -538,7 +603,7 @@ def build_vllm_messages(
             f"- DILARANG membacakan log sarapan atau daftar seluruh meal plan! Jawab ringkas dan jelas (maksimal 90 kata)."
         )
     # 4. Jika hanya sapaan pendek, test, atau ucapan terima kasih
-    elif is_short_greeting_or_test(user_query):
+    elif is_short_greeting_or_test(user_query) and not extract_offered_recipe_from_history(user_query, chat_history):
         ql = (user_query or "").lower().strip()
         is_thanks = any(k in ql for k in ["makasih", "terima kasih", "terimakasih", "thanks", "thank you"])
         if is_thanks:
@@ -713,11 +778,12 @@ def build_vllm_messages(
         is_multi_menu_request = any(k in ql for k in ["3 menu", "tiga menu", "2 menu", "dua menu", "beberapa menu", "pilihan menu", "opsi menu"])
         
         # ATURAN EMAS: Resep HANYA diberikan jika user secara EKSPLISIT meminta cara masak / langkah / bumbu
+        # ATAU baru saja menjawab afirmatif ('ya'/'iya'/'boleh') atas tawaran resep sebelumnya
         is_explicit_recipe_request = any(k in ql for k in [
             "resep", "cara buat", "cara masak", "langkah", "langkah-langkah", "langkah masak",
             "bikinnya gimana", "gimana masaknya", "gimana cara buatnya", "bagaimana cara membuatnya",
             "bahan-bahannya", "bumbu", "resepnya dong", "minta resep", "mana resepnya", "resep lengkap"
-        ])
+        ]) or bool(specific_food.get("is_followup_recipe_confirmed")) or bool(extract_offered_recipe_from_history(user_query, chat_history))
         
         is_menu_suggestion = any(k in ql for k in [
             "berkuah", "hangat", "sop", "sup", "soto", "pepes", "tumis",

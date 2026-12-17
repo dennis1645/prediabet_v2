@@ -79,8 +79,60 @@ class HybridGraphVectorFusion:
         safe_food_names = [f["nama"] for f in safe_foods]
         rag_logger.debug("Safe Foods Graf (Terverifikasi Guardrail): %d kandidat -> %s", len(safe_food_names), safe_food_names)
 
+        # 3.0. Cek apakah user baru saja menjawab afirmatif ('ya'/'iya'/'boleh') atas tawaran resep di turn sebelumnya
+        from app.core.prompt_templates import (
+            is_clarification_or_correction,
+            is_meal_plan_query,
+            is_progress_tracker_query,
+            detect_raw_unsafe_food_query,
+            extract_offered_recipe_from_history,
+        )
+        offered_dish = extract_offered_recipe_from_history(user_query, chat_history or [])
+        specific_food = None
+        if offered_dish:
+            patient_id_seed = f"{getattr(user_context, 'userId', '')}_{patient_name}"
+            chosen_offered = self.vector.query_recipes(
+                query=offered_dish,
+                exclude_titles=[],
+                user_allergens=allergens,
+                context_theme="",
+                user_conditions=conditions,
+                patient_seed=patient_id_seed,
+            )
+            if chosen_offered:
+                specific_food = {
+                    "nama_makanan": chosen_offered["nama_makanan"],
+                    "nama": chosen_offered["nama_makanan"],
+                    "kategori": chosen_offered.get("kategori", "Resep Masakan 3J"),
+                    "kalori": chosen_offered["kalori"],
+                    "protein": chosen_offered["protein"],
+                    "karbohidrat": chosen_offered["karbohidrat"],
+                    "lemak": chosen_offered["lemak"],
+                    "gi": chosen_offered["gi_val"],
+                    "gi_category": f"GI Rendah ({chosen_offered['gi_val']})" if chosen_offered["gi_val"] < 55 else f"GI Sedang ({chosen_offered['gi_val']})",
+                    "gambar": resolve_food_image(chosen_offered["nama_makanan"]),
+                    "bahan": chosen_offered.get("bahan", ""),
+                    "langkah": chosen_offered.get("langkah", ""),
+                    "cara_olah": chosen_offered.get("cara_olah", "Kukus/Rebus"),
+                    "alasan_klinis": chosen_offered.get("tips", "Hidangan bergizi seimbang ramah respon insulin."),
+                    "is_followup_recipe_confirmed": True,
+                }
+            else:
+                specific_food = {
+                    "nama_makanan": offered_dish,
+                    "nama": offered_dish,
+                    "kategori": "Resep Masakan 3J",
+                    "kalori": 150,
+                    "protein": 12,
+                    "karbohidrat": 10,
+                    "lemak": 4,
+                    "gi": 45,
+                    "is_followup_recipe_confirmed": True,
+                }
+
         # 3. Penelusuran Bahan Makanan Spesifik dari Query / History (misal: "Berapa protein dada ayam", "berapa gram?")
-        specific_food = self.graph.find_specific_food(user_query, chat_history or [])
+        if not specific_food:
+            specific_food = self.graph.find_specific_food(user_query, chat_history or [])
         if specific_food:
             rag_logger.info("Specific Food Matched: %s (Kalori: %s, Protein: %s)", specific_food.get("nama") or specific_food.get("nama_makanan"), specific_food.get("kalori"), specific_food.get("protein"))
         else:
@@ -104,7 +156,6 @@ class HybridGraphVectorFusion:
         ])
 
         # Pertanyaan keamanan / pantangan alergi atau koreksi nama makanan bukan permintaan resep acak
-        from app.core.prompt_templates import is_clarification_or_correction, is_meal_plan_query, is_progress_tracker_query, detect_raw_unsafe_food_query
         is_dietary_safety_inquiry = any(k in ql for k in [
             "alergi", "pantangan", "boleh", "bolehkah", "diperbolehkan",
             "bisa gak", "bisa makan", "bisa dimakan", "bisa di makan", "termasuk kategori", "aman", "bahaya"
@@ -113,7 +164,7 @@ class HybridGraphVectorFusion:
             "resep", "cara buat", "cara masak", "langkah", "saran", "rekomendasi",
             "menu", "ide makan", "selain itu", "yang lain", "ada lagi", "opsi lain", "pilihan lain"
         ])
-        if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or (specific_food and not explicit_recipe_or_suggestion):
+        if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or offered_dish or (specific_food and not explicit_recipe_or_suggestion):
             user_wants_recipe = False
 
         # JIKA PENGGUNA MENCERITAKAN KONSUMSI MAKANAN (STORY FOODS):

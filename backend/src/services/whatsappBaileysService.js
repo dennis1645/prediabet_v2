@@ -444,6 +444,45 @@ async function runReminderTick() {
         }
       }
     }
+    // 3. Pengingat Bulanan Update Profil Fisik (Setiap Tanggal 15, Pukul >= 09:00 WIB, 1x/bulan untuk semua user)
+    if (wibDate.endsWith("-15") && wibTime >= "09:00") {
+      const allUsersWithPhone = db
+        .prepare(`
+          SELECT u.id AS user_id, u.username,
+                 COALESCE(NULLIF(TRIM(w.phone_number), ''), TRIM(u.phone_number)) AS target_phone
+          FROM users u
+          LEFT JOIN whatsapp_reminders w ON w.user_id = u.id
+          WHERE COALESCE(NULLIF(TRIM(w.phone_number), ''), TRIM(u.phone_number)) IS NOT NULL
+            AND COALESCE(NULLIF(TRIM(w.phone_number), ''), TRIM(u.phone_number)) != ''
+        `)
+        .all();
+
+      for (const usr of allUsersWithPhone) {
+        const jid = normalizeWaJid(usr.target_phone);
+        if (!jid) continue;
+
+        const alreadySentMonthly = db
+          .prepare("SELECT id FROM wa_reminder_logs WHERE user_id = ? AND tanggal = ? AND reminder_type = 'monthly_profile_update'")
+          .get(usr.user_id, wibDate);
+
+        if (!alreadySentMonthly) {
+          const monthlyMsg =
+            `📋 *Pengingat Bulanan PrediaBeat (Tanggal 15)*\n\n` +
+            `Halo ${usr.username}! Sudah 1 bulan berjalan nih. Yuk luangkan 1 menit untuk memperbarui data fisik Anda (*Berat Badan, Tinggi Badan, Lingkar Pinggang, & Aktivitas Fisik*) jika ada perubahan seiring waktu.\n\n` +
+            `Pembaruan berkala membantu PrediaBeat menghitung ulang *BMR, TDEE, BMI, dan Target Kalori 3J* Anda agar tetap presisi.\n\n` +
+            `👉 Buka: https://prediabeat.com/profile (Tab *02 Profil Fisik & TDEE*)`;
+          try {
+            await sendWhatsAppMessage(usr.target_phone, monthlyMsg);
+            db.prepare(`
+              INSERT INTO wa_reminder_logs (user_id, tanggal, reminder_type, reminder_label, scheduled_time, last_sent_at, retry_count, confirmed)
+              VALUES (?, ?, 'monthly_profile_update', 'Update Profil Fisik Bulanan (Tgl 15)', '09:00', ?, 1, 1)
+            `).run(usr.user_id, wibDate, nowIso);
+          } catch (err) {
+            console.warn(`Gagal kirim WA pengingat bulanan (${usr.user_id}):`, err.message);
+          }
+        }
+      }
+    }
   } catch (err) {
     // Abaikan error sementara
   }
