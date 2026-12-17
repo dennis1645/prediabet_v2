@@ -80,6 +80,7 @@ class HybridGraphVectorFusion:
         rag_logger.debug("Safe Foods Graf (Terverifikasi Guardrail): %d kandidat -> %s", len(safe_food_names), safe_food_names)
 
         # 3.0. Cek apakah user baru saja menjawab afirmatif ('ya'/'iya'/'boleh') atas tawaran resep di turn sebelumnya
+        from app.core.neo4j_manager import resolve_food_image
         from app.core.prompt_templates import (
             is_clarification_or_correction,
             is_meal_plan_query,
@@ -178,8 +179,6 @@ class HybridGraphVectorFusion:
         if is_meal_plan_query(user_query) or is_progress_tracker_query(user_query) or detect_raw_unsafe_food_query(user_query):
             specific_food = None
             user_wants_recipe = False
-
-        from app.core.neo4j_manager import resolve_food_image
 
         # Jika pengguna meminta resep / ide makan: TELUSURI RAG DOKUMEN RESEP DINAMIS (Anti-Looping)
         if user_wants_recipe and not user_asks_nutrient_only:
