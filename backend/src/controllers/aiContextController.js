@@ -1497,8 +1497,8 @@ export async function forwardChatToAI(req, res) {
     }
 
     // Fallback deterministik: jika user bilang sudah/barusan makan sesuatu (misal: "aku sudah makan bubur nya")
-    // namun server AI tidak mengisi meal_logged, cocokkan dengan food_card, meal_plan, DB makanan, atau last_suggested_recipe (hanya jika merujuk menu sebelumnya)!
-    if (!aiData.meal_logged) {
+    // namun server AI tidak mengisi meal_logged dan story_log belum auto_logged, cocokkan dengan food_card, meal_plan, DB makanan, atau last_suggested_recipe!
+    if (!aiData.meal_logged && !aiData.story_log?.auto_logged && !(Array.isArray(aiData.story_log?.items) && aiData.story_log.items.length > 0)) {
       const qLow = sanitizedMessage.toLowerCase();
       const ateMatch = /\b(sudah|udah|barusan|baru saja|selesai|habis|tadi)\s+(makan|sarapan|minum|konsumsi|ngemil)\b/i.test(qLow);
       const explicitLogMatch = /\b(catat|catatkan|masukin|masukkan|simpan)\b.*\b(jurnal|progres|menu|harian)\b/i.test(qLow);
