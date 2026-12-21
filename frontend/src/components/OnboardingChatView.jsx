@@ -814,17 +814,26 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                   </div>
                 )}
 
-                {/* Confirm Multi Choice or Skip Button */}
-                <div className="flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-emerald-100/60">
-                  {isOptional ? (
+                {/* Confirm Multi Choice, Skip, or Quick Form Button */}
+                <div className="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-emerald-100/60">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {isOptional && (
+                      <button
+                        type="button"
+                        onClick={() => handleAnswer("skip", "Lewati pertanyaan ini (belum ada data)")}
+                        className="text-[11px] font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer underline"
+                      >
+                        Lewati Pertanyaan Ini (Opsional)
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => handleAnswer("skip", "Lewati pertanyaan ini (belum ada data)")}
-                      className="text-[11px] font-bold text-slate-500 hover:text-slate-800 transition cursor-pointer underline"
+                      onClick={() => navigate("/questionnaire")}
+                      className="text-[11px] font-extrabold text-emerald-700 hover:text-emerald-900 transition cursor-pointer underline"
                     >
-                      Lewati Pertanyaan Ini (Opsional)
+                      Mode Cepat (Form 1 Halaman) →
                     </button>
-                  ) : <div />}
+                  </div>
 
                   {isMulti && (
                     <button

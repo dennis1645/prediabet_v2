@@ -297,9 +297,11 @@ class CulinaryNormalizer:
 
         # 2. Wajib ada indikasi eksplisit bahwa pengguna sedang menceritakan apa yang dimakan
         consumption_indicators = [
-            "saya makan", "aku makan", "tadi makan", "hari ini makan", "hari ini saya makan",
-            "habis makan", "sarapan saya", "makan siang saya", "makan malam saya",
-            "saya minum", "aku minum", "tadi minum", "sarapan dengan", "makan dengan"
+            "saya makan", "aku makan", "gue makan", "tadi makan", "hari ini makan", "hari ini saya makan",
+            "habis makan", "sarapan saya", "tadi sarapan", "makan siang saya", "makan malam saya",
+            "saya minum", "aku minum", "gue minum", "tadi minum", "sarapan dengan", "makan dengan",
+            "catat ke jurnal", "catatkan ke jurnal", "masukin ke jurnal", "masukkan ke jurnal", "simpan ke jurnal",
+            "masukin juga", "catat juga"
         ]
         if not any(ind in ql for ind in consumption_indicators):
             return {"items": [], "sweet_beverage": None, "total_kalori_known": 0}
@@ -357,6 +359,11 @@ class CulinaryNormalizer:
             q_aym = get_qty(["ayam"])
             items.append({"nama": f"Ayam ({q_aym} Potong)" if q_aym > 1 else "Ayam (1 Potong)", "kalori": 200 * q_aym, "protein": 22 * q_aym, "karbo": 0, "lemak": 10 * q_aym})
 
+        if "batagor" in ql:
+            q_btg = get_qty(["batagor"])
+            items.append({"nama": f"Batagor ({q_btg} Porsi)" if q_btg > 1 else "Batagor (1 Porsi)", "kalori": 320 * q_btg, "protein": 14 * q_btg, "karbo": 34 * q_btg, "lemak": 14 * q_btg})
+        if "americano" in ql or "kopi hitam" in ql or "black coffee" in ql:
+            items.append({"nama": "Kopi Americano Tanpa Gula", "kalori": 5, "protein": 0.3, "karbo": 0, "lemak": 0})
         if "bakso" in ql:
             q_bks = get_qty(["bakso"])
             items.append({"nama": f"Bakso ({q_bks} Mangkok)" if q_bks > 1 else "Bakso (1 Mangkok)", "kalori": 280 * q_bks, "protein": 16 * q_bks, "karbo": 24 * q_bks, "lemak": 12 * q_bks})

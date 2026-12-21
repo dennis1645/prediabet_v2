@@ -428,6 +428,17 @@ def is_progress_tracker_query(user_query: str) -> bool:
     return any(p in ql for p in patterns)
 
 
+def is_full_day_diet_menu_query(user_query: str) -> bool:
+    """Mendeteksi permintaan rekomendasi menu seharian / dari sarapan sampai makan malam sesuai program diet aktif."""
+    ql = (user_query or "").lower().strip()
+    asks_menu = any(k in ql for k in ["rekomendasi", "rekomendasikan", "saran", "menu makanan", "menu makan"])
+    multi_slot = any(k in ql for k in [
+        "dari sarapan", "sarapan sampai", "sarapan hingga", "makan malam",
+        "seharian", "satu hari", "sehari", "sarapan, makan siang"
+    ])
+    return asks_menu and multi_slot
+
+
 def is_diet_status_query(user_query: str) -> bool:
     """Mendeteksi pertanyaan seputar program diet aktif dan target kalori/makro harian pasien."""
     ql = (user_query or "").lower().strip()
@@ -581,6 +592,29 @@ def build_vllm_messages(
             f"- Jika pasien bertanya kombinasi (misal 'Saya siapa? berapa berat badan saya?'): Jawab KEDUA pertanyaan tersebut secara runtut, jelas, ramah, dan percaya diri!\n"
             f"- DILARANG menyodorkan resep masakan jika pasien hanya bertanya identitas atau data fisik!\n"
             f"- Berikan kalimat penutup yang hangat dan tanyakan kebutuhan nutrisi atau menu yang ingin dikonsultasikan hari ini."
+        )
+    # 3.1a. Jika pertanyaan rekomendasi menu seharian sesuai program diet aktif (dari sarapan sampai makan malam)
+    elif is_full_day_diet_menu_query(user_query):
+        cal_val = getattr(user_context, "target_kalori", 1850) or 1850
+        karbo_val = getattr(user_context, "target_karbo", 200) or 200
+        prot_val = getattr(user_context, "target_protein", 90) or 90
+        lemak_val = getattr(user_context, "target_lemak", 60) or 60
+        is_if = "intermittent" in active_diet.lower() or "16:8" in active_diet.lower() or "14:10" in active_diet.lower() or "12:12" in active_diet.lower()
+        if_note = (
+            f"- KHUSUS INTERMITTENT FASTING ({active_diet}): Jelaskan dengan jelas bahwa pada jam puasa pagi hari (di luar jendela makan), pasien **tidak sarapan makanan padat** dan hanya minum air putih, kopi hitam/americano tanpa gula, atau teh tawar tanpa gula.\n"
+            f"- Sajikan seluruh jadwal makan di dalam jendela makan aktif sesuai bagian '=== RENCANA MAKAN (MEAL PLAN) RESMI HARI INI DI DASHBOARD ===' di atas (misal: Buka Jendela Makan Siang, Camilan Sehat Sore, dan Makan Terakhir Sebelum Puasa).\n"
+            if is_if else
+            f"- Sajikan seluruh jadwal makan lengkap (Sarapan Pagi, Selingan, Makan Siang, Selingan Sore, Makan Malam) secara presisi dari bagian '=== RENCANA MAKAN (MEAL PLAN) RESMI HARI INI DI DASHBOARD ===' di atas.\n"
+        )
+        current_user_content = (
+            f"{clinical_dossier}\n\n"
+            f"Pesan Pasien: \"{user_query}\"\n\n"
+            f"[Instruksi Rekomendasi Menu Program Diet Seharian]:\n"
+            f"- Sapa {patient_name} secara ramah.\n"
+            f"- Sebutkan program diet aktif (**{active_diet}**), target kalori (**{cal_val} kkal/hari**), dan target makro (**{karbo_val}g karbo / {prot_val}g protein / {lemak_val}g lemak**).\n"
+            f"{if_note}"
+            f"- Pastikan 100% bebas dari pantangan/alergi pasien ({allergen_str}) dan jangan menyebut makanan yang tidak ada di Meal Plan resmi.\n"
+            f"- DILARANG mengarang menu baru di luar Meal Plan resmi atau menyarankan sarapan padat jika pasien sedang berpuasa pagi pada Intermittent Fasting!"
         )
     # 3.1. Jika pertanyaan tentang Program Diet Aktif & Target Kalori/Makro Harian
     elif is_diet_status_query(user_query):
@@ -990,8 +1024,14 @@ def build_vllm_messages(
                 f"- DILARANG MENYODORKAN RESEP!\n"
             )
         else:
+            asks_to_log = any(k in ql for k in ["catat", "catatkan", "masukin", "masukkan", "simpan ke jurnal"])
+            anti_fake_log = (
+                f"- PENTING: Jangan pernah mengatakan 'terima kasih sudah mencatat' jika di dossier tidak ada konfirmasi pencatatan otomatis! Jujur sampaikan estimasi kalorinya dan sarankan mencatat lewat tombol Jurnal Harian (`/progress`) bila belum tercatat otomatis.\n"
+                if asks_to_log else ""
+            )
             recipe_guidance = (
                 f"- Tanggapi pertanyaan atau pernyataan pasien secara langsung, ringkas, dan empatik (1-3 kalimat).\n"
+                f"{anti_fake_log}"
                 f"- DILARANG KERAS MENYODORKAN RESEP MASAKAN! Pasien TIDAK meminta resep!\n"
                 f"- DILARANG membacakan template klise seperti 'Umur Anda adalah...', 'Evaluasi status gizi...', atau 'Berikut rekomendasi masakan...'!\n"
             )

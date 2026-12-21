@@ -503,7 +503,7 @@ export function generateDailyMealPlan(
     const rawTotal = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
     if (rawTotal > 0 && slot.target_kalori_slot > 0) {
       const rawRatio = slot.target_kalori_slot / rawTotal;
-      const scale = Math.max(0.5, Math.min(2.5, Math.floor(rawRatio * 20) / 20));
+      const scale = Math.max(0.5, Math.min(2.6, Math.round(rawRatio * 20) / 20));
       if (scale !== 1) {
         slot.items = slot.items.map((item) => {
           const isHighCarbBlocked =
@@ -520,8 +520,28 @@ export function generateDailyMealPlan(
     slot.total_kalori_slot = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
   }
 
-  // Hard cap: pastikan total kalori harian seluruh slot TIDAK pernah melebihi targetKalori
+  // Jika total kalori harian masih kurang (<95% target), tambahkan 1 item pelengkap sehat hanya pada slot yang masih kurang; jika sudah pas (>=95%), jangan ditambah.
   let dailySum = slots.reduce((acc, s) => acc + (s.total_kalori_slot || 0), 0);
+  if (dailySum < targetKalori * 0.95 && slots.length > 0) {
+    const existingNames = new Set(slots.flatMap((s) => s.items.map((i) => i.nama)));
+    const boostPool = pickByDiet(DEFAULT_MEAL_POOL.selingan_sore.concat(DEFAULT_MEAL_POOL.selingan_pagi), 8)
+      .filter((c) => !existingNames.has(c.nama));
+    for (const slot of slots) {
+      if (dailySum >= targetKalori * 0.95) break;
+      const gap = (slot.target_kalori_slot || 0) - (slot.total_kalori_slot || 0);
+      if (gap >= 85 && boostPool.length > 0 && slot.items.length < 4) {
+        const extraBase = boostPool.shift();
+        const extraScale = Math.max(0.5, Math.min(1.5, Math.round((gap / Math.max(extraBase.kalori || 80, 1)) * 20) / 20));
+        const extraItem = scaleItemByFactor(extraBase, extraScale);
+        slot.items.push(extraItem);
+        slot.total_kalori_slot = slot.items.reduce((acc, curr) => acc + (curr.kalori || 0), 0);
+        dailySum += extraItem.kalori || 0;
+      }
+    }
+  }
+
+  // Hard cap: pastikan total kalori harian seluruh slot TIDAK pernah melebihi targetKalori
+  dailySum = slots.reduce((acc, s) => acc + (s.total_kalori_slot || 0), 0);
   if (dailySum > targetKalori && slots.length > 0) {
     const ratioDown = targetKalori / dailySum;
     for (const slot of slots) {

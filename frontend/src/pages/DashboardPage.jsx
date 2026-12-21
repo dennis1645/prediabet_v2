@@ -1181,7 +1181,17 @@ export default function DashboardPage() {
                     )}
 
                     {/* Meal Item Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div
+                      className={`grid gap-4 ${
+                        slot.items.length === 1
+                          ? "grid-cols-1 max-w-md"
+                          : slot.items.length === 2
+                          ? "grid-cols-1 sm:grid-cols-2"
+                          : slot.items.length === 3
+                          ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+                          : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4"
+                      }`}
+                    >
                       {slot.items.map((item, itemIdx) => {
                         const itemConsumed = isConsumed && loggedNames.some((l) => l.includes(item.nama.toLowerCase()));
 

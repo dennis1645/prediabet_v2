@@ -85,6 +85,7 @@ class HybridGraphVectorFusion:
             is_clarification_or_correction,
             is_meal_plan_query,
             is_progress_tracker_query,
+            is_full_day_diet_menu_query,
             detect_raw_unsafe_food_query,
             extract_offered_recipe_from_history,
         )
@@ -174,9 +175,9 @@ class HybridGraphVectorFusion:
         if story_foods and story_foods.get("items") and not user_asks_nutrient_only and not is_dietary_safety_inquiry and not any(k in ql for k in ["makro", "kalori", "nilai gizi", "kandungan gizi"]):
             specific_food = None
 
-        # JIKA PENGGUNA MENANYAKAN MEAL PLAN, PROGRESS TRACKER, ATAU KEAMANAN MAKANAN MENTAH:
+        # JIKA PENGGUNA MENANYAKAN MEAL PLAN, PROGRESS TRACKER, MENU DIET SEHARIAN, ATAU KEAMANAN MAKANAN MENTAH:
         # SUPPRESS specific_food agar tidak terdistraksi oleh resep acak atau kartu log bahan mentah
-        if is_meal_plan_query(user_query) or is_progress_tracker_query(user_query) or detect_raw_unsafe_food_query(user_query):
+        if is_meal_plan_query(user_query) or is_progress_tracker_query(user_query) or is_full_day_diet_menu_query(user_query) or detect_raw_unsafe_food_query(user_query):
             specific_food = None
             user_wants_recipe = False
 

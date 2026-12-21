@@ -1497,56 +1497,72 @@ export async function forwardChatToAI(req, res) {
     }
 
     // Fallback deterministik: jika user bilang sudah/barusan makan sesuatu (misal: "aku sudah makan bubur nya")
-    // namun server AI tidak mengisi meal_logged, cocokkan dengan meal_plan hari ini, last_suggested_recipe, atau DB makanan!
+    // namun server AI tidak mengisi meal_logged, cocokkan dengan food_card, meal_plan, DB makanan, atau last_suggested_recipe (hanya jika merujuk menu sebelumnya)!
     if (!aiData.meal_logged) {
       const qLow = sanitizedMessage.toLowerCase();
       const ateMatch = /\b(sudah|udah|barusan|baru saja|selesai|habis|tadi)\s+(makan|sarapan|minum|konsumsi|ngemil)\b/i.test(qLow);
-      if (ateMatch) {
+      const explicitLogMatch = /\b(catat|catatkan|masukin|masukkan|simpan)\b.*\b(jurnal|progres|menu|harian)\b/i.test(qLow);
+      if (ateMatch || explicitLogMatch) {
         let matchedItem = null;
         const planSlots = Array.isArray(analysis.meal_plan) ? analysis.meal_plan : [];
         const cleanWords = qLow
-          .replace(/\b(aku|saya|gue|gw|sudah|udah|barusan|baru|saja|selesai|habis|tadi|makan|sarapan|minum|konsumsi|ngemil|nya|yg|yang|ini|itu|ya|dong|nih|predi|dr)\b/g, " ")
+          .replace(/\b(aku|saya|gue|gw|sudah|udah|barusan|baru|saja|selesai|habis|tadi|makan|sarapan|minum|konsumsi|ngemil|catat|catatkan|masukin|masukkan|simpan|jurnal|progres|harian|tolong|nah|juga|ke|dalam|di|nya|yg|yang|ini|itu|ya|dong|nih|predi|dr)\b/g, " ")
           .replace(/[^\w\s]/g, " ")
           .split(/\s+/)
           .filter((w) => w.length >= 3);
 
-        for (const slot of planSlots) {
-          for (const it of slot.items || []) {
-            const nameLow = String(it.nama || "").toLowerCase();
-            if (cleanWords.some((w) => nameLow.includes(w))) {
-              matchedItem = {
-                nama_makanan: it.nama,
-                kalori: it.kalori || 250,
-                protein: it.protein || 12,
-                karbohidrat: it.karbo || 30,
-                lemak: it.lemak || 8,
-                meal_time: slot.waktu || resolveMealTime(sanitizedMessage, null),
-                gi_category: it.gi || "Rendah (< 55)",
-                gambar: it.gambar || "/food-images/bubur-oatmeal.jpg",
-              };
-              break;
-            }
+        // 1. Cek apakah AI sudah mencocokkan food_card yang namanya relevan dengan kata makanan user
+        if (aiData.food_card?.nama_makanan && cleanWords.length > 0) {
+          const fcLow = String(aiData.food_card.nama_makanan).toLowerCase();
+          if (cleanWords.some((w) => fcLow.includes(w))) {
+            matchedItem = {
+              nama_makanan: aiData.food_card.nama_makanan,
+              kalori: aiData.food_card.kalori || 250,
+              protein: aiData.food_card.protein || 12,
+              karbohidrat: aiData.food_card.karbohidrat || 30,
+              lemak: aiData.food_card.lemak || 8,
+              meal_time: resolveMealTime(sanitizedMessage, aiData.food_card.meal_time || null),
+              gi_category: aiData.food_card.gi_category || "Rendah (< 55)",
+              gambar: aiData.food_card.gambar || "/food-images/bubur-oatmeal.jpg",
+            };
           }
-          if (matchedItem) break;
         }
 
-        if (!matchedItem && req.body.last_suggested_recipe?.nama_makanan) {
-          const rec = req.body.last_suggested_recipe;
-          matchedItem = {
-            nama_makanan: rec.nama_makanan,
-            kalori: rec.kalori || 250,
-            protein: rec.protein || 12,
-            karbohidrat: rec.karbohidrat || 30,
-            lemak: rec.lemak || 8,
-            meal_time: resolveMealTime(sanitizedMessage, null),
-            gi_category: rec.gi_category || "Rendah (< 55)",
-            gambar: rec.gambar || "/food-images/bubur-oatmeal.jpg",
-          };
+        // 2. Cek di meal_plan hari ini
+        if (!matchedItem && cleanWords.length > 0) {
+          for (const slot of planSlots) {
+            for (const it of slot.items || []) {
+              const nameLow = String(it.nama || "").toLowerCase();
+              if (cleanWords.some((w) => nameLow.includes(w))) {
+                matchedItem = {
+                  nama_makanan: it.nama,
+                  kalori: it.kalori || 250,
+                  protein: it.protein || 12,
+                  karbohidrat: it.karbo || 30,
+                  lemak: it.lemak || 8,
+                  meal_time: slot.waktu || resolveMealTime(sanitizedMessage, null),
+                  gi_category: it.gi || "Rendah (< 55)",
+                  gambar: it.gambar || "/food-images/bubur-oatmeal.jpg",
+                };
+                break;
+              }
+            }
+            if (matchedItem) break;
+          }
         }
 
+        // 3. Cek di database makanan lokal / minuman umum (misal americano, batagor)
         if (!matchedItem && cleanWords.length > 0) {
           const searchTerm = cleanWords.join(" ");
-          const foundFoods = referenceService.searchFoods(searchTerm, 1);
+          let foundFoods = referenceService.searchFoods(searchTerm, 1);
+          if ((!foundFoods || foundFoods.length === 0) && cleanWords.length > 1) {
+            for (const w of cleanWords) {
+              if (w.length >= 4) {
+                foundFoods = referenceService.searchFoods(w, 1);
+                if (foundFoods && foundFoods.length > 0) break;
+              }
+            }
+          }
           if (foundFoods && foundFoods.length > 0) {
             const f = foundFoods[0];
             matchedItem = {
@@ -1558,7 +1574,43 @@ export async function forwardChatToAI(req, res) {
               meal_time: resolveMealTime(sanitizedMessage, null),
               gi_category: f.gi_category || "Rendah (< 55)",
             };
+          } else if (/\b(americano|kopi hitam|black coffee)\b/i.test(qLow)) {
+            matchedItem = {
+              nama_makanan: "Kopi Americano Tanpa Gula",
+              kalori: 5,
+              protein: 0,
+              karbohidrat: 0,
+              lemak: 0,
+              meal_time: resolveMealTime(sanitizedMessage, null),
+              gi_category: "Rendah (0)",
+            };
+          } else if (/\bbatagor\b/i.test(qLow)) {
+            matchedItem = {
+              nama_makanan: "Batagor (1 Porsi)",
+              kalori: 320,
+              protein: 14,
+              karbohidrat: 34,
+              lemak: 14,
+              meal_time: resolveMealTime(sanitizedMessage, null),
+              gi_category: "Sedang (55)",
+            };
           }
+        }
+
+        // 4. HANYA gunakan last_suggested_recipe jika user tidak menyebut nama makanan spesifik / merujuk rekomendasi sebelumnya
+        const refersToPrevious = cleanWords.length === 0 || /\b(rekomendasi|menu|yang)\s*(tadi|itu|tersebut)\b/i.test(qLow);
+        if (!matchedItem && refersToPrevious && req.body.last_suggested_recipe?.nama_makanan) {
+          const rec = req.body.last_suggested_recipe;
+          matchedItem = {
+            nama_makanan: rec.nama_makanan,
+            kalori: rec.kalori || 250,
+            protein: rec.protein || 12,
+            karbohidrat: rec.karbohidrat || 30,
+            lemak: rec.lemak || 8,
+            meal_time: resolveMealTime(sanitizedMessage, null),
+            gi_category: rec.gi_category || "Rendah (< 55)",
+            gambar: rec.gambar || "/food-images/bubur-oatmeal.jpg",
+          };
         }
 
         if (matchedItem) {

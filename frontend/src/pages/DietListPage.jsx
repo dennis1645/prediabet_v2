@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { sampleDiets } from "../services/mockData";
 import { Check, Star, Clock, AlertTriangle, ShieldAlert, X, SlidersHorizontal } from "lucide-react";
 import api from "../services/api";
-import { showSuccessAlert, showErrorAlert } from "../utils/alerts";
+import Swal, { showSuccessAlert, showErrorAlert } from "../utils/alerts";
 
 const IF_PATTERNS = {
   "12:12": { label: "12:12", eatHours: 12, fastHours: 12, defaultStart: 8, desc: "12 jam makan • 12 jam puasa (pemula)" },
@@ -80,6 +80,24 @@ export default function DietListPage() {
 
   const handleActivateDiet = async (diet) => {
     if (!diet?.available || diet?.comingSoon) return;
+    if (activeDietId && activeDietId !== diet.id) {
+      const confirmRes = await Swal.fire({
+        title: "Ganti Program Diet Aktif?",
+        text: `Anda saat ini sedang menjalankan ${analysis?.active_diet_label || activeDietId}. Yakin ingin mengganti ke "${diet.nama}"?`,
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#059669",
+        cancelButtonColor: "#64748b",
+        confirmButtonText: "Ya, Ganti Diet",
+        cancelButtonText: "Batal",
+        customClass: {
+          popup: "rounded-3xl shadow-2xl font-sans",
+          confirmButton: "rounded-xl font-bold px-5 py-2.5",
+          cancelButton: "rounded-xl font-bold px-5 py-2.5",
+        },
+      });
+      if (!confirmRes.isConfirmed) return;
+    }
     if (diet.id === "intermittent_fasting") {
       openIfModal();
       return;
