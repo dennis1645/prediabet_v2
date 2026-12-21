@@ -1554,11 +1554,11 @@ export async function forwardChatToAI(req, res) {
         // 3. Cek di database makanan lokal / minuman umum (misal americano, batagor)
         if (!matchedItem && cleanWords.length > 0) {
           const searchTerm = cleanWords.join(" ");
-          let foundFoods = referenceService.searchFoods(searchTerm, 1);
+          let foundFoods = referenceService.getFoods({ search: searchTerm }).slice(0, 1);
           if ((!foundFoods || foundFoods.length === 0) && cleanWords.length > 1) {
             for (const w of cleanWords) {
               if (w.length >= 4) {
-                foundFoods = referenceService.searchFoods(w, 1);
+                foundFoods = referenceService.getFoods({ search: w }).slice(0, 1);
                 if (foundFoods && foundFoods.length > 0) break;
               }
             }
