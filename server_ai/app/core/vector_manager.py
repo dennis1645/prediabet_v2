@@ -151,8 +151,10 @@ class ClinicalVectorStoreManager:
     """Manajer penelusuran semantik dokumen panduan PERKENI 2021 dan 453 resep masakan Nusantara berbasis RAG."""
 
     def __init__(self):
-        self.medical_dir = os.path.join(settings.KNOWLEDGE_BASE_DIR, "medical")
-        self.pantangan_dir = os.path.join(settings.KNOWLEDGE_BASE_DIR, "pantangan")
+        clean_dir = getattr(settings, "KNOWLEDGE_BASE_CLEAN_DIR", "")
+        base_kb = clean_dir if (clean_dir and os.path.exists(clean_dir)) else settings.KNOWLEDGE_BASE_DIR
+        self.medical_dir = os.path.join(base_kb, "medical")
+        self.pantangan_dir = os.path.join(base_kb, "pantangan")
         self.recipes_json = os.path.join(settings.KNOWLEDGE_BASE_DIR, "chromadb", "recipe_documents.json")
         self.clinical_json = os.path.join(settings.KNOWLEDGE_BASE_DIR, "chromadb", "clinical_documents.json")
 

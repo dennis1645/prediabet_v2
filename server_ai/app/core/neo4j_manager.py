@@ -458,13 +458,15 @@ class Neo4jClinicalGraphManager:
 
         items = []
 
-        # 1. Baca nodes_food.csv (knowledge_base_new + fallback knowledge_base agar semua merk seperti Cimory terbaca!)
+        # 1. Baca nodes_food.csv (prioritaskan knowledge_base_clean, lalu knowledge_base_new + fallback knowledge_base)
         seen_names = set()
+        clean_dir = getattr(settings, "KNOWLEDGE_BASE_CLEAN_DIR", "")
         csv_candidates = [
+            os.path.join(clean_dir, "neo4j", "nodes_food.csv") if clean_dir else "",
             os.path.join(settings.KNOWLEDGE_BASE_DIR, "neo4j", "nodes_food.csv"),
             os.path.join(os.path.dirname(settings.KNOWLEDGE_BASE_DIR), "knowledge_base", "neo4j", "nodes_food.csv"),
         ]
-        for csv_path in csv_candidates:
+        for csv_path in [p for p in csv_candidates if p]:
             if not os.path.exists(csv_path):
                 continue
             try:
@@ -473,6 +475,11 @@ class Neo4jClinicalGraphManager:
                     for row in reader:
                         nama = (row.get("nama_kanonik") or row.get("nama_asli") or row.get("nama_makanan") or "").strip()
                         if not nama or nama.lower() in seen_names:
+                            continue
+                        # Filter kebersihan dari knowledge_base_clean: jangan rekomendasikan bahan mentah/bumbu/belum teraudit
+                        food_role = (row.get("food_role") or "").strip().lower()
+                        needs_audit = str(row.get("needs_audit") or "").strip().lower() in ("true", "1", "yes")
+                        if food_role in ("raw_dry_ingredient", "condiment_sweetener", "unverified_meal") or needs_audit:
                             continue
                         seen_names.add(nama.lower())
 

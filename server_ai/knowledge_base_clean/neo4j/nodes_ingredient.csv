@@ -1,0 +1,795 @@
+id:ID(Ingredient),nama_kanonik,status_review
+B0001,acar timun,verified_safe
+B0002,adas,verified_safe
+B0003,agar-agar,verified_safe
+B0004,air,verified_safe
+B0005,air asam,verified_safe
+B0006,air asam jawa,verified_safe
+B0007,air bersih,verified_safe
+B0008,air biasa,verified_safe
+B0009,air cucian beras,verified_safe
+B0010,air dingin,verified_safe
+B0011,air endapan kapur sirih,verified_safe
+B0012,air es,verified_safe
+B0013,air hangat,verified_safe
+B0014,air jeruk nipis,verified_safe
+B0015,air kaldu,verified_safe
+B0016,air kaldu ayam,verified_allergen:ayam
+B0017,air kelapa muda,verified_allergen:santan
+B0018,air matang,verified_safe
+B0019,air mineral,verified_safe
+B0020,air minum,verified_safe
+B0021,air panas,verified_safe
+B0022,air pandan suji,verified_safe
+B0023,air putih + 1 sdm susu bubuk,verified_allergen:susu
+B0024,air rebusan,verified_safe
+B0025,air rendaman jamur,verified_safe
+B0027,air ungkepan ayam,verified_allergen:ayam
+B0028,air untuk merebus ubi ungu,verified_safe
+B0029,air untuk merendam singkong,verified_safe
+B0031,alpukat,verified_safe
+B0032,gula pasir,verified_safe
+B0034,aneka bakso seafood,verified_allergen:seafood
+B0035,anggur muscat,verified_safe
+B0036,anggur ungu dan hijau,verified_safe
+B0037,apel,verified_safe
+B0038,apel fuji,verified_safe
+B0039,apel manalagi,verified_safe
+B0040,apel merah,verified_safe
+B0041,asam jawa,verified_safe
+B0042,asam kandis,verified_safe
+B0043,asam sunti ukuran kecil,verified_safe
+B0044,ayam,verified_allergen:ayam
+B0045,"ayam , rebus, suwir2",verified_allergen:ayam
+B0046,ayam broiler,verified_allergen:ayam
+B0047,ayam dada,verified_allergen:ayam
+B0048,ayam filet,verified_allergen:ayam
+B0049,ayam fillet,verified_allergen:ayam
+B0050,ayam goreng,verified_allergen:ayam
+B0051,ayam goreng tepung,verified_allergen:gluten
+B0052,ayam kampung,verified_allergen:ayam
+B0053,ayam potong,verified_allergen:ayam
+B0054,ayam ukuran besar,verified_allergen:ayam
+B0056,b. putih parut,verified_safe
+B0057,babat sapi,verified_allergen:sapi
+B0058,baking powder,verified_safe
+B0059,baking soda,verified_safe
+B0060,bakso,verified_allergen:sapi
+B0061,bakso sapi,verified_allergen:sapi
+B0062,bakwan,verified_allergen:gluten
+B0063,bamer,verified_safe
+B0065,bawang bombay,verified_safe
+B0066,bawang bombay 3 warna,verified_safe
+B0067,bawang daun,verified_safe
+B0068,bawang goreng,verified_safe
+B0069,bawang goreng kriuk,verified_safe
+B0070,bawang merah,verified_safe
+B0071,bawang merah goreng,verified_safe
+B0072,bawang merah iris,verified_safe
+B0073,bawang putih,verified_safe
+B0074,bawang putih bawang merah halus,verified_safe
+B0075,bawang putih bubuk,verified_safe
+B0076,bawang putih cincang,verified_safe
+B0077,bawang putih haluskan,verified_safe
+B0078,bawang putih kating parut,verified_safe
+B0079,bawang putih parut,verified_safe
+B0080,"bawang putih, chopped",verified_safe
+B0081,"bawang putih, goreng",verified_safe
+B0082,"bawang putih, iris",verified_safe
+B0083,bayam,verified_allergen:ayam
+B0084,bayam hijau,verified_allergen:ayam
+B0085,belimbing,verified_safe
+B0086,belimbing ukuran kecil,verified_safe
+B0087,belut yang ukurang besar,verified_allergen:ikan
+B0088,bengkuang,verified_safe
+B0089,beras,verified_safe
+B0090,beras ketan,verified_safe
+B0091,beras ketan putih,verified_safe
+B0092,beras merah,verified_safe
+B0093,beras putih,verified_safe
+B0094,beras shirataki,verified_safe
+B0095,besar jahe,verified_safe
+B0096,bihun beras,verified_safe
+B0097,bihun goreng,verified_safe
+B0098,bihun goreng rose brand,verified_safe
+B0099,bihun jagung,verified_safe
+B0100,biji chia,verified_safe
+B0101,biji labu,verified_safe
+B0102,biji nangka,verified_safe
+B0103,biji pala,verified_safe
+B0104,biji wijen,verified_safe
+B0105,"blimbing wuluh, potong2",verified_safe
+B0106,blueband,verified_safe
+B0107,bombay iris panjang,verified_safe
+B0108,botol susu fresh,verified_allergen:susu
+B0109,brokoli,verified_safe
+B0110,brown sugar,verified_safe
+B0111,buah brem,verified_safe
+B0112,buah buahan,verified_safe
+B0113,buah leci,verified_safe
+B0114,buah naga merah,verified_safe
+B0115,bubuk cabai,verified_safe
+B0116,bubuk cokelat,verified_safe
+B0117,bubuk kakao,verified_safe
+B0118,bubuk kayu manis,verified_safe
+B0119,bubuk merica,verified_safe
+B0120,bumbu dasar kuning,needs_manual_check
+B0121,bumbu gulai,needs_manual_check
+B0123,bumbu halus tekwan,verified_allergen:ikan
+B0124,bumbu instan bulgogi,needs_manual_check
+B0125,bumbu kacang,verified_allergen:kacang
+B0126,bumbu kaldu,verified_safe
+B0127,bumbu pecel / sambal kacang,verified_allergen:kacang
+B0128,bumbu pemasak kalio,needs_manual_check
+B0129,bumbu rahasia,needs_manual_check
+B0130,bumbu rasa ayam,verified_allergen:ayam
+B0131,bumbu rempah,needs_manual_check
+B0132,bumbu semur,needs_manual_check
+B0133,bumbu soto instan,needs_manual_check
+B0134,bumbu tabur,needs_manual_check
+B0135,bumbu tekwan kering,verified_allergen:ikan
+B0136,buncis,verified_safe
+B0137,bunga lawang,verified_safe
+B0138,bunga pekak,verified_safe
+B0139,bunga pepaya,verified_safe
+B0140,bunga telang kering,needs_manual_check
+B0141,butter,verified_allergen:susu
+B0142,cabai,verified_safe
+B0143,cabai besar,verified_safe
+B0144,cabai bubuk,verified_safe
+B0145,cabai hijau besar,verified_safe
+B0146,cabai keriting merah,verified_safe
+B0147,cabai merah,verified_safe
+B0148,cabai merah besar,verified_safe
+B0149,cabai merah keriting,verified_safe
+B0150,cabai merah keriting buang bijinya,verified_safe
+B0151,cabai rawit,verified_safe
+B0152,cabai rawit merah,verified_safe
+B0153,cabe bubuk,verified_safe
+B0154,cabe halus,verified_safe
+B0155,cabe hijau,verified_safe
+B0156,cabe hijau besar,verified_safe
+B0157,cabe hijau keriting,verified_safe
+B0158,cabe kering,verified_safe
+B0160,cabe keriting,verified_safe
+B0161,cabe keriting merah,verified_safe
+B0162,cabe kriting,verified_safe
+B0163,cabe merah,verified_safe
+B0164,cabe merah besar,verified_safe
+B0165,cabe merah giling,verified_safe
+B0166,cabe merah kering,verified_safe
+B0167,cabe merah keriting,verified_safe
+B0168,cabe rawit,verified_safe
+B0169,cabe rawit hijau,verified_safe
+B0170,cabe rawit hijau blender,verified_safe
+B0171,cabe rawit kecil,verified_safe
+B0172,cabe rawit merah,verified_safe
+B0173,cabe rawit merah utuh,verified_safe
+B0174,cabe rawit/kriting,verified_safe
+B0176,cabe setan,verified_safe
+B0177,caisim,verified_safe
+B0178,cakwe,verified_allergen:gluten
+B0179,cengkeh,verified_safe
+B0180,cengkih,verified_safe
+B0181,charcoal bubuk,needs_manual_check
+B0182,chia seeds,verified_safe
+B0183,choco chip sebagai mata ulat,needs_manual_check
+B0184,cingur sapi,verified_allergen:sapi
+B0185,cokelat batang,verified_safe
+B0186,cokelat manis,verified_safe
+B0187,cokelat pasta,verified_allergen:gluten
+B0188,coklat bubuk,verified_safe
+B0189,coklat chips / potong kecil-kecil biar cepat meleleh,verified_allergen:ikan
+B0190,cola,needs_manual_check
+B0191,cone waffle,verified_allergen:gluten
+B0192,cuka,verified_safe
+B0193,cuka makan,verified_safe
+B0194,cumi-cumi,verified_allergen:seafood
+B0195,dada ayam,verified_allergen:ayam
+B0196,dada ayam tg,verified_allergen:ayam
+B0197,daging,needs_manual_check
+B0198,daging asap,verified_allergen:sapi
+B0199,daging ayam,verified_allergen:ayam
+B0200,daging ayam asap,verified_allergen:ayam
+B0201,daging ayam cincang,verified_allergen:ayam
+B0202,daging ayam suwir,verified_allergen:ayam
+B0203,daging babi /babi hutan,verified_allergen:babi
+B0204,daging bebek,verified_allergen:ayam
+B0205,daging durian,verified_safe
+B0206,daging ikan hiu,verified_allergen:ikan
+B0207,daging ikan tenggiri,verified_allergen:ikan
+B0208,daging kambing,verified_allergen:kambing
+B0209,daging sapi,verified_allergen:sapi
+B0210,daging sapi cincang,verified_allergen:sapi
+B0211,daging sapi slice,verified_allergen:sapi
+B0212,daging tenggiri giling setengah beku,verified_allergen:ikan
+B0213,dark soy sauce,verified_allergen:kedelai
+B0214,daun bawang,verified_safe
+B0215,daun bawang potong,verified_safe
+B0216,daun bawang seledri,verified_safe
+B0217,"daun bawang, iris",verified_safe
+B0218,"daun bawang, iris halus",verified_safe
+B0219,daun jeruk,verified_safe
+B0220,daun jeruk buang tulang nya,verified_safe
+B0221,daun jeruk purut,verified_safe
+B0222,daun jeruk sobek buang batang,verified_safe
+B0223,"daun jeruk, buang tulang tengahnya dan iris tipis",verified_safe
+B0224,daun kari,verified_safe
+B0225,daun katuk,verified_safe
+B0226,daun kemangi,verified_safe
+B0227,daun kunyit,verified_safe
+B0228,daun kunyit di ikat,verified_safe
+B0229,"daun melinjo,potong2",verified_safe
+B0230,daun mlinjo,verified_safe
+B0231,daun pandan,verified_safe
+B0232,daun pandan ikat simpul,verified_safe
+B0233,daun pandan kecil,verified_safe
+B0234,"daun pandan, ikat simpul",verified_safe
+B0235,daun pandan?,verified_safe
+B0236,daun pepaya muda,verified_safe
+B0237,daun pisang,verified_safe
+B0238,daun prei,verified_safe
+B0239,daun salam,verified_safe
+B0240,daun seledri,verified_safe
+B0241,daun singkong,verified_safe
+B0242,daun singkong muda,verified_safe
+B0243,dekstrosa,verified_safe
+B0244,ebi,verified_allergen:seafood
+B0245,ebi sangrai,verified_allergen:seafood
+B0246,ekstrak paprika,verified_safe
+B0247,emping,verified_safe
+B0248,emping melinjo goreng,verified_safe
+B0249,endapan pandan,verified_safe
+B0250,english muffin,verified_allergen:gluten
+B0251,es batu dihancurkan,verified_safe
+B0252,es krim,verified_allergen:susu
+B0253,evoo,verified_safe
+B0254,filett paha ayam,verified_allergen:ayam
+B0255,"fillet ayam, bagian paha",verified_allergen:ayam
+B0256,gandum oat,verified_allergen:gluten
+B0257,gaplek atau singkong kering,verified_safe
+B0258,garam,verified_safe
+B0259,garam dan pemasak kambing,verified_allergen:kambing
+B0260,garam halus,verified_safe
+B0261,garam kira kira aja,verified_safe
+B0262,garam laut,verified_safe
+B0263,garam meja,verified_safe
+B0264,garam putih,verified_safe
+B0265,garam sesuaikan dengan rasa masing2,verified_allergen:ikan
+B0267,"garam,lada,gula",verified_safe
+B0269,granola,verified_allergen:gluten
+B0270,greek yogurt,verified_allergen:susu
+B0271,gula,verified_safe
+B0272,gula aren,verified_safe
+B0274,gula halus,verified_safe
+B0275,gula jawa,verified_safe
+B0276,gula jawa sisir,verified_safe
+B0277,"gula jawa, sisir",verified_safe
+B0278,gula jawa/gula aren,verified_safe
+B0279,gula kelapa,verified_allergen:santan
+B0280,gula kelapa coklat,verified_allergen:santan
+B0281,gula kelapa serut,verified_allergen:santan
+B0282,gula merah,verified_safe
+B0283,gula merah aren,verified_safe
+B0284,gula merah cincang,verified_safe
+B0285,gula merah sisir halus,verified_safe
+B0286,gula merah yang telah diserut halus,verified_safe
+B0287,"gula merah, sisir",verified_safe
+B0288,"gula merah, sisir halus",verified_safe
+B0289,gula pasir,verified_safe
+B0290,gula pasir rose brand,verified_safe
+B0292,gula pasir 律両¢隆 藍料琉僚粒,verified_safe
+B0294,"gula,garam,dan penyedap rasa",verified_safe
+B0295,gulai nangka,verified_safe
+B0296,hati ayam,verified_allergen:ayam
+B0297,hati sapi,verified_allergen:sapi
+B0298,hiasan : springkel/ chocochip,needs_manual_check
+B0299,himalayan salt,verified_safe
+B0300,iga sapi,verified_allergen:sapi
+B0301,ikan,verified_allergen:ikan
+B0302,ikan bandeng,verified_allergen:ikan
+B0303,ikan barakuda,verified_allergen:ikan
+B0304,ikan belida giling,verified_allergen:ikan
+B0305,ikan cakalang asap,verified_allergen:ikan
+B0306,ikan cucut,verified_allergen:ikan
+B0307,ikan dencis / ikan kembung / ikan kakap/ ikan tongkol,verified_allergen:ikan
+B0308,ikan dori fillet,verified_allergen:ikan
+B0309,ikan ekor kuning,verified_allergen:ikan
+B0310,ikan gabus,verified_allergen:ikan
+B0311,ikan kembung,verified_allergen:ikan
+B0312,ikan laut,verified_allergen:ikan
+B0313,ikan layang,verified_allergen:ikan
+B0314,ikan lele,verified_allergen:ikan
+B0315,ikan mas,verified_allergen:ikan
+B0316,ikan mubara,verified_allergen:ikan
+B0317,ikan mujaer,verified_allergen:ikan
+B0318,ikan nila,verified_allergen:ikan
+B0319,ikan patin,verified_allergen:ikan
+B0320,"ikan roa kering,bersihkan dr tulangnya",verified_allergen:ikan
+B0321,ikan salem,verified_allergen:ikan
+B0322,ikan tenggiri,verified_allergen:ikan
+B0323,ikan teri,verified_allergen:ikan
+B0324,ikan tongkol,verified_allergen:ikan
+B0325,ikan tongkol ukuran besar,verified_allergen:ikan
+B0326,ikan tuna,verified_allergen:ikan
+B0327,indomie mi goreng,verified_allergen:gluten
+B0328,iris lengkuas,verified_safe
+B0329,irisan daun jeruk,verified_safe
+B0330,jagung,verified_safe
+B0331,jagung manis,verified_safe
+B0332,jagung muda,verified_safe
+B0333,jahe,verified_safe
+B0334,jahe bubuk,verified_safe
+B0335,jahe kupas,verified_safe
+B0336,"jahe, lengkuas halus",verified_safe
+B0337,jambu air,verified_safe
+B0338,jambu biji,verified_safe
+B0339,jambu biji merah,verified_safe
+B0340,jamur,verified_safe
+B0341,jamur kancing,verified_safe
+B0343,jamur shiitake,verified_safe
+B0344,jamur tiram,verified_allergen:seafood
+B0345,jantung pisang kepok,verified_safe
+B0346,jari jahe,verified_safe
+B0347,jari kencur,verified_safe
+B0348,jari kunyit,verified_safe
+B0349,jari kunyit bakar,verified_safe
+B0350,jelly,verified_safe
+B0351,jengkol,verified_safe
+B0352,jengkol kupas rebus,verified_safe
+B0353,jeroan sapi,verified_allergen:sapi
+B0354,jeruk,verified_safe
+B0355,jeruk limau,verified_safe
+B0356,jeruk manis,verified_safe
+B0357,jeruk nipis,verified_safe
+B0358,jeruk nipis/ lemon/ limau,verified_safe
+B0359,jeruk purut,verified_safe
+B0360,jeruk sunkist,verified_safe
+B0362,jintan,verified_safe
+B0363,jus pandan,verified_safe
+B0364,jus pandan suji,verified_safe
+B0365,kacang almond,verified_allergen:kacang
+B0366,kacang hijau,verified_allergen:kacang
+B0367,kacang kedelai,verified_allergen:kacang
+B0368,kacang kedelai goreng,verified_allergen:kacang
+B0369,kacang merah,verified_allergen:kacang
+B0370,kacang panjang,verified_allergen:kacang
+B0371,kacang tanah,verified_allergen:kacang
+B0372,kacang tanah goreng,verified_allergen:kacang
+B0373,kacang tholo,verified_allergen:kacang
+B0374,kacang tolo,verified_allergen:kacang
+B0375,kaki kambing,verified_allergen:kambing
+B0376,kaldu ayam,verified_allergen:ayam
+B0377,kaldu ayam bubuk,verified_allergen:ayam
+B0378,kaldu bubuk,verified_safe
+B0379,kaldu bubuk/saya pakai masako,verified_safe
+B0380,kaldu jamur,verified_safe
+B0381,kaldu jamur bubuk,verified_safe
+B0382,kaldu jamur totole,verified_safe
+B0383,kaldu rebusan tulang ayam,verified_allergen:ayam
+B0384,kaldu sapi,verified_allergen:sapi
+B0385,kangkung,verified_safe
+B0386,kangkung yang sudah direbus,verified_safe
+B0387,"kangkung, siangi daunnya",verified_safe
+B0388,kapulaga,verified_safe
+B0389,kapur sirih,needs_manual_check
+B0390,kas-kas,needs_manual_check
+B0391,kayu manis,verified_safe
+B0392,kayu manis bubuk,verified_safe
+B0393,kayumanis,verified_safe
+B0394,kecap asin,verified_allergen:kedelai
+B0395,kecap ikan,verified_allergen:ikan
+B0396,kecap manis,verified_allergen:kedelai
+B0397,kecil daun singkong,verified_safe
+B0398,kedondong,verified_safe
+B0399,"kedondong, iris",verified_safe
+B0400,keju,verified_allergen:susu
+B0401,keju cheddar,verified_allergen:susu
+B0402,keju mozarella,verified_allergen:susu
+B0403,keju mozzarella,verified_allergen:susu
+B0404,keju parmesan,verified_allergen:susu
+B0405,keju parut,verified_allergen:susu
+B0406,kelapa,verified_allergen:santan
+B0407,kelapa gonseng,verified_allergen:santan
+B0408,"kelapa muda parut, sangrai",verified_allergen:santan
+B0409,kelapa parut,verified_allergen:santan
+B0410,kelapa parut agak muda,verified_allergen:santan
+B0411,kelapa parut sangrai,verified_allergen:santan
+B0412,kelapa parut setengah tua,verified_allergen:santan
+B0413,kelapa parut ukuran sedang,verified_allergen:santan
+B0414,"kelapa sedang, parut",verified_allergen:santan
+B0415,kelapa setengah tua,verified_allergen:santan
+B0416,kelapa setengah tua diparut,verified_allergen:santan
+B0417,kelapa untuk campuran sagu,verified_allergen:santan
+B0418,kelopak bunga lawang,verified_safe
+B0419,keluwak,verified_safe
+B0420,kemangi,verified_safe
+B0421,"kemangi, petiki",verified_safe
+B0422,kembang kol,verified_safe
+B0423,kembang kol kecil,verified_safe
+B0424,kemiri,verified_allergen:kacang
+B0425,kemiri bakar,verified_allergen:kacang
+B0426,kemiri halus,verified_allergen:kacang
+B0427,kemiri sangrai,verified_allergen:kacang
+B0428,kemiri yang sudah di goreng,verified_allergen:kacang
+B0429,"kenari cincang, sangrai",verified_allergen:kacang
+B0430,kencur,verified_safe
+B0431,kental manis,verified_allergen:susu
+B0432,kental manis cap enaak,verified_allergen:susu
+B0433,kentang,verified_safe
+B0434,kentang kukus,verified_safe
+B0435,kepala kambing,verified_allergen:kambing
+B0436,kepiting,verified_allergen:seafood
+B0437,kertas roti panggang,verified_allergen:gluten
+B0438,kerupuk,verified_safe
+B0439,kerupuk aci,verified_safe
+B0441,kerupuk mawar,verified_safe
+B0442,kerupuk udang,verified_allergen:seafood
+B0443,kesemek,verified_safe
+B0444,ketan putih,verified_safe
+B0445,ketumbar,verified_safe
+B0446,ketumbar bubuk,verified_safe
+B0447,ketumbar sangrai,verified_safe
+B0448,ketupat,verified_safe
+B0449,kikil,verified_allergen:sapi
+B0450,kikil sapi,verified_allergen:sapi
+B0451,kobe tepung kentucky supercrispy,verified_allergen:gluten
+B0452,"kobis, potong2",verified_safe
+B0453,kol,verified_safe
+B0454,kol putih,verified_safe
+B0455,konjac / shirataki,verified_safe
+B0457,kopi hitam tanpa gula,verified_safe
+B0458,kornet sapi,verified_allergen:sapi
+B0459,kuah santan susu,verified_allergen:susu
+B0460,kubis,verified_safe
+B0461,kubis kecil,verified_safe
+B0462,"kulit ari kacang tanah,cuci bersih",verified_allergen:kacang
+B0463,kulit ikan tenggiri,verified_allergen:ikan
+B0464,kulit lumpia,verified_allergen:gluten
+B0465,kulit pangsit,verified_allergen:gluten
+B0466,kulit pangsit goreng,verified_allergen:gluten
+B0467,kulit sapi potong/kikil,verified_allergen:sapi
+B0468,kulit tahu,verified_allergen:kedelai
+B0469,kulit tortilla,verified_allergen:gluten
+B0470,kunci,verified_safe
+B0471,kuning telur,verified_allergen:telur
+B0472,kunyit,verified_safe
+B0473,kunyit bubuk,verified_safe
+B0474,kunyit halus,verified_safe
+B0475,kurang 2 jari terigu,verified_allergen:ikan
+B0476,"kurma merah,cuci lalu buang bijinya",verified_safe
+B0477,kuyit,verified_safe
+B0478,labu kuning,verified_safe
+B0479,labu kuning dikupas,verified_safe
+B0480,labu siam,verified_safe
+B0481,labu siam besar,verified_safe
+B0482,lada,verified_safe
+B0483,lada bubuk,verified_safe
+B0484,lada bubuk putih,verified_safe
+B0485,lada hitam,verified_safe
+B0486,laos,verified_safe
+B0487,lemak ikan,verified_allergen:ikan
+B0488,lengkuas,verified_safe
+B0489,lengkuas / laos,verified_safe
+B0490,lengkuas bubuk,verified_safe
+B0491,lengkuas di geprek,verified_safe
+B0492,lengkuas geprek,verified_safe
+B0493,"lengkuas, parut",verified_safe
+B0494,leunca,verified_safe
+B0495,lidah sapi,verified_allergen:sapi
+B0496,lontong,verified_safe
+B0497,lontong polos,verified_safe
+B0498,madu murni,verified_safe
+B0499,madu original,verified_safe
+B0500,maizena,verified_safe
+B0501,makaroni,verified_allergen:gluten
+B0502,mangga harum manis,verified_safe
+B0503,"mangga mengkal, iris",verified_safe
+B0504,mangga muda,verified_safe
+B0505,margarin,verified_safe
+B0506,margarin palmia,verified_safe
+B0507,margarin rose brand,verified_safe
+B0508,margarin untuk menumis,verified_safe
+B0509,"margarin, lelehkan",verified_allergen:ikan
+B0510,margarine,verified_safe
+B0511,margarine/mentega,verified_allergen:susu
+B0512,masako,verified_safe
+B0513,matoa,verified_safe
+B0514,mayones,verified_allergen:telur
+B0515,mayonnaise,verified_allergen:telur
+B0516,melinjo,verified_safe
+B0517,melon hijau,verified_safe
+B0518,mentega,verified_allergen:susu
+B0519,mentega tawar,verified_allergen:susu
+B0520,mentimun,verified_safe
+B0521,merica,verified_safe
+B0522,merica bubuk,verified_safe
+B0523,mi tepung terigu,verified_allergen:ikan
+B0524,micin,verified_safe
+B0525,micin asatu rose brand,verified_safe
+B0526,micin/penyedap/msg,verified_safe
+B0527,mie basah,verified_allergen:gluten
+B0528,mie kuning basah,verified_allergen:gluten
+B0529,"mie lethek/bendo, rendam kurleb 10 menit, cuci, tiriskan",verified_allergen:gluten
+B0530,mie telur,verified_allergen:telur
+B0531,mie telur kering,verified_allergen:telur
+B0532,minuman teh kemasan,needs_manual_check
+B0533,minyak,verified_safe
+B0534,minyak ayam,verified_allergen:ayam
+B0535,minyak bawang,verified_safe
+B0536,minyak bumbu,verified_safe
+B0537,minyak goreng,verified_safe
+B0538,minyak goreng panas,verified_safe
+B0539,minyak goreng rose brand,verified_safe
+B0540,minyak kelapa,verified_allergen:santan
+B0541,minyak makan,verified_safe
+B0542,minyak nabati,verified_safe
+B0543,minyak sayur,verified_safe
+B0544,minyak sayur untuk menggoreng ikan,verified_allergen:ikan
+B0545,minyak sayur untuk menumis,verified_safe
+B0546,minyak untuk menggoreng,verified_safe
+B0547,minyak untuk menumis,verified_safe
+B0548,minyak wijen,verified_safe
+B0549,minyak zaitun,verified_safe
+B0550,misoa,verified_allergen:gluten
+B0551,mrica bubuk,verified_safe
+B0552,msg,verified_safe
+B0553,msg asatu rose brand,verified_safe
+B0554,nanas,verified_safe
+B0555,nangka muda,verified_safe
+B0556,nangka muda sudah dibersihkan,verified_safe
+B0557,nasi putih,verified_safe
+B0558,oat instan,verified_allergen:gluten
+B0559,okara,verified_allergen:kedelai
+B0560,oncom,verified_allergen:kedelai
+B0561,otak sapi,verified_allergen:sapi
+B0562,pada bubuk,needs_manual_check
+B0563,paha ayam,verified_allergen:ayam
+B0564,paha ayam atas,verified_allergen:ayam
+B0565,paha ayam bawah,verified_allergen:ayam
+B0566,paha ayam fillet,verified_allergen:ayam
+B0567,"paha ayam, saya pakai yang ukuran besar",verified_allergen:ayam
+B0568,pakis,verified_safe
+B0569,pala,verified_safe
+B0570,pala bubuk,verified_safe
+B0571,pandan,verified_safe
+B0572,pangsit goreng,verified_allergen:gluten
+B0573,paprika,verified_safe
+B0574,paru sapi,verified_allergen:sapi
+B0575,parut kelapa,verified_allergen:santan
+B0576,pasta pandan,verified_allergen:gluten
+B0577,pasta pandan+1/4 sdt pewarna orange,verified_allergen:gluten
+B0578,pasta vanila,verified_allergen:ikan
+B0579,pasta vanilla,verified_allergen:gluten
+B0580,patty ayam,verified_allergen:ayam
+B0581,pelapa daun pisang,verified_safe
+B0582,penuh tepung beras,verified_allergen:gluten
+B0583,penuh tepung terigu,verified_allergen:ikan
+B0584,penyedap,verified_safe
+B0585,penyedap jamur,verified_safe
+B0586,penyedap rasa,verified_safe
+B0587,pepaya california,verified_safe
+B0588,perasan jeruk nipis,verified_safe
+B0589,perkedel kentang,verified_safe
+B0590,pete,verified_safe
+B0591,petis,verified_allergen:seafood
+B0592,petis udang,verified_allergen:seafood
+B0593,pewarna,verified_safe
+B0594,pewarna makanan merah,verified_safe
+B0595,pewarna merah n hijau,verified_safe
+B0596,pir hijau,verified_safe
+B0597,pisang,verified_safe
+B0598,pisang ambon,verified_safe
+B0599,pisang kepok,verified_safe
+B0600,pisang raja nangka,verified_safe
+B0601,pisang uli,verified_safe
+B0602,"pisang uli, ukuran kecil",verified_safe
+B0603,pok choy,verified_safe
+B0604,pucuk ubi jalar,verified_safe
+B0605,putih telur,verified_allergen:telur
+B0606,putih telur rebus,verified_allergen:telur
+B0607,putren kecil,verified_safe
+B0609,ragi,verified_safe
+B0610,ragi instan,verified_safe
+B0611,ragi tape,verified_safe
+B0613,rebung,verified_safe
+B0614,rebung asam,verified_safe
+B0615,risoles bihun,verified_allergen:gluten
+B0616,roti burger,verified_allergen:gluten
+B0617,roti gandum utuh,verified_allergen:gluten
+B0618,roti tawar putih,verified_allergen:gluten
+B0619,sagu,verified_safe
+B0620,sagu ambon,verified_safe
+B0621,sagu basah,verified_safe
+B0622,sambal ijo,needs_manual_check
+B0623,sambal tauco,verified_allergen:kedelai
+B0624,sambal terasi dan ikan belanak,verified_allergen:seafood
+B0625,santan,verified_allergen:santan
+B0626,santan encer,verified_allergen:santan
+B0627,santan hangat,verified_allergen:santan
+B0628,santan instan,verified_allergen:santan
+B0629,santan instan + air,verified_allergen:santan
+B0630,santan instan rose brand,verified_allergen:santan
+B0631,santan instant,verified_allergen:santan
+B0632,santan kara,verified_allergen:santan
+B0633,santan kara segitiga,verified_allergen:santan
+B0634,santan kelapa,verified_allergen:santan
+B0635,santan kental,verified_allergen:santan
+B0636,santan kental rose brand,verified_allergen:santan
+B0637,santan rose brand,verified_allergen:santan
+B0638,santan sedang kurang lebih,verified_allergen:seafood
+B0639,saset skm putih,verified_allergen:susu
+B0640,saus barbeque,needs_manual_check
+B0641,saus cabai,verified_safe
+B0642,saus keju,verified_allergen:susu
+B0643,saus lada hitam,verified_safe
+B0644,saus pedas manis,needs_manual_check
+B0645,saus tiram,verified_allergen:seafood
+B0646,saus tomat,verified_safe
+B0647,saus tomat manis,verified_safe
+B0648,saus yakiniku,needs_manual_check
+B0649,sawi asin,verified_safe
+B0650,sawi hijau,verified_safe
+B0651,sawi putih,verified_safe
+B0652,sayur lodeh,needs_manual_check
+B0653,sayur sop,needs_manual_check
+B0654,sayur terubuk,needs_manual_check
+B0655,scalop kering rendam disuir suir,verified_allergen:seafood
+B0656,sdm tempoyak,needs_manual_check
+B0658,sedikit baking powder,verified_safe
+B0659,sedikit vanili bubuk,verified_safe
+B0660,sei sapi,verified_allergen:sapi
+B0661,selada air,verified_safe
+B0662,selada keriting,verified_safe
+B0663,seledri,verified_safe
+B0664,semangka,verified_safe
+B0665,serai,verified_safe
+B0666,serai geprek,verified_safe
+B0667,"serai, potong 3 lalu geprek",verified_safe
+B0668,"serai, rajang halus",verified_safe
+B0669,sere geprek,verified_safe
+B0670,sereh,verified_safe
+B0671,sereh di geprek,verified_safe
+B0672,sereh geprek,verified_safe
+B0673,"sereh,laos keprek",verified_safe
+B0674,seukuran ibu jari jahe,verified_safe
+B0675,seukuran ibu jari kunyit,verified_safe
+B0676,singkong,verified_safe
+B0677,singkong kupas,verified_safe
+B0678,singkong segar,verified_safe
+B0679,singkong yang sudah direbus dan dihaluskan,verified_safe
+B0680,sirup merah,verified_safe
+B0681,skm,verified_allergen:susu
+B0682,slice beef,verified_allergen:sapi
+B0683,"smoked beef, iris",verified_allergen:sapi
+B0684,soda kue,verified_safe
+B0685,sosis,verified_safe
+B0686,sosis ayam,verified_allergen:ayam
+B0687,sosis sapi,verified_allergen:sapi
+B0688,"sosis, iris",verified_safe
+B0689,soun,verified_safe
+B0690,soy sauce,verified_allergen:kedelai
+B0691,sp,needs_manual_check
+B0692,spaghetti,verified_allergen:gluten
+B0693,starter,needs_manual_check
+B0694,stroberi,verified_safe
+B0695,susu,verified_allergen:susu
+B0696,susu almond,verified_allergen:kacang
+B0697,susu bubuk,verified_allergen:susu
+B0698,susu cair,verified_allergen:susu
+B0699,susu evaporasi,verified_allergen:susu
+B0700,susu kental manis,verified_allergen:susu
+B0701,susu kental manis coklat,verified_allergen:susu
+B0702,susu oat,verified_allergen:susu
+B0703,susu sapi murni,verified_allergen:susu
+B0704,susu sapi segar,verified_allergen:susu
+B0705,susu segar,verified_allergen:susu
+B0706,suweg,verified_safe
+B0707,"tahu coklat, potong jadi 2",verified_allergen:kedelai
+B0708,tahu dan tempe,verified_allergen:kedelai
+B0709,tahu goreng,verified_allergen:kedelai
+B0710,tahu putih,verified_allergen:kedelai
+B0711,tahu sumedang,verified_allergen:kedelai
+B0712,talas ukuran besar,verified_safe
+B0713,tangkai daun seledri,verified_safe
+B0714,taoge yang sudah direbus,verified_safe
+B0715,tape singkong,verified_safe
+B0716,tart cherry,verified_safe
+B0717,tauco,verified_allergen:kedelai
+B0718,tauge,verified_safe
+B0719,tekwan basah,verified_allergen:ikan
+B0720,telor,verified_allergen:telur
+B0721,telur,verified_allergen:telur
+B0722,telur ayam,verified_allergen:telur
+B0723,telur ayam ras,verified_allergen:telur
+B0724,"telur ayam, rebus",verified_allergen:telur
+B0725,telur balado,verified_allergen:telur
+B0726,telur bebek,verified_allergen:telur
+B0727,telur bebek mentah,verified_allergen:telur
+B0728,telur ceplok,verified_allergen:telur
+B0729,telur rebus,verified_allergen:telur
+B0730,telur ukuran besar,verified_allergen:telur
+B0731,telur utuh,verified_allergen:telur
+B0732,tempe goreng,verified_allergen:kedelai
+B0733,tempe kacang tanah,verified_allergen:kacang
+B0734,tempe kedelai,verified_allergen:kedelai
+B0735,tempe orek,verified_allergen:kedelai
+B0736,temu kunci,verified_safe
+B0737,temu kunci iris tipis,verified_safe
+B0738,tepung bakwan serbaguna,verified_allergen:gluten
+B0739,tepung beras,verified_allergen:gluten
+B0740,tepung beras rose brand,verified_allergen:gluten
+B0741,tepung buah sawo mentega,verified_allergen:susu
+B0742,tepung bumbu,verified_allergen:gluten
+B0743,tepung cobe,verified_allergen:gluten
+B0744,tepung garut,verified_allergen:gluten
+B0745,tepung injin,verified_allergen:gluten
+B0746,tepung jagung,verified_allergen:gluten
+B0747,tepung kanji,verified_allergen:gluten
+B0748,tepung ketan,verified_allergen:gluten
+B0749,tepung ketan putih,verified_allergen:gluten
+B0750,tepung ketan rose brand,verified_allergen:gluten
+B0751,tepung kunci,verified_allergen:gluten
+B0752,tepung maizena,verified_allergen:gluten
+B0753,tepung mocaf,verified_allergen:gluten
+B0754,tepung panir,verified_allergen:gluten
+B0755,tepung protein sedang,verified_allergen:gluten
+B0756,tepung roti / panir,verified_allergen:gluten
+B0757,tepung sagu,verified_allergen:gluten
+B0758,"tepung sagu, sangrai",verified_allergen:gluten
+B0759,tepung tapioka,verified_allergen:gluten
+B0760,tepung tapioka / kanji,verified_allergen:gluten
+B0761,tepung tapioka cap pak tani gunung,verified_allergen:gluten
+B0762,tepung tapioka cap tani gunung,verified_allergen:gluten
+B0763,tepung tapioka rose brand,verified_allergen:gluten
+B0764,tepung tapioka rose brand cap pak tani gunung,verified_allergen:gluten
+B0765,tepung tapioka,verified_allergen:gluten
+B0766,tepung terigu,verified_allergen:ikan
+B0767,tepung terigu pro rendah,verified_allergen:ikan
+B0768,tepung terigu pro sedang,verified_allergen:ikan
+B0769,tepung terigu protein rendah,verified_allergen:ikan
+B0770,tepung terigu protein sedang,verified_allergen:ikan
+B0771,tepung terigu protein tinggi,verified_allergen:ikan
+B0772,tepung terigu segitiga biru,verified_allergen:ikan
+B0773,terasi,verified_allergen:seafood
+B0774,terasi bakar,verified_allergen:seafood
+B0775,terasi matang,verified_allergen:seafood
+B0776,terasi udang,verified_allergen:seafood
+B0777,teri medan,verified_allergen:ikan
+B0778,teri nasi goreng,verified_allergen:ikan
+B0779,terigu,verified_allergen:ikan
+B0780,terigu protein sedang,verified_allergen:ikan
+B0781,terong,verified_safe
+B0782,terong bulat,verified_safe
+B0783,terong hijau,verified_safe
+B0784,terong ijo bulet,verified_safe
+B0785,terong ungu,verified_safe
+B0786,tetelan sapi / daging,verified_allergen:sapi
+B0787,tetes pewarna kuning,verified_safe
+B0788,toge,verified_safe
+B0789,tomat,verified_safe
+B0790,tomat merah,verified_safe
+B0791,tomat merah kecil,verified_safe
+B0792,tortilla,verified_allergen:gluten
+B0793,ubi jalar,verified_safe
+B0794,"ubi oranye, potong dadu",verified_safe
+B0795,ubi ungu,verified_safe
+B0796,udang,verified_allergen:seafood
+B0797,udang kering,verified_allergen:seafood
+B0798,udang kupas,verified_allergen:seafood
+B0799,umbi ganyong,needs_manual_check
+B0800,urat sapi/ kaki sapi,verified_allergen:sapi
+B0801,vanila esens,verified_allergen:ikan
+B0802,vanili,verified_safe
+B0803,vanili bubuk,verified_safe
+B0804,vanili cair,verified_safe
+B0805,vanilla,verified_safe
+B0806,vanilla butter,verified_allergen:susu
+B0807,vanilla cair,verified_safe
+B0808,wijen hitam,verified_safe
+B0809,wijen putih,verified_safe
+B0810,wortel,verified_safe
+B0811,wortel iris panjang,verified_safe
+B0812,wortel kecil,verified_safe
+B0813,santan,verified_allergen:santan
+B0814,yogurt,verified_allergen:susu

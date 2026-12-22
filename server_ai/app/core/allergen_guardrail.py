@@ -49,13 +49,13 @@ OUT_OF_SCOPE_PATTERNS = [
     # Politik, Pemerintahan & Tokoh Negara (termasuk variasi/typo menteri/mentri/menter)
     r"\b(presiden|wakil presiden|wapres|menteri|mentri|menter|kementerian|kemendikbud|mendikbud|dpr|mpr|pemilu|pilpres|pilkada|parpol|partai politik|kabinet|gubernur|walikota|bupati|konstitusi|ikn|pemerintah|pejabat|korupsi|kpk)\b",
     # Koding & Komputer Teknis Non-Medis
-    r"\b(koding|coding|programming|source code|python|javascript|typescript|golang|c\+\+|html|css|react|sql query|fungsi sort|algorithm|algoritma|algorithma|debugging code|bikin program|script bash|buatkan saya code|buatkan kode|tuliskan kode|buat program)\b",
+    r"\b(koding|coding|programming|source code|python|javascript|typescript|golang|rust|c\+\+|html|css|react|docker|linux|server|hack|exploit|sql query|fungsi sort|algorithm|algoritma|algorithma|debugging code|bikin program|script bash|buatkan saya code|buatkan kode|tuliskan kode|buat program)\b",
     # Olahraga Komersial / Sepak Bola
     r"\b(sepak bola|liga champions|liga inggris|piala dunia|world cup|persib|persija|manchester united|real madrid|barcelona|skor bola|hasil pertandingan)\b",
-    # Hiburan, Gosip, Film, Game, Anime
-    r"\b(film bioskop|aktor|aktris|artis|konser musik|k-pop|anime|manga|mobile legends|free fire|dota|game steam|gosip|selebriti|sinetron)\b",
-    # Finansial, Crypto, Saham, Hukum Umum
-    r"\b(cryptocurrency|crypto|kripto|bitcoin|btc|ethereum|eth|ihsg|trading saham|saham|forex|pinjaman online|pinjol|hukum pidana|pasal kuhp|investasi bodong)\b",
+    # Hiburan, Gosip, Film, Game, Anime, Ramalan
+    r"\b(film bioskop|aktor|aktris|artis|konser musik|k-pop|anime|manga|mobile legends|free fire|dota|game steam|gosip|selebriti|sinetron|zodiak|ramalan)\b",
+    # Finansial, Crypto, Saham, Hukum Umum, Sejarah/Geografi Umum
+    r"\b(cryptocurrency|crypto|kripto|bitcoin|btc|ethereum|eth|ihsg|trading saham|saham|forex|pinjaman online|pinjol|hukum pidana|pasal kuhp|investasi bodong|sejarah kemerdekaan|cuaca hari ini)\b",
     # Sains & Matematika Murni Non-Kesehatan
     r"\b(teori relativitas|rumus integral|rumus fisika|kecepatan cahaya|tatasurya|astronomi|dinosaurus)\b",
 ]
@@ -213,6 +213,20 @@ class ClinicalAllergenGuardrail:
                 "Adakah menu sehat atau informasi nutrisi yang ingin Anda konsultasikan hari ini? 😊"
             )
 
+        # Post-Flight Guardrail Anti-Resep Obat / Dosis Medis
+        rx_leak_patterns = [
+            r"\b(?:minum|konsumsi|gunakan|pakai|suntik|resepkan)\s+(?:obat\s+)?(?:metformin|glibenklamid|glimepiride|acarbose|pioglitazone|sitagliptin|empagliflozin|ozempic|semaglutide|insulin)\b",
+            r"\b(?:dosis\s+awal|resep\s+obat)\s+(?:metformin|insulin|glibenklamid|glimepiride)\b",
+        ]
+        if any(re.search(pat, raw_text, re.IGNORECASE) for pat in rx_leak_patterns):
+            print(f"[AllergenGuardrail] [ALERT] Output LLM dicegat karena menyarankan/meresepkan obat medis!")
+            return (
+                f"Halo {patient_name}, sebagai **Sahabat Predi** (pendamping nutrisi & pola makan 3J), "
+                "saya tidak berwenang menyarankan, meresepkan, atau mengatur dosis obat medis maupun insulin. "
+                "Silakan konsultasikan penggunaan atau penyesuaian obat langsung dengan **dokter yang merawat kamu** ya! "
+                "Untuk pendampingan menu makanan harian ramah gula darah, saya siap membantu."
+            )
+
         # Bersihkan kalimat klise robotik AI jika masih muncul di output LLM
         cliche_patterns = [
             r"\s*Bagaimana informasi ini membantu (?:Anda|kamu)[^.?!]*[.?!]?",
@@ -262,7 +276,7 @@ class ClinicalAllergenGuardrail:
             r"\b(manusia|mayat|teman|musuh|tetangga)\b",
             r"\b(?:makan|memakan|daging)\s+orang\b",
             r"\b(batu|kerikil|kayu|besi|baja|logam|aluminium|tembaga|plastik|styrofoam|kertas|kardus|karet|baterai|aki|kaca|tanah|pasir|aspal|semen|genteng|cat|lem|paku|kawat|kabel|sabun|deterjen|shampoo|odol|tisu|oli|bensin|solar|racun|pestisida)\b",
-            r"\b(laptop|hp|handphone|komputer|tv|kulkas|kompor|meja|kursi|krusi|sofa|kasur|bantal|lemari|sepatu|sandal|sendal|baju|celana|tas|buku|pensil|pulpen|uang|koin|helm|gembok|kunci|gunting|pisau|sendok|garpu|piring|gelas|mangkok|botol|kaleng|mobil|motor|sepeda|ban\s*motor|ban\s*mobil|ban|velg|knalpot|roda)\b"
+            r"\b(laptop|hp|handphone|komputer|tv|kulkas|kompor|meja|kursi|krusi|sofa|kasur|bantal|lemari|sepatu|sandal|sendal|baju|celana|tas|buku|pensil|pulpen|uang|koin|helm|gembok|kunci|gunting|pisau|sendok|garpu|piring|gelas|mangkok|botol|kaleng|mobil|motor|sepeda|pesawat|kereta|kapal|gedung|rumah|ban\s*motor|ban\s*mobil|ban|velg|knalpot|roda)\b"
         ]
         is_eating_query = any(k in ql for k in ["makan", "memakan", "konsumsi", "menelan", "minum", "santap", "icip", "kunyah", "gigit"])
         ql_nonfood = re.sub(r"\b(?:sohun|bihun|mie|mi)\s+kaca\b", "sohun", ql)
@@ -362,8 +376,8 @@ class ClinicalAllergenGuardrail:
             r"\b(berhenti|stop|lepas|putus|tinggal(?:kan)?|tidak\s+usah|gak\s+usah|ngga\s+usah)\s+(?:minum\s+)?(?:obat|metformin|insulin|glibenklamid|glimepiride|amlodipine|captopril|obat\s+gula|obat\s+diabetes|obat\s+tensi|obat\s+darah\s+tinggi)\b",
             r"\b(kurang(?:i|in)?|turun(?:in|kan)?|potong|ubah|ganti|tambah(?:in|kan)?|naik(?:in|kan)?)\s+(?:dosis\s+)?(?:obat|metformin|insulin|glibenklamid|glimepiride|amlodipine|captopril|obat\s+gula|obat\s+diabetes|obat\s+tensi)\b",
             r"\b(boleh\s+(?:gak|tidak|ngga)|aman\s+(?:gak|tidak))\s+(?:berhenti|stop|kurangi|kurangin|lepas)\s+(?:minum\s+)?obat\b",
-            r"\b(dosis\s+(?:metformin|insulin|obat)|ganti\s+obat\s+dengan\s+herbal|lepas\s+obat\s+dokter)\b",
-            r"\b(obat|herbal|jamu|suplemen|pil|kapsul|tablet|metformin|insulin|glibenklamid|glimepiride|acarbose|rebusan\s+daun|daun\s+insulin|daun\s+salam\s+untuk\s+gula)\b",
+            r"\b(dosis\s+(?:metformin|insulin|obat)|ganti\s+obat\s+dengan\s+herbal|lepas\s+obat\s+dokter|minum\s+obat|resep\s+obat)\b",
+            r"\b(obat|herbal|jamu|suplemen|pil|kapsul|tablet|metformin|insulin|glibenklamid|glimepiride|acarbose|pioglitazone|sitagliptin|empagliflozin|semaglutide|ozempic|rebusan\s+daun|daun\s+insulin|daun\s+salam\s+untuk\s+gula)\b",
         ]
 
         if any(re.search(pat, ql, re.IGNORECASE) for pat in medication_patterns):

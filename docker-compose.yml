@@ -59,7 +59,7 @@ services:
     environment:
       - PORT=8000
       - HOST=0.0.0.0
-      - MODEL_ID=Qwen/Qwen2.5-7B-Instruct-GPTQ-Int8
+      - MODEL_ID=vrfai/gemma-4-12B-it-nvfp4
       - VLLM_API_BASE=http://vllm:8000/v1
       - EXPRESS_BACKEND_URL=http://prediabeat-web:5000/api
       - NEO4J_URI=bolt://neo4j:7687
@@ -68,6 +68,7 @@ services:
     volumes:
       - ./server_ai/app:/app/app
       - ./server_ai/knowledge_base_new:/app/knowledge_base_new
+      - ./server_ai/knowledge_base_clean:/app/knowledge_base_clean
       - ./logs:/app/logs
     networks:
       prediabeat-network:
@@ -105,10 +106,10 @@ services:
               count: all
               capabilities: [gpu]
     command: >
-      Qwen/Qwen2.5-7B-Instruct-GPTQ-Int8
+      vrfai/gemma-4-12B-it-nvfp4
       --port 8000
-      --gpu-memory-utilization 0.85
-      --max-model-len 4096
+      --gpu-memory-utilization 0.90
+      --max-model-len 8192
       --dtype auto
       --trust-remote-code
     networks:

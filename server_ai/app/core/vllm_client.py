@@ -38,8 +38,8 @@ class VLLMInferenceClient:
         user_context: Any = None,
         safe_food_names: List[str] = None,
         specific_food: Optional[Dict[str, Any]] = None,
-        max_tokens: int = 768,
-        temperature: float = 0.2
+        max_tokens: int = 1024,
+        temperature: float = 0.3
     ) -> Tuple[str, Dict[str, Any], List[str]]:
         """
         Mengirim permintaan chat completion ke vLLM, menghitung telemetri,
@@ -90,21 +90,22 @@ class VLLMInferenceClient:
         def _est_tokens(msgs: List[Dict[str, str]]) -> int:
             return sum(max(8, int(len(m.get("content", "")) / 2.6) + 8) for m in msgs)
 
-        # Jaga agar input_tokens + max_tokens selalu muat dalam context window vLLM (4096)
+        # Jaga agar input_tokens + max_tokens selalu muat dalam context window vLLM (8192 untuk Gemma 4 12B)
+        max_ctx = getattr(settings, "VLLM_MAX_MODEL_LEN", 8192)
         fitted_messages = list(messages)
-        while len(fitted_messages) > 2 and _est_tokens(fitted_messages) > 2600:
+        while len(fitted_messages) > 2 and _est_tokens(fitted_messages) > (max_ctx - 2200):
             fitted_messages.pop(1)  # Hapus giliran chat_history tertua
 
         est_in = _est_tokens(fitted_messages)
-        if est_in > 2700 and len(fitted_messages[-1].get("content", "")) > 2400:
+        if est_in > (max_ctx - 1800) and len(fitted_messages[-1].get("content", "")) > 4200:
             last_txt = fitted_messages[-1]["content"]
             fitted_messages[-1] = {
                 **fitted_messages[-1],
-                "content": last_txt[:900] + "\n...[dipadatkan]...\n" + last_txt[-1400:]
+                "content": last_txt[:1800] + "\n...[dipadatkan]...\n" + last_txt[-2200:]
             }
             est_in = _est_tokens(fitted_messages)
 
-        safe_max_tokens = min(max_tokens, max(384, 4096 - est_in - 180))
+        safe_max_tokens = min(max_tokens, max(512, max_ctx - est_in - 180))
         payload = {
             "model": target_model,
             "messages": fitted_messages,
@@ -148,7 +149,11 @@ class VLLMInferenceClient:
         tokens_per_sec = round(total_tokens / max(elapsed, 0.001), 1)
         vllm_logger.info("Telemetri Inferensi: Waktu: %.2f ms | Kecepatan: %s tok/s | Live vLLM GPU: %s", elapsed * 1000, tokens_per_sec, is_live_vllm)
 
-        # Filter aksara Hanzi / terjemahan Mandarin jika model Qwen menyertakannya
+        # Bersihkan tag internal thinking/reasoning Gemma 4 jika muncul
+        raw_text = re.sub(r"<\|?thought\|?>.*?<\|?/?thought\|?>", "", raw_text, flags=re.DOTALL | re.IGNORECASE).strip()
+        raw_text = re.sub(r"<\|channel>thought.*?<channel\|>", "", raw_text, flags=re.DOTALL | re.IGNORECASE).strip()
+
+        # Filter aksara Hanzi / terjemahan Mandarin jika model menyertakannya
         if "中文版本" in raw_text or re.search(r'[\u4e00-\u9fff]', raw_text):
             parts = re.split(r'(?:中文版本|Chinese Version|附：中文)', raw_text, flags=re.IGNORECASE)
             if len(parts) > 1 and parts[0].strip():
@@ -184,8 +189,8 @@ class VLLMInferenceClient:
         user_context: Any = None,
         safe_food_names: List[str] = None,
         specific_food: Optional[Dict[str, Any]] = None,
-        max_tokens: int = 768,
-        temperature: float = 0.2
+        max_tokens: int = 1024,
+        temperature: float = 0.3
     ) -> AsyncGenerator[str, None]:
         """Streaming response token-by-token menggunakan Server-Sent Events (SSE)."""
         url = f"{self.api_base}/chat/completions"
