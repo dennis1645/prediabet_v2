@@ -90,22 +90,22 @@ class VLLMInferenceClient:
         def _est_tokens(msgs: List[Dict[str, str]]) -> int:
             return sum(max(8, int(len(m.get("content", "")) / 2.6) + 8) for m in msgs)
 
-        # Jaga agar input_tokens + max_tokens selalu muat dalam context window vLLM (8192 untuk Gemma 4 12B)
-        max_ctx = getattr(settings, "VLLM_MAX_MODEL_LEN", 8192)
+        # Jaga agar input_tokens + max_tokens selalu muat dalam context window vLLM (4096 untuk Gemma 4 12B di 16GB VRAM)
+        max_ctx = getattr(settings, "VLLM_MAX_MODEL_LEN", 4096)
         fitted_messages = list(messages)
-        while len(fitted_messages) > 2 and _est_tokens(fitted_messages) > (max_ctx - 2200):
+        while len(fitted_messages) > 2 and _est_tokens(fitted_messages) > (max_ctx - 1400):
             fitted_messages.pop(1)  # Hapus giliran chat_history tertua
 
         est_in = _est_tokens(fitted_messages)
-        if est_in > (max_ctx - 1800) and len(fitted_messages[-1].get("content", "")) > 4200:
+        if est_in > (max_ctx - 1300) and len(fitted_messages[-1].get("content", "")) > 2400:
             last_txt = fitted_messages[-1]["content"]
             fitted_messages[-1] = {
                 **fitted_messages[-1],
-                "content": last_txt[:1800] + "\n...[dipadatkan]...\n" + last_txt[-2200:]
+                "content": last_txt[:900] + "\n...[dipadatkan]...\n" + last_txt[-1400:]
             }
             est_in = _est_tokens(fitted_messages)
 
-        safe_max_tokens = min(max_tokens, max(512, max_ctx - est_in - 180))
+        safe_max_tokens = min(max_tokens, max(768, max_ctx - est_in - 120))
         payload = {
             "model": target_model,
             "messages": fitted_messages,

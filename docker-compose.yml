@@ -111,8 +111,8 @@ services:
     command: >
       vrfai/gemma-4-12B-it-nvfp4
       --port 8000
-      --gpu-memory-utilization 0.90
-      --max-model-len 8192
+      --gpu-memory-utilization 0.93
+      --max-model-len 4096
       --dtype auto
       --trust-remote-code
     networks:
