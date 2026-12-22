@@ -84,7 +84,10 @@ services:
   # SERVICE 3: vLLM Inference Engine (GPU RTX 5070 Ti)
   # ----------------------------------------------------------------------------
   vllm:
-    image: vllm/vllm-openai:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.vllm
+    image: prediabeat-vllm:gemma4
     container_name: prediabeat-vllm
     restart: unless-stopped
     security_opt:
