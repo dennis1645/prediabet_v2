@@ -1,4 +1,4 @@
 FROM vllm/vllm-openai:latest
 
-# Map Gemma 4 NVFP4 multimodal_embedder weight prefix to vLLM's Gemma4UnifiedForConditionalGeneration
-RUN python3 -c "p='/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/gemma4_unified.py'; s=open(p).read(); target='def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:'; repl='def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:\n        weights = ((n.replace(\".multimodal_embedder.\", \".\"), t) for n, t in weights)'; assert target in s; open(p,'w').write(s.replace(target, repl, 1))"
+# Map Gemma 4 NVFP4 multimodal_embedder weight prefix and ignore unused vision patch/pos weights
+RUN python3 -c "p='/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/gemma4_unified.py'; s=open(p).read(); t1='def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:'; r1='def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:\n        weights = ((n.replace(\".multimodal_embedder.\", \".\"), t) for n, t in weights)'; t2='\"embed_vision.embedding.\",'; r2='\"embed_vision.embedding.\",\n            \"embed_vision.patch_\",\n            \"embed_vision.pos_\",'; assert t1 in s and t2 in s; open(p,'w').write(s.replace(t1, r1, 1).replace(t2, r2, 1))"
