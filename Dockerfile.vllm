@@ -1,4 +1,4 @@
 FROM vllm/vllm-openai:latest
 
 # Map Gemma 4 NVFP4 multimodal_embedder weight prefix to vLLM's Gemma4UnifiedForConditionalGeneration
-RUN python3 -c "p='/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/gemma4_unified.py'; s=open(p).read(); target='\"model.embed_vision.\": \"embed_vision.\",'; repl='\"model.embed_vision.multimodal_embedder.\": \"embed_vision.\",\n            \"model.embed_vision.\": \"embed_vision.\",'; assert target in s; open(p,'w').write(s.replace(target, repl, 1))"
+RUN python3 -c "p='/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/gemma4_unified.py'; s=open(p).read(); target='def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:'; repl='def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:\n        weights = ((n.replace(\".multimodal_embedder.\", \".\"), t) for n, t in weights)'; assert target in s; open(p,'w').write(s.replace(target, repl, 1))"
