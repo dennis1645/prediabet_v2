@@ -13,8 +13,8 @@ class Settings(BaseSettings):
     MODEL_ID: str = os.getenv("MODEL_ID", "vrfai/gemma-4-12B-it-nvfp4")
     VLLM_API_BASE: str = os.getenv("VLLM_API_BASE", "http://localhost:8000/v1")
     VLLM_API_KEY: str = os.getenv("VLLM_API_KEY", "EMPTY")
-    VLLM_GPU_MEMORY_UTILIZATION: float = 0.93
-    VLLM_MAX_MODEL_LEN: int = 4096
+    VLLM_GPU_MEMORY_UTILIZATION: float = 0.90
+    VLLM_MAX_MODEL_LEN: int = 3584
     VLLM_DTYPE: str = "auto"
     VLLM_TEMPERATURE: float = 0.35
     VLLM_TOP_P: float = 0.9
