@@ -18,6 +18,8 @@ export default function MenuListPage() {
   const [filterRecommended, setFilterRecommended] = useState("all"); // 'all', 'recommended', 'limited'
   const [foods, setFoods] = useState(sampleFoods);
   const [loading, setLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const ITEMS_PER_PAGE = 10;
 
   const categories = [
     "Semua",
@@ -167,6 +169,10 @@ export default function MenuListPage() {
     };
   }, [searchTerm, selectedCategory]);
 
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategory, filterRecommended]);
+
   const filteredFoods = foods.filter((food) => {
     const matchesCategory =
       selectedCategory === "Semua" ||
@@ -180,6 +186,11 @@ export default function MenuListPage() {
 
     return matchesCategory && matchesRecommendation;
   });
+
+  const totalPages = Math.max(1, Math.ceil(filteredFoods.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+  const paginatedFoods = filteredFoods.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   return (
     <div className="relative min-h-screen py-10">
@@ -282,7 +293,7 @@ export default function MenuListPage() {
 
         {/* FOOD CARDS GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredFoods.map((food) => (
+          {paginatedFoods.map((food) => (
             <div
               key={food.id}
               className="bg-white/90 backdrop-blur-xl border border-slate-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between"
@@ -365,6 +376,58 @@ export default function MenuListPage() {
             </div>
           ))}
         </div>
+
+        {/* Pagination Bar (Maksimal 10 makanan per halaman) */}
+        {filteredFoods.length > 0 && (
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white/80 backdrop-blur-xl border border-white rounded-2xl px-5 py-4 shadow-sm">
+            <p className="text-xs font-semibold text-slate-500">
+              Menampilkan <strong className="text-slate-800">{startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, filteredFoods.length)}</strong> dari <strong className="text-slate-800">{filteredFoods.length}</strong> makanan (Halaman <strong className="text-emerald-700">{safePage}</strong> / {totalPages})
+            </p>
+            {totalPages > 1 && (
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => {
+                    setCurrentPage((p) => Math.max(1, p - 1));
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                >
+                  ← Sebelumnya
+                </button>
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => {
+                      setCurrentPage(pageNum);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className={`w-8 h-8 rounded-xl text-xs font-extrabold transition ${
+                      pageNum === safePage
+                        ? "bg-emerald-600 text-white shadow-sm"
+                        : "bg-white border border-slate-200 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => {
+                    setCurrentPage((p) => Math.min(totalPages, p + 1));
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  className="px-3 py-1.5 rounded-xl text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+                >
+                  Berikutnya →
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {filteredFoods.length === 0 && (
           <div className="text-center py-16 bg-white/70 backdrop-blur-xl border border-white rounded-3xl p-8">

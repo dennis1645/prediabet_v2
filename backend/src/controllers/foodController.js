@@ -38,8 +38,8 @@ export function searchFoods(req, res) {
       foods = [...foods].sort((a, b) => scoreFoodForBrowse(a) - scoreFoodForBrowse(b));
     }
 
-    // Limit to 50 results for optimal response payload
-    const paginated = foods.slice(0, 50);
+    // Limit to 100 results for optimal response payload with 10-per-page frontend pagination
+    const paginated = foods.slice(0, 100);
 
     res.json({
       success: true,
