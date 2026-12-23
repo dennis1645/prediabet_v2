@@ -318,7 +318,8 @@ async def chat_endpoint(request: ChatRequest):
             asks_food_safety = any(k in ql_allergy for k in ["boleh", "aman", "makan", "konsumsi", "bisa", "bahaya", "pantangan"])
             if asks_food_safety:
                 expanded_kw = allergen_guardrail.expand_allergen_keywords(user_allergens)
-                matched_kw = sorted({kw for kw in expanded_kw if kw and re.search(rf"\b{re.escape(kw)}\b", ql_allergy)})
+                ql_allergy_check = re.sub(r"\bpecel\s+(?:lele|ayam|bebek)\b", "lalapan", ql_allergy)
+                matched_kw = sorted({kw for kw in expanded_kw if kw and re.search(rf"\b{re.escape(kw)}\b", ql_allergy_check)})
                 if matched_kw:
                     safe_alts = ", ".join(safe_food_names[:3]) if safe_food_names else "Tahu Kukus, Tempe Bacem Kukus, Sayur Bening Bayam"
                     conflict_msg = (

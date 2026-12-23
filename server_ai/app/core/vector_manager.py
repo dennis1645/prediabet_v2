@@ -441,6 +441,11 @@ class ClinicalVectorStoreManager:
                     score += 25
                 if any(bad_s in title_lower for bad_s in ["goreng", "gejrot", "bakar"]):
                     score -= 40
+            if "mediterania" in full_query:
+                if any(med_good in r_text for med_good in ["ikan", "pepes", "oatmeal", "telur", "sayur", "tumis", "bening", "alpukat", "zaitun"]):
+                    score += 30
+                if any(med_bad in title_lower for med_bad in ["gudeg", "gulai", "opor", "rendang", "goreng", "santan", "kentucky"]):
+                    score -= 45
             if is_gout:
                 if any(p in r_text for p in ["bayam", "kangkung", "emping", "melinjo", "singkong", "jeroan", "hati", "ampela"]):
                     score -= 40
