@@ -208,18 +208,18 @@ class HybridGraphVectorFusion:
 
             # 2. Cek apakah ini pertanyaan kelanjutan ("ada yang lain?", "selain itu ada ngga?", "ada lagi?")
             context_theme = ""
-            is_follow_up_recipe = any(k in ql for k in ["selain itu", "yang lain", "ada lagi", "menu lain", "opsi lain", "resep lain", "ada yang lain"])
+            is_follow_up_recipe = any(k in ql for k in ["selain itu", "yang lain", "ada lagi", "menu lain", "opsi lain", "resep lain", "ada yang lain", "cara bikinnya", "cara buatnya", "gimana bikinnya"])
             if is_follow_up_recipe and chat_history:
                 for turn in reversed(chat_history):
                     role = getattr(turn, "role", None) or (turn.get("role") if isinstance(turn, dict) else "")
                     if role == "user":
                         u_text = (turn.content if hasattr(turn, "content") else turn.get("content", "")).lower()
-                        if any(w in u_text for w in ["kuah", "berkuah", "hangat", "sop", "sup", "soto", "ikan", "ayam", "sayur", "tumis", "pepes"]):
+                        if any(w in u_text for w in ["kuah", "berkuah", "hangat", "sop", "sup", "soto", "ikan", "ayam", "sayur", "tumis", "pepes", "camilan", "cemilan", "snack", "manis", "buah", "stevia"]):
                             context_theme = u_text
                             break
 
-            # 3. Khusus permintaan SELINGAN / CEMILAN: wajib camilan ringan (~65-115 kkal), BUKAN makan berat
-            if is_snack_request:
+            # 3. Khusus permintaan SELINGAN / CEMILAN (atau follow-up resep camilan): wajib camilan ringan (~65-115 kkal), BUKAN makan berat
+            if is_snack_request or any(w in context_theme for w in ["camilan", "cemilan", "snack", "buah", "stevia"]):
                 snack_pool = [
                     {"nama": "Apel Malang Segar", "nama_makanan": "Apel Malang Segar", "kategori": "Cemilan / Selingan", "kalori": 65, "protein": 0.3, "karbohidrat": 15.0, "lemak": 0.2, "gi": 36, "alasan_klinis": "Buah rendah GI kaya pektin, pas untuk selingan ~65 kkal tanpa memicu lonjakan gula."},
                     {"nama": "Pir Hijau Potong", "nama_makanan": "Pir Hijau Potong", "kategori": "Cemilan / Selingan", "kalori": 75, "protein": 0.5, "karbohidrat": 18.0, "lemak": 0.2, "gi": 38, "alasan_klinis": "Serat larut tinggi memperlambat absorbsi glukosa, cocok sebagai camilan segar ~75 kkal."},
@@ -231,7 +231,16 @@ class HybridGraphVectorFusion:
                 ]
                 safe_snacks = allergen_guardrail.filter_safe_food_candidates(snack_pool, allergens)
                 fresh_snacks = [s for s in safe_snacks if s["nama"] not in already_suggested]
-                chosen_snack = (fresh_snacks or safe_snacks or snack_pool)[0]
+                pool_pick = fresh_snacks or safe_snacks or snack_pool
+                if any(k in ql for k in ["gurih", "asin", "non manis"]):
+                    savory = [s for s in pool_pick if any(sv in s["nama"].lower() for sv in ["edamame", "almond"])]
+                    if savory:
+                        pool_pick = savory
+                elif any(k in f"{ql} {context_theme}" for k in ["manis", "buah", "stevia"]):
+                    sweet = [s for s in pool_pick if any(sw in s["nama"].lower() for sw in ["apel", "pir", "pepaya", "pisang", "alpukat"])]
+                    if sweet:
+                        pool_pick = sweet
+                chosen_snack = pool_pick[0]
                 specific_food = {
                     **chosen_snack,
                     "gi_category": f"GI Rendah ({chosen_snack['gi']})",

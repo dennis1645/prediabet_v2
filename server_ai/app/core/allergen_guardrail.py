@@ -9,7 +9,7 @@ ALLERGEN_SYNONYMS = {
     "kacang": [
         "kacang", "kacang tanah", "kacang panjang", "kacang mede", "selai kacang", "bumbu kacang", 
         "saus kacang", "sambal kacang", "bumbu pecel", "sambal pecel", "pecel", "gado-gado", "gado gado", "ketoprak",
-        "peanut", "rempeyek kacang",
+        "peanut", "rempeyek kacang", "rempeyek", "peyek",
         "hazelnut", "walnut", "almond", "almon", "pistachio", "pecan", "macadamia", "cashew"
     ],
     "susu": [

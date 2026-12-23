@@ -768,6 +768,12 @@ class Neo4jClinicalGraphManager:
             "alpukat": ["alpukat"],
             "brokoli": ["brokoli", "brokoli rebus"],
             "kembang kol": ["kembang kol"],
+            "air putih": ["air putih", "air mineral"],
+            "air mineral": ["air putih", "air mineral"],
+            "ikan asin": ["ikan asin", "ikan teri asin"],
+            "mie instan": ["mie instan", "mi instan"],
+            "mi instan": ["mie instan", "mi instan"],
+            "kopi susu": ["kopi susu", "kopi susu kekinian"],
             "labu siam": ["labu siam"],
             "kangkung": ["kangkung"],
             "sawi": ["Sawi, segar", "Sawi Hijau", "Sawi putih / pecai, segar", "sawi"],
@@ -987,7 +993,7 @@ class Neo4jClinicalGraphManager:
                 ]
                 or any(k in q for k in ["protein nya", "proteinnya", "kalorinya", "karbonya", "lemaknya", "kandungannya"])
             )
-            if is_follow_up and chat_history:
+            if is_follow_up and chat_history and not any(w in q for w in ["air", "ikan", "mie", "mi ", "kopi", "teh", "nasi", "tahu", "tempe", "ayam", "buah", "susu"]):
                 # Periksa dari pesan paling akhir mundur ke belakang
                 for turn in reversed(chat_history):
                     text = (turn.content if hasattr(turn, "content") else turn.get("content", "")).lower()
@@ -1169,7 +1175,9 @@ class Neo4jClinicalGraphManager:
             is_butir = any(p in user_q for p in ["butir", "sebutir", "1 butir"])
 
             qty = 1
-            m_qty = re.search(r'\b(\d+)\s*(?:butir|potong|piring|buah|mangkok|porsi)?\b', user_q)
+            m_qty = re.search(r'(?<!/)\b(\d+)\s*(?:butir|potong|piring|buah|mangkok|porsi)\b', user_q)
+            if not m_qty:
+                m_qty = re.search(r'(?<!/)\b(\d+)\b(?!\s*/)', user_q)
             if m_qty:
                 try:
                     val = int(m_qty.group(1))
@@ -1308,6 +1316,57 @@ class Neo4jClinicalGraphManager:
                 item_copy["kalori"] = 40 * qty
                 item_copy["protein"] = round(4.0 * qty, 1)
                 item_copy["karbohidrat"] = round(1.0 * qty, 1)
+
+            if any(k in user_q for k in ["air putih", "air mineral", "air matang"]):
+                item_copy["nama"] = "Air Putih / Air Mineral"
+                item_copy["nama_makanan"] = "Air Putih / Air Mineral"
+                item_copy["porsi_label"] = "Air Putih (0 kkal — bebas gula)"
+                item_copy["kalori"] = 0
+                item_copy["protein"] = 0
+                item_copy["karbohidrat"] = 0
+                item_copy["lemak"] = 0
+                item_copy["gula"] = 0
+                item_copy["gi"] = 0
+                item_copy["kategori"] = "Minuman"
+                item_copy["cara_olah"] = "Siap Minum (Bebas kalori & aman dikonsumsi setiap hari)"
+                item_copy["alasan_klinis"] = "Air putih 0 kalori dan 0 gula, sangat dianjurkan untuk hidrasi optimal dan membantu metabolisme glukosa."
+            elif "ikan asin" in user_q:
+                item_copy["nama"] = "Ikan Asin"
+                item_copy["nama_makanan"] = "Ikan Asin"
+                item_copy["porsi_label"] = "Ikan Asin (per 100g)"
+                item_copy["kalori"] = 193
+                item_copy["protein"] = 42.0
+                item_copy["karbohidrat"] = 0.0
+                item_copy["lemak"] = 1.5
+                item_copy["sodium_mg"] = 3200
+                item_copy["gi"] = 0
+                item_copy["cara_olah"] = "Tinggi Natrium/Garam (Hindari konsumsi harian terutama bagi penderita hipertensi)"
+                item_copy["alasan_klinis"] = "Ikan asin memiliki kadar garam (natrium) sangat tinggi (~3.200 mg/100g) yang berisiko menaikkan tekanan darah secara signifikan pada penderita hipertensi."
+            elif "mie instan" in user_q or "mi instan" in user_q:
+                item_copy["nama"] = "Mie Instan"
+                item_copy["nama_makanan"] = "Mie Instan"
+                item_copy["porsi_label"] = f"{qty} Bungkus Mie Instan (~{qty * 85}g)"
+                item_copy["kalori"] = 380 * qty
+                item_copy["protein"] = round(8.0 * qty, 1)
+                item_copy["karbohidrat"] = round(54.0 * qty, 1)
+                item_copy["lemak"] = round(14.0 * qty, 1)
+                item_copy["sodium_mg"] = 1100 * qty
+                item_copy["gi"] = 65
+                item_copy["cara_olah"] = "Tinggi Natrium & Tepung Terigu Olahan (Batasi frekuensi; jika sesekali, kurangi bumbu & tambah sayur + telur/tahu)"
+                item_copy["alasan_klinis"] = "1 bungkus mie instan (~85g) mengandung ~380 kkal karbohidrat sederhana dan >1.000 mg natrium yang kurang ideal bagi kontrol gula darah & hipertensi bila dikonsumsi rutin."
+            elif "kopi susu" in user_q:
+                item_copy["nama"] = "Kopi Susu Kekinian"
+                item_copy["nama_makanan"] = "Kopi Susu Kekinian"
+                item_copy["porsi_label"] = "1 Gelas Kopi Susu Kekinian (~250 ml)"
+                item_copy["kalori"] = 160
+                item_copy["protein"] = 3.5
+                item_copy["karbohidrat"] = 22.0
+                item_copy["lemak"] = 6.0
+                item_copy["gula"] = 18.0
+                item_copy["gi"] = 60
+                item_copy["kategori"] = "Minuman"
+                item_copy["cara_olah"] = "Siap Minum (Pilih versi tanpa gula/stevia & susu rendah lemak; less sugar tetap menyumbang gula cair)"
+                item_copy["alasan_klinis"] = "1 gelas kopi susu kekinian reguler mengandung ~160 kkal dengan gula cair ~18g; opsi less sugar 50% tetap mengandung ~9g gula tambahan."
                 item_copy["lemak"] = round(2.3 * qty, 1)
             elif "ayam goreng" in f_name_lower or "ayam goreng" in user_q:
                 item_copy["porsi_label"] = f"{qty} Potong Ayam Goreng Sedang" if qty > 1 else "1 Potong Ayam Goreng Sedang"

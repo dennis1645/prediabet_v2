@@ -335,13 +335,17 @@ async def chat_endpoint(request: ChatRequest):
         # 2.2. Short-circuit deterministik untuk pertanyaan nutrisi/kalori/makro murni pada makanan yang ada di dataset (anti-halu 100%)
         if specific_food and not specific_food.get("is_comparison") and not specific_food.get("multi_menu_candidates") and not specific_food.get("ambiguous_choices"):
             ql_nutri = (request.message or "").lower().strip()
+            is_multi_or_fraction = (
+                any(sep in ql_nutri for sep in [" sama ", " dan ", " sm ", "total", "+"])
+                or bool(re.search(r"\b(?:\d+/\d+|setengah)\b", ql_nutri))
+            )
             asks_pure_nutrition = (
                 any(k in ql_nutri for k in [
                     "berapa kalori", "berapa makro", "berapa protein", "berapa karbo", "berapa lemak", "berapa gula",
                     "nutrisi", "nilai gizi", "kandungan gizi", "cek kalori", "cek makro", "makronya", "makro nya", "kalorinya"
                 ])
                 or bool(re.match(r"^(?:kalau |kalo |nah )?(?:yang )?(?:rasa|varian|merk|merek|ukuran)\b", ql_nutri))
-            ) and not any(k in ql_nutri for k in [
+            ) and not is_multi_or_fraction and not any(k in ql_nutri for k in [
                 "resep", "cara masak", "cara buat", "langkah", "boleh", "aman", "kategori",
                 "bisa dimakan", "bisa di makan", "saran", "rekomendasi", "menu", "bandingkan"
             ])
