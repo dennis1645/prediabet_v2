@@ -233,7 +233,9 @@ async def chat_endpoint(request: ChatRequest):
                     telemetry={"latency_ms": 8, "tokens_per_second": 0, "vllm_connected": False}
                 )
 
-        if specific_food and specific_food.get("not_found_item"):
+        ql_req_lower = (request.message or "").lower()
+        is_pure_single_nutri = any(k in ql_req_lower for k in ["berapa kalori", "berapa makro", "berapa protein", "berapa karbo", "nilai gizi", "kandungan gizi"]) and not any(k in ql_req_lower for k in ["aman", "boleh", "nasgor", "nasi goreng", " dan ", " sama ", " sm "])
+        if specific_food and specific_food.get("not_found_item") and is_pure_single_nutri:
             missing = specific_food.get("not_found_item")
             alts = ", ".join(specific_food.get("available_alternatives") or ["Nasi Putih", "Nasi Merah"])
             not_found_msg = (
@@ -346,6 +348,32 @@ async def chat_endpoint(request: ChatRequest):
             if asks_pure_nutrition:
                 f_name = specific_food.get("nama_makanan") or specific_food.get("nama") or "Makanan"
                 p_label = specific_food.get("porsi_label") or f"{f_name} (per 100 gram)"
+                kal_val = float(specific_food.get("kalori", 0) or 0)
+                karbo_val = float(specific_food.get("karbohidrat", 0) or 0)
+                prot_val = float(specific_food.get("protein", 0) or 0)
+                lemak_val = float(specific_food.get("lemak", 0) or 0)
+                gula_val = float(specific_food.get("gula", 0) or 0)
+
+                # Konversi URT (Ukuran Rumah Tangga Kemenkes RI) jika pengguna menyebut satuan spesifik
+                urt_map = {
+                    "centong": 100.0, "piring": 150.0, "mangkok": 150.0, "mangkuk": 150.0,
+                    "butir": 55.0, "potong": 60.0, "ekor": 90.0, "gelas": 200.0,
+                    "sdm": 15.0, "sdt": 5.0
+                }
+                urt_m = re.search(r"(\d+(?:[.,]\d+)?)\s*(centong|piring|mangkok|mangkuk|butir|potong|ekor|gelas|sdm|sdt)\b", ql_nutri)
+                if urt_m and not specific_food.get("porsi_label"):
+                    qty_raw = urt_m.group(1).replace(",", ".")
+                    qty = float(qty_raw)
+                    unit = urt_m.group(2)
+                    grams = qty * urt_map[unit]
+                    scale = grams / 100.0
+                    kal_val = round(kal_val * scale, 1)
+                    karbo_val = round(karbo_val * scale, 1)
+                    prot_val = round(prot_val * scale, 1)
+                    lemak_val = round(lemak_val * scale, 1)
+                    gula_val = round(gula_val * scale, 1)
+                    p_label = f"{f_name} ({urt_m.group(1)} {unit} / ~{int(round(grams))}g)"
+
                 raw_gi = specific_food.get("gi")
                 if raw_gi is not None and isinstance(raw_gi, (int, float)) and raw_gi > 0:
                     gi_cat = "GI Rendah" if raw_gi < 55 else ("GI Sedang" if raw_gi < 70 else "GI Tinggi - Batasi Porsi")
@@ -359,11 +387,11 @@ async def chat_endpoint(request: ChatRequest):
                     prep_val = "Siap Minum (Sajikan dingin / suhu ruang tanpa tambahan gula)"
                 nutri_msg = (
                     f"Halo {display_name}! Berikut data nutrisi resmi dari dataset PrediaBeat untuk **{p_label}**:\n\n"
-                    f"• **1. Makronutrisi:** Energi **{specific_food.get('kalori', 0)} kkal** | "
-                    f"Karbohidrat **{specific_food.get('karbohidrat', 0)}g** | "
-                    f"Protein **{specific_food.get('protein', 0)}g** | "
-                    f"Lemak **{specific_food.get('lemak', 0)}g**\n"
-                    f"• **2. Kadar Gula:** **{specific_food.get('gula', 0)}g**\n"
+                    f"• **1. Makronutrisi:** Energi **{kal_val} kkal** | "
+                    f"Karbohidrat **{karbo_val}g** | "
+                    f"Protein **{prot_val}g** | "
+                    f"Lemak **{lemak_val}g**\n"
+                    f"• **2. Kadar Gula:** **{gula_val}g**\n"
                     f"• **3. Indeks Glikemik (Opsional):** {gi_line}\n\n"
                     f"💡 **{prep_label}:** {prep_val}."
                 )

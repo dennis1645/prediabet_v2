@@ -287,7 +287,7 @@ def detect_absurd_metric(user_query: str) -> Optional[Dict[str, Any]]:
     """Mendeteksi input metrik fisik yang secara klinis mustahil atau janggal untuk orang dewasa."""
     ql = (user_query or "").lower()
     # Deteksi berat badan < 30 kg atau > 250 kg
-    bb_match = re.search(r'(?:berat|bb|berat\s*badan)(?:ku|mu|nya)?\s*(?:cuma|hanya|adalah|sekarang|menjadi|jadi)?\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)?', ql)
+    bb_match = re.search(r'(?:berat|bb|berat\s*badan)(?:\s*(?:ku|mu|nya|gue|gw|aku|saya))?\s*(?:cuma|hanya|adalah|sekarang|menjadi|jadi)?\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:kg|kilo)?', ql)
     if bb_match:
         try:
             val = float(bb_match.group(1).replace(',', '.'))
@@ -299,7 +299,7 @@ def detect_absurd_metric(user_query: str) -> Optional[Dict[str, Any]]:
             pass
 
     # Deteksi tinggi badan < 80 cm atau > 240 cm
-    tb_match = re.search(r'(?:tinggi|tb|tinggi\s*badan)(?:ku|mu|nya)?\s*(?:cuma|hanya|adalah|sekarang|menjadi|jadi)?\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:cm|meter|m)?', ql)
+    tb_match = re.search(r'(?:tinggi|tb|tinggi\s*badan)(?:\s*(?:ku|mu|nya|gue|gw|aku|saya))?\s*(?:cuma|hanya|adalah|sekarang|menjadi|jadi)?\s*[:=]?\s*(\d+(?:[.,]\d+)?)\s*(?:cm|meter|m)?', ql)
     if tb_match:
         try:
             val = float(tb_match.group(1).replace(',', '.'))

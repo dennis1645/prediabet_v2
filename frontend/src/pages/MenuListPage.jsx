@@ -290,7 +290,11 @@ export default function MenuListPage() {
               <div>
                 <div className="relative h-40 bg-slate-100 overflow-hidden">
                   <img
-                    src={food.gambar || resolveMenuImage(food.nama, food.kategori)}
+                    src={
+                      food.gambar && !/^https?:\/\//i.test(food.gambar)
+                        ? food.gambar
+                        : resolveMenuImage(food.nama, food.kategori)
+                    }
                     alt={food.nama}
                     loading="lazy"
                     referrerPolicy="no-referrer"

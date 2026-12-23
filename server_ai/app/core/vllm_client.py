@@ -93,19 +93,19 @@ class VLLMInferenceClient:
         # Jaga agar input_tokens + max_tokens selalu muat dalam context window vLLM (3584 untuk Gemma 4 12B di 16GB VRAM)
         max_ctx = getattr(settings, "VLLM_MAX_MODEL_LEN", 3584)
         fitted_messages = list(messages)
-        while len(fitted_messages) > 2 and _est_tokens(fitted_messages) > (max_ctx - 1200):
+        while len(fitted_messages) > 2 and _est_tokens(fitted_messages) > (max_ctx - 1500):
             fitted_messages.pop(1)  # Hapus giliran chat_history tertua
 
         est_in = _est_tokens(fitted_messages)
-        if est_in > (max_ctx - 1100) and len(fitted_messages[-1].get("content", "")) > 2200:
+        if est_in > (max_ctx - 1400) and len(fitted_messages[-1].get("content", "")) > 2000:
             last_txt = fitted_messages[-1]["content"]
             fitted_messages[-1] = {
                 **fitted_messages[-1],
-                "content": last_txt[:850] + "\n...[dipadatkan]...\n" + last_txt[-1300:]
+                "content": last_txt[:750] + "\n...[dipadatkan]...\n" + last_txt[-1150:]
             }
             est_in = _est_tokens(fitted_messages)
 
-        safe_max_tokens = min(max_tokens, max(768, max_ctx - est_in - 120))
+        safe_max_tokens = min(max_tokens, max(896, max_ctx - est_in - 120))
         payload = {
             "model": target_model,
             "messages": fitted_messages,

@@ -240,12 +240,19 @@ class HybridGraphVectorFusion:
                     "meal_time": "Selingan",
                 }
             else:
-                # 3. Panggil RAG Resep Masakan (Bebas Alergen & Anti-Looping)
+                # 3. Panggil RAG Resep Masakan (Bebas Alergen, Bebas Negasi Query, & Anti-Looping)
+                query_exclusions = []
+                for neg_m in re.finditer(r"\b(?:bukan|tanpa|jangan|gak\s+pake|ga\s+pake|tidak\s+pakai|anti|hindari)\s+([a-zA-Z]+)", ql):
+                    term = neg_m.group(1).strip()
+                    if term and term not in ("makan", "minum", "yang", "itu", "ini", "terlalu", "banyak"):
+                        query_exclusions.append(term)
+                effective_allergens = list(dict.fromkeys(list(allergens or []) + query_exclusions))
+
                 patient_id_seed = f"{getattr(user_context, 'userId', '')}_{patient_name}"
                 chosen = self.vector.query_recipes(
                     query=user_query,
                     exclude_titles=already_suggested,
-                    user_allergens=allergens,
+                    user_allergens=effective_allergens,
                     context_theme=context_theme,
                     user_conditions=conditions,
                     patient_seed=patient_id_seed
@@ -291,7 +298,7 @@ class HybridGraphVectorFusion:
                             query=user_query,
                             limit=3,
                             exclude_titles=already_suggested,
-                            user_allergens=allergens
+                            user_allergens=effective_allergens
                         )
                         specific_food["multi_menu_candidates"] = multi_candidates
 
