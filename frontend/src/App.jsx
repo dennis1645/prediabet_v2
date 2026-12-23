@@ -1,6 +1,7 @@
 import React from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import { useAuth } from "./context/AuthContext";
 
 import LandingPage from "./pages/LandingPage";
@@ -102,6 +103,8 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+
+      {showNavbar && <Footer />}
     </div>
   );
 }

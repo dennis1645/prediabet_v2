@@ -518,6 +518,11 @@ class Neo4jClinicalGraphManager:
                         else:
                             kat_display = "Bahan Makanan"
 
+                        default_cara = (
+                            "Siap Minum (Sajikan dingin / suhu ruang tanpa tambahan gula)"
+                            if (kat_display == "Minuman" or re.search(r"\b(yogurt|yoghurt|susu|kopi|teh|jus|air|smoothie|soda|sirup)\b", nama.lower()))
+                            else "Kukus/Rebus"
+                        )
                         items.append({
                             "nama": nama,
                             "nama_makanan": nama,
@@ -530,7 +535,7 @@ class Neo4jClinicalGraphManager:
                             "sodium_mg": sodium,
                             "gi": gi_val,
                             "kategori": kat_display,
-                            "cara_olah": row.get("cara_olah") or "Kukus/Rebus",
+                            "cara_olah": row.get("cara_olah") or default_cara,
                             "gambar": resolve_food_image(nama)
                         })
             except Exception as e:
@@ -990,16 +995,41 @@ class Neo4jClinicalGraphManager:
                     if search_terms:
                         break
 
-            # 2.5. Pencarian langsung ke seluruh 6.249+ item dataset (agar makanan seperti 'martabak india', 'yangko', 'gendar goreng' selalu ketemu!)
+            # 2.5. Pencarian langsung ke seluruh 6.249+ item dataset (agar makanan seperti 'martabak india', 'yangko', 'gendar goreng', dan follow-up varian rasa selalu ketemu!)
             if not search_terms:
+                q_norm = q
+                for typo, norm in [
+                    (r"\b(strawbery|strobery|stoberi|stroberi)\b", "strawberry"),
+                    (r"\bbluberi\b", "blueberry"),
+                    (r"\bvanila\b", "vanilla"),
+                    (r"\bleci\b", "lychee"),
+                ]:
+                    q_norm = re.sub(typo, norm, q_norm)
+
                 stop_q = {
                     "berapa", "kalori", "makro", "protein", "karbo", "karbohidrat", "lemak", "gula", "serat",
                     "gizi", "nilai", "kandungan", "nutrisi", "dari", "pada", "dalam", "untuk", "buat",
                     "apakah", "boleh", "bisa", "aman", "sehat", "makan", "dimakan", "konsumsi", "saya", "aku",
                     "kamu", "anda", "yang", "dan", "atau", "ini", "itu", "ada", "ngga", "tidak", "gak", "kah",
-                    "cek", "info", "tolong", "dong", "ya", "nih", "sih", "tentang", "seputar", "menu", "makanan"
+                    "cek", "info", "tolong", "dong", "ya", "nih", "sih", "tentang", "seputar", "menu", "makanan",
+                    "rasa", "varian", "kalau", "kalo", "nah", "nya"
                 }
-                tokens_q = [t for t in re.findall(r"[a-zA-Z0-9]+", q) if len(t) >= 3 and t not in stop_q and t not in negated_terms]
+                tokens_q = [t for t in re.findall(r"[a-zA-Z0-9]+", q_norm) if len(t) >= 3 and t not in stop_q and t not in negated_terms]
+
+                # Follow-up varian rasa/merk ("yang rasa strawbery?") -> gabungkan dengan subjek makanan/merk di chat_history!
+                is_variant_followup = bool(re.match(r"^(?:kalau |kalo |nah )?(?:yang )?(?:rasa|varian|merk|merek|ukuran)\b", q))
+                if is_variant_followup and chat_history and tokens_q:
+                    prev_tokens = []
+                    for turn in reversed(chat_history[-4:]):
+                        t_txt = (turn.content if hasattr(turn, "content") else turn.get("content", "")).lower()
+                        for brand_kw in ["cimory", "biokul", "bio kul", "greenfields", "activia", "yoyic", "yoforia", "yummy", "yogurt", "yoghurt", "susu", "teh", "kopi", "jus"]:
+                            if re.search(rf"\b{re.escape(brand_kw)}\b", t_txt):
+                                prev_tokens.extend(brand_kw.split())
+                        if prev_tokens:
+                            break
+                    if prev_tokens:
+                        tokens_q = list(dict.fromkeys(prev_tokens + tokens_q))
+
                 if tokens_q:
                     phrase_q = " ".join(tokens_q)
                     best_direct = None

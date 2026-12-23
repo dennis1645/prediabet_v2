@@ -333,10 +333,13 @@ async def chat_endpoint(request: ChatRequest):
         # 2.2. Short-circuit deterministik untuk pertanyaan nutrisi/kalori/makro murni pada makanan yang ada di dataset (anti-halu 100%)
         if specific_food and not specific_food.get("is_comparison") and not specific_food.get("multi_menu_candidates") and not specific_food.get("ambiguous_choices"):
             ql_nutri = (request.message or "").lower().strip()
-            asks_pure_nutrition = any(k in ql_nutri for k in [
-                "berapa kalori", "berapa makro", "berapa protein", "berapa karbo", "berapa lemak", "berapa gula",
-                "nutrisi", "nilai gizi", "kandungan gizi", "cek kalori", "cek makro", "makronya", "kalorinya"
-            ]) and not any(k in ql_nutri for k in [
+            asks_pure_nutrition = (
+                any(k in ql_nutri for k in [
+                    "berapa kalori", "berapa makro", "berapa protein", "berapa karbo", "berapa lemak", "berapa gula",
+                    "nutrisi", "nilai gizi", "kandungan gizi", "cek kalori", "cek makro", "makronya", "makro nya", "kalorinya"
+                ])
+                or bool(re.match(r"^(?:kalau |kalo |nah )?(?:yang )?(?:rasa|varian|merk|merek|ukuran)\b", ql_nutri))
+            ) and not any(k in ql_nutri for k in [
                 "resep", "cara masak", "cara buat", "langkah", "boleh", "aman", "kategori",
                 "bisa dimakan", "bisa di makan", "saran", "rekomendasi", "menu", "bandingkan"
             ])
@@ -349,6 +352,11 @@ async def chat_endpoint(request: ChatRequest):
                     gi_line = f"{raw_gi} ({gi_cat})"
                 else:
                     gi_line = "Opsional / Tidak tersedia"
+                is_drink = specific_food.get("kategori") == "Minuman" or bool(re.search(r"\b(yogurt|yoghurt|susu|kopi|teh|jus|air|smoothie|soda|sirup)\b", f_name.lower()))
+                prep_label = "Saran Penyajian" if is_drink else "Cara Olah Sehat"
+                prep_val = specific_food.get("cara_olah") or ("Siap Minum (Sajikan dingin / suhu ruang tanpa tambahan gula)" if is_drink else "Kukus/Rebus tanpa minyak jelantah")
+                if is_drink and "kukus" in prep_val.lower():
+                    prep_val = "Siap Minum (Sajikan dingin / suhu ruang tanpa tambahan gula)"
                 nutri_msg = (
                     f"Halo {display_name}! Berikut data nutrisi resmi dari dataset PrediaBeat untuk **{p_label}**:\n\n"
                     f"• **1. Makronutrisi:** Energi **{specific_food.get('kalori', 0)} kkal** | "
@@ -357,7 +365,7 @@ async def chat_endpoint(request: ChatRequest):
                     f"Lemak **{specific_food.get('lemak', 0)}g**\n"
                     f"• **2. Kadar Gula:** **{specific_food.get('gula', 0)}g**\n"
                     f"• **3. Indeks Glikemik (Opsional):** {gi_line}\n\n"
-                    f"💡 **Cara Olah Sehat:** {specific_food.get('cara_olah', 'Kukus/Rebus tanpa minyak jelantah')}."
+                    f"💡 **{prep_label}:** {prep_val}."
                 )
                 return ChatResponse(
                     success=True,

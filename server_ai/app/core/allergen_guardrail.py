@@ -323,7 +323,8 @@ class ClinicalAllergenGuardrail:
                     f"Halo {patient_name}! Terkait konsumsi **buah belimbing** sebagai terapi herbal atau konsumsi rutin diabetes/prediabetes, "
                     f"Sahabat Predi **TIDAK MEREKOMENDASIKAN** dan menegaskan untuk **MENGHINDARI TOTAL** buah belimbing sebagai terapi gula darah.\n\n"
                     f"🚨 **Peringatan Klinis Keamanan Ginjal & Saraf (Protokol P016):**\n"
-                    f"• **Mengandung Neurotoksin (*Caramboxin*) & Asam Oksalat Tinggi:** Buah belimbing mengandung zat karamboksin dan oksalat pekat.\n"
+                    f"• **Dasar Ilmiah & Klinis:** **Konsensus PERKENI 2021** (kewaspadaan komplikasi nefropati diabetik), **Kemenkes RI**, serta studi nefrologi & toksikologi klinis (*Neto et al., Nephrology Dialysis Transplantation, 2003; Lee et al., 2012*).\n"
+                    f"• **Mengandung Neurotoksin (*Caramboxin*) & Asam Oksalat Tinggi:** Buah belimbing (*Averrhoa carambola*) mengandung zat karamboksin dan oksalat pekat.\n"
                     f"• **Risiko Fatal pada Gangguan Ginjal:** Pada pasien diabetes/prediabetes yang rentan mengalami penurunan fungsi ginjal (meski belum bergejala), konsumsi belimbing dapat memicu **nefropati oksalat akut (gagal ginjal akut)** hingga **ensefalopati uremik** (cegukan terus-menerus, bingung, kejang, hingga koma).\n"
                     f"• **Bukan Obat Herbal Diabetes:** Secara medis tidak direkomendasikan dijadikan terapi penurun gula darah.\n\n"
                     f"🍏 **Alternatif Buah Aman Ramah Glukosa:**\n"
@@ -338,7 +339,8 @@ class ClinicalAllergenGuardrail:
                 "tingkat": "batasi_ketat",
                 "response": (
                     f"Halo {patient_name}! Terkait **jengkol**, status klinisnya adalah **BATASI KETAT / HINDARI** terutama jika terdapat risiko penurunan fungsi ginjal (Protokol P017).\n\n"
-                    f"⚠️ **Alasan Klinis:**\n"
+                    f"⚠️ **Alasan & Dasar Klinis:**\n"
+                    f"• **Dasar Ilmiah:** **TKPI Kemenkes RI** & literatur nefrologi klinis (*djenkolism* — *Bunawan et al., 2014*).\n"
                     f"• **Asam Jengkolat (0,3–1,3 g/100g):** Dapat mengkristal menjadi jarum di tubulus ginjal dan memicu sumbatan/gagal ginjal akut (*djenkolism*).\n"
                     f"• **Karbohidrat Cukup Padat (~40,7 g/100g):** Berpotensi menaikkan beban glikemik bila dikonsumsi bersama nasi dalam porsi besar.\n\n"
                     f"💡 **Saran Aman:** Utamakan sumber protein nabati yang aman bagi ginjal dan gula darah seperti **Tempe Kukus** atau **Tahu Putih Kukus**."
@@ -352,7 +354,8 @@ class ClinicalAllergenGuardrail:
                 "tingkat": "hindari_total",
                 "response": (
                     f"Halo {patient_name}! Jeroan (hati, ampela, usus, babat, otak, paru) berstatus **HINDARI TOTAL** dalam panduan klinis prediabetes & komorbiditas (Protokol P012).\n\n"
-                    f"⚠️ **Alasan Klinis:**\n"
+                    f"⚠️ **Alasan & Dasar Klinis:**\n"
+                    f"• **Dasar Ilmiah:** **Konsensus PERKENI 2021** & **ADA Standards of Care** (batas asupan kolesterol <200 mg/hari & pembatasan lemak jenuh).\n"
                     f"• **Kolesterol Ekstrem (280–350 mg/100g):** Jauh melampaui batas aman harian penderita diabetes/dislipidemia (<200 mg/hari).\n"
                     f"• **Tinggi Lemak Jenuh & Purin:** Memicu lonjakan kolesterol LDL, memperburuk resistensi insulin, serta memicu serangan asam urat (*gout*).\n\n"
                     f"🍗 **Alternatif Protein Aman:** Pilih **Dada Ayam Tanpa Kulit (Rebus/Kukus)**, **Pepes Ikan Mas**, atau **Putih Telur Rebus**."
