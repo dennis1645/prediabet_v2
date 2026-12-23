@@ -8,7 +8,8 @@ ALLERGEN_SYNONYMS = {
     ],
     "kacang": [
         "kacang", "kacang tanah", "kacang panjang", "kacang mede", "selai kacang", "bumbu kacang", 
-        "saus kacang", "sambal kacang", "peanut", "rempeyek kacang",
+        "saus kacang", "sambal kacang", "bumbu pecel", "sambal pecel", "pecel", "gado-gado", "gado gado", "ketoprak",
+        "peanut", "rempeyek kacang",
         "hazelnut", "walnut", "almond", "almon", "pistachio", "pecan", "macadamia", "cashew"
     ],
     "susu": [
@@ -281,6 +282,12 @@ class ClinicalAllergenGuardrail:
         is_eating_query = any(k in ql for k in ["makan", "memakan", "konsumsi", "menelan", "minum", "santap", "icip", "kunyah", "gigit"])
         ql_nonfood = re.sub(r"\b(?:sohun|bihun|mie|mi)\s+kaca\b", "sohun", ql)
         ql_nonfood = re.sub(r"\b(gula|kerupuk|krupuk|kacang|ikan)\s+pasir\b", r"\1", ql_nonfood)
+        ql_nonfood = re.sub(
+            r"\b(?:\d+(?:[.,]\d+)?|se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|setengah)\s*(?:piring|gelas|mangkok|mangkuk|botol|kaleng|sendok|garpu|centong)\b",
+            " ",
+            ql_nonfood,
+        )
+        ql_nonfood = re.sub(r"\b(?:di|dalam|pakai|pake|dari)\s+(?:piring|gelas|mangkok|mangkuk|botol|kaleng)\b", " ", ql_nonfood)
         for non_food_pat in NON_FOOD_ENTITIES:
             match = re.search(non_food_pat, ql_nonfood, re.IGNORECASE)
             if match:
@@ -527,7 +534,11 @@ class ClinicalAllergenGuardrail:
 
             # Periksa apakah ada bahan pantangan disarankan dalam kalimat tanpa negasi ini
             for allergen in expanded:
-                pattern = rf'\b{re.escape(allergen)}[a-zA-Z]*\b'
+                pattern = (
+                    rf'\b{re.escape(allergen)}(?:s|nya)?\b'
+                    if len(allergen) <= 4
+                    else rf'\b{re.escape(allergen)}[a-zA-Z]*\b'
+                )
                 for m in re.finditer(pattern, s_clean, re.IGNORECASE):
                     detected_violations.append(m.group(0).lower())
 

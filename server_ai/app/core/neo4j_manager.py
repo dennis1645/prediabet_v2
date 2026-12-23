@@ -829,12 +829,16 @@ class Neo4jClinicalGraphManager:
             "sama", "bersama", "dengan", "pakai", "pake", "tanpa", "kalau", "kalo", "jika", "bila",
             "mau", "ingin", "pengen", "suka", "coba", "tolong", "kasih", "minta", "cari", "tanya",
             "jelasin", "makan", "minum", "konsumsi", "masak", "bikin", "menu", "resep", "saran",
-            "sih", "kok", "deh", "yah", "loh", "enak", "segar"
+            "sih", "kok", "deh", "yah", "loh", "enak", "segar",
+            "bumbu", "sambal", "kuah", "saos", "saus", "pakai", "pake", "dengan", "plus", "atau", "pecel"
         }
 
+        is_safety_q = any(k in q for k in ["aman", "boleh", "alergi", "pantangan", "bahaya"])
         # Cek 1: Frasa 2-kata <base> <modifier> (misal "nasi bakar", "nasi liwet", "sate taichan", "es boba")
         q_tokens = re.findall(r"[a-zA-Z]+", q)
         for idx in range(len(q_tokens) - 1):
+            if is_safety_q:
+                break
             w1, w2 = q_tokens[idx], q_tokens[idx + 1]
             if w1 in DISH_BASES and w2 not in NON_MODIFIERS and w2 not in DISH_BASES and len(w2) >= 3:
                 phrase = f"{w1} {w2}"

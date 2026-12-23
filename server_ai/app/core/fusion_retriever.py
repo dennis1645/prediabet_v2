@@ -164,15 +164,17 @@ class HybridGraphVectorFusion:
         ]) and not any(k in ql for k in ["resep", "cara masak", "cara buat", "langkah masak", "bumbu"])
         explicit_recipe_or_suggestion = any(k in ql for k in [
             "resep", "cara buat", "cara masak", "langkah", "saran", "rekomendasi",
-            "menu", "ide makan", "selain itu", "yang lain", "ada lagi", "opsi lain", "pilihan lain"
+            "menu", "ide makan", "selain itu", "yang lain", "ada lagi", "opsi lain", "pilihan lain",
+            "pengen makan", "ingin makan", "makan siang", "makan malam", "sarapan",
+            "seger", "segar", "berkuah", "kuah bening"
         ])
         if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or offered_dish or (specific_food and not explicit_recipe_or_suggestion):
             user_wants_recipe = False
 
-        # JIKA PENGGUNA MENCERITAKAN KONSUMSI MAKANAN (STORY FOODS):
-        # SUPPRESS specific_food mentah agar tidak menimpa menu konsumsi nyata (misal 'ayam goreng + nasi')
-        # KECUALI jika user sedang menanyakan makro/gizi/keamanan suatu makanan!
-        if story_foods and story_foods.get("items") and not user_asks_nutrient_only and not is_dietary_safety_inquiry and not any(k in ql for k in ["makro", "kalori", "nilai gizi", "kandungan gizi"]):
+        # JIKA PENGGUNA MENCERITAKAN KONSUMSI MAKANAN (STORY FOODS) ATAU LAPORAN SUDAH MAKAN BERLEBIHAN:
+        # SUPPRESS specific_food mentah agar tidak menimpa menu konsumsi nyata atau memunculkan kartu "Rekomendasi Hidangan"
+        is_past_intake_report = any(k in ql for k in ["abis makan", "habis makan", "baru makan", "barusan makan", "tadi makan", "tadi pagi gw makan", "tadi siang gw makan"])
+        if ((story_foods and story_foods.get("items")) or is_past_intake_report) and not user_asks_nutrient_only and not is_dietary_safety_inquiry and not any(k in ql for k in ["makro", "kalori", "nilai gizi", "kandungan gizi"]):
             specific_food = None
 
         # JIKA PENGGUNA MENANYAKAN MEAL PLAN, PROGRESS TRACKER, MENU DIET SEHARIAN, ATAU KEAMANAN MAKANAN MENTAH:
