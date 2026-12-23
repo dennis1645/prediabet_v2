@@ -768,6 +768,8 @@ class Neo4jClinicalGraphManager:
             "alpukat": ["alpukat"],
             "brokoli": ["brokoli", "brokoli rebus"],
             "kembang kol": ["kembang kol"],
+            "ubi rebus": ["ubi jalar, rebus", "ubi rebus", "ubi jalar"],
+            "ubi": ["ubi jalar, rebus", "ubi jalar", "ubi"],
             "air putih": ["air putih", "air mineral"],
             "air mineral": ["air putih", "air mineral"],
             "ikan asin": ["ikan asin", "ikan teri asin"],
@@ -1384,7 +1386,7 @@ class Neo4jClinicalGraphManager:
             return item_copy
 
         # 0. Cek apakah pengguna meminta perbandingan dua atau lebih bahan makanan / olahan
-        is_comparative = len(search_terms) >= 2 and any(w in q for w in ["beda", "perbedaan", "dibanding", "bandingkan", "vs", "versus", "antara", "mana yang lebih", "ataukah", "atau"])
+        is_comparative = len(search_terms) >= 2 and any(w in q for w in ["beda", "perbedaan", "dibanding", "bandingkan", "vs", "versus", "antara", "mana yang lebih", "bagusan mana", "lebih bagus", "lebih baik", "lebih sehat", "mendingan", "ataukah", "atau"])
         if is_comparative:
             neo4j_logger.info("Permintaan perbandingan nutrisi terdeteksi untuk terms: %s", search_terms)
             foods = self._load_local_dataset()

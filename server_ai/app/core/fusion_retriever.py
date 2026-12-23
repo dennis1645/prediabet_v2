@@ -147,7 +147,7 @@ class HybridGraphVectorFusion:
             "resep", "menu", "masak", "makanan apa", "saran makanan", "rekomendasi makanan",
             "saranin", "sarankan", "sarapan apa", "makan siang apa", "makan malam apa",
             "ide makan", "olah", "olahan", "selain itu", "yang lain", "ada menu lain", "opsi lain", "pilihan lain",
-            "pengen makan", "ingin makan", "berkuah", "hangat", "sop", "sup", "soto",
+            "pengen makan", "ingin makan", "berkuah", "hangat", "sop", "sup", "soto", "dikukus", "kukus", "rebus", "direbus",
             "basis", "bahan dasar", "enaknya dimasak apa", "punya bahan", "masak apa", "dimasak apa", "bikin apa",
             "kalau basis", "kalau bahan", "makan siang", "makan malam", "sarapan",
             "selingan", "cemilan", "camilan", "ngemil", "snack", "kudapan"
@@ -166,7 +166,7 @@ class HybridGraphVectorFusion:
             "resep", "cara buat", "cara masak", "langkah", "saran", "rekomendasi",
             "menu", "ide makan", "selain itu", "yang lain", "ada lagi", "opsi lain", "pilihan lain",
             "pengen makan", "ingin makan", "makan siang", "makan malam", "sarapan",
-            "seger", "segar", "berkuah", "kuah bening"
+            "seger", "segar", "berkuah", "kuah bening", "dikukus", "kukus", "rebus", "direbus"
         ])
         if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or offered_dish or (specific_food and not explicit_recipe_or_suggestion):
             user_wants_recipe = False
@@ -208,13 +208,13 @@ class HybridGraphVectorFusion:
 
             # 2. Cek apakah ini pertanyaan kelanjutan ("ada yang lain?", "selain itu ada ngga?", "ada lagi?")
             context_theme = ""
-            is_follow_up_recipe = any(k in ql for k in ["selain itu", "yang lain", "ada lagi", "menu lain", "opsi lain", "resep lain", "ada yang lain", "cara bikinnya", "cara buatnya", "gimana bikinnya"])
+            is_follow_up_recipe = any(k in ql for k in ["selain itu", "yang lain", "ada lagi", "menu lain", "opsi lain", "resep lain", "ada yang lain", "cara bikinnya", "cara buatnya", "gimana bikinnya", "resepnya", "cara masaknya"])
             if is_follow_up_recipe and chat_history:
                 for turn in reversed(chat_history):
                     role = getattr(turn, "role", None) or (turn.get("role") if isinstance(turn, dict) else "")
                     if role == "user":
                         u_text = (turn.content if hasattr(turn, "content") else turn.get("content", "")).lower()
-                        if any(w in u_text for w in ["kuah", "berkuah", "hangat", "sop", "sup", "soto", "ikan", "ayam", "sayur", "tumis", "pepes", "camilan", "cemilan", "snack", "manis", "buah", "stevia"]):
+                        if any(w in u_text for w in ["kuah", "berkuah", "hangat", "sop", "sup", "soto", "ikan", "ayam", "sayur", "tumis", "pepes", "kukus", "dikukus", "rebus", "direbus", "camilan", "cemilan", "snack", "manis", "buah", "stevia"]):
                             context_theme = u_text
                             break
 

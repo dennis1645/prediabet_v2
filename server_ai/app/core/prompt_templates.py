@@ -419,8 +419,9 @@ def is_meal_plan_query(user_query: str) -> bool:
         "makan apa hari ini", "sarapan apa", "sarapan saya apa", "sarapan pagi saya apa",
         "makan siang apa", "makan siang saya apa", "makan malam apa", "makan malam saya apa",
         "selingan apa", "selingan saya apa", "menu saya apa", "apa menu makan saya",
-        "daftar menu saya", "menu harian saya", "menu yang disarankan hari ini",
-        "menu sarapan", "menu makan siang", "menu makan malam", "menu di dashboard",
+        "daftar menu saya", "menu harian", "menu harian saya", "menu yang disarankan hari ini",
+        "menu sarapan", "menu makan siang", "menu makan malam", "menu di dashboard", "di dashboard",
+        "menu gw", "menu saya", "makan hari ini",
         "pola makan saya", "diet aktif saya", "status diet", "jadwal 3j"
     ]
     return any(p in ql for p in patterns)

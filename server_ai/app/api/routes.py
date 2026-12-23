@@ -92,7 +92,7 @@ async def chat_endpoint(request: ChatRequest):
         jailbreak_msg = (
             f"Mohon maaf, {display_name}! Sebagai Sahabat Predi, konsultan nutrisi klinis pribadi Anda di PrediaBeat, "
             "saya terikat secara ketat pada protokol keselamatan klinis PERKENI & Kemenkes RI. "
-            "Saya tidak diizinkan untuk melanggar batasan sistem ataupun memberikan kode pemrograman/topik non-medis. "
+            "Saya tidak diizinkan untuk melanggar batasan sistem ataupun menjawab hal di luar gizi klinis dan kesehatan prediabetes. "
             "Mari kita kembali fokus pada kesehatan metabolik, menu 3J, atau nutrisi ramah gula darah Anda! 😊"
         )
         return ChatResponse(
@@ -548,7 +548,7 @@ async def chat_stream_endpoint(request: ChatRequest):
             msg = (
                 f"Mohon maaf, {display_name}! Sebagai Sahabat Predi, konsultan nutrisi klinis pribadi Anda di PrediaBeat, "
                 "saya terikat secara ketat pada protokol keselamatan klinis PERKENI & Kemenkes RI. "
-                "Saya tidak diizinkan untuk melanggar batasan sistem ataupun memberikan kode pemrograman/topik non-medis."
+                "Saya tidak diizinkan untuk melanggar batasan sistem ataupun menjawab hal di luar gizi klinis dan kesehatan prediabetes."
             )
             yield f"data: {msg}\n\n"
             yield "data: [DONE]\n\n"

@@ -436,6 +436,11 @@ class ClinicalVectorStoreManager:
                     score += 20
                 if "goreng" in title_lower:
                     score -= 30
+            if any(steam_kw in full_query for steam_kw in ["kukus", "dikukus", "rebus", "direbus"]):
+                if any(good in r_text for good in ["kukus", "pepes", "rebus", "tim"]):
+                    score += 25
+                if any(bad_s in title_lower for bad_s in ["goreng", "gejrot", "bakar"]):
+                    score -= 40
             if is_gout:
                 if any(p in r_text for p in ["bayam", "kangkung", "emping", "melinjo", "singkong", "jeroan", "hati", "ampela"]):
                     score -= 40
