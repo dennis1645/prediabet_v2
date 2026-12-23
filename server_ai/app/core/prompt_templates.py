@@ -414,6 +414,9 @@ def is_clarification_or_correction(user_query: str) -> bool:
 def is_meal_plan_query(user_query: str) -> bool:
     """Mendeteksi apakah pertanyaan pasien menanyakan jadwal/rencana makan harian (Meal Plan) di Dashboard."""
     ql = (user_query or "").lower().strip()
+    if any(hyp in ql for hyp in ["kalau ", "kalo ", "jika ", "seandainya ", "yang cocok", "ala indonesia", "mediterania", "intermittent", "rekomendasi", "saran"]):
+        if "dashboard" not in ql and "meal plan" not in ql:
+            return False
     patterns = [
         "meal plan", "rencana makan", "jadwal makan", "menu hari ini", "menu makan hari ini",
         "makan apa hari ini", "sarapan apa", "sarapan saya apa", "sarapan pagi saya apa",
@@ -808,20 +811,30 @@ def build_vllm_messages(
         )
     # 6.2. Jika pertanyaan seputar Progress Tracker, Target Harian, Kalori Terbakar, atau Health Score
     elif is_progress_tracker_query(user_query):
-        current_user_content = (
-            f"{clinical_dossier}\n\n"
-            f"Pesan Pasien: \"{user_query}\"\n\n"
-            f"[Instruksi Respon Progress Tracker Harian & Mingguan]:\n"
-            f"- Pasien menanyakan evaluasi progres klinis, sisa kalori, kalori terbakar, atau health score ({user_query}).\n"
-            f"- Sapa pasien dengan hangat dan apresiatif: '{patient_name}'.\n"
-            f"- KUTIP DAN JELASKAN ANGKA RESMI DARI BAGIAN '=== DATA REAL-TIME DASHBOARD, MEAL PLAN & PROGRESS TRACKER PASIEN ===' DI DOSSIER:\n"
-            f"  • **Target Kalori Harian:** Sebutkan target kalori, asupan makanan yang sudah tercatat hari ini, dan sisa kalori yang tersedia.\n"
-            f"  • **Kalori Terbakar:** Sebutkan estimasi kalori yang terbakar dari aktivitas fisik / olahraga hari ini.\n"
-            f"  • **Makanan Terdata:** Sebutkan catatan makanan yang sudah dikonsumsi hari ini (atau 'Belum ada catatan makanan' jika masih kosong).\n"
-            f"  • **Ringkasan Mingguan:** Sebutkan konsistensi log (misal: 5/7 hari), kepatuhan meal plan (misal: 86%), durasi olahraga (misal: 120/150 menit), dan Health Score (misal: 82/100 - Kondisi Stabil & Baik).\n"
-            f"- Berikan apresiasi klinis positif yang memotivasi dan saran langkah praktis berikutnya untuk menjaga kestabilan glukosa darah.\n"
-            f"- DILARANG menyodorkan resep masakan panjang!"
-        )
+        if any(hs in (user_query or "").lower() for hs in ["health score", "skor kesehatan"]):
+            current_user_content = (
+                f"{clinical_dossier}\n\n"
+                f"Pesan Pasien: \"{user_query}\"\n\n"
+                f"[Instruksi Respon Health Score]:\n"
+                f"- Sapa '{patient_name}' dan JAWAB LANGSUNG angka **Health Score** resmi dari dossier di atas (misal: **82/100**) di kalimat pertama!\n"
+                f"- Berikan 3 langkah konkret & ringkas untuk menaikkannya menuju 95+ (konsistensi log harian 7/7, kepatuhan meal plan 3J, dan target olahraga 150 menit/minggu).\n"
+                f"- Tulis secara padat (maksimal 120 kata) agar tuntas dan tidak terpotong."
+            )
+        else:
+            current_user_content = (
+                f"{clinical_dossier}\n\n"
+                f"Pesan Pasien: \"{user_query}\"\n\n"
+                f"[Instruksi Respon Progress Tracker Harian & Mingguan]:\n"
+                f"- Pasien menanyakan evaluasi progres klinis, sisa kalori, kalori terbakar, atau health score ({user_query}).\n"
+                f"- Sapa pasien dengan hangat dan apresiatif: '{patient_name}'.\n"
+                f"- KUTIP DAN JELASKAN ANGKA RESMI DARI BAGIAN '=== DATA REAL-TIME DASHBOARD, MEAL PLAN & PROGRESS TRACKER PASIEN ===' DI DOSSIER:\n"
+                f"  • **Target Kalori Harian:** Sebutkan target kalori, asupan makanan yang sudah tercatat hari ini, dan sisa kalori yang tersedia.\n"
+                f"  • **Kalori Terbakar:** Sebutkan estimasi kalori yang terbakar dari aktivitas fisik / olahraga hari ini.\n"
+                f"  • **Makanan Terdata:** Sebutkan catatan makanan yang sudah dikonsumsi hari ini (atau 'Belum ada catatan makanan' jika masih kosong).\n"
+                f"  • **Ringkasan Mingguan:** Sebutkan konsistensi log (misal: 5/7 hari), kepatuhan meal plan (misal: 86%), durasi olahraga (misal: 120/150 menit), dan Health Score (misal: 82/100 - Kondisi Stabil & Baik).\n"
+                f"- Berikan apresiasi klinis positif yang memotivasi dan saran langkah praktis berikutnya untuk menjaga kestabilan glukosa darah.\n"
+                f"- DILARANG menyodorkan resep masakan panjang!"
+            )
     # 7. Jika ada bahan makanan spesifik atau rekomendasi menu / resep terdeteksi
     elif specific_food:
         ql = (user_query or "").lower().strip()
