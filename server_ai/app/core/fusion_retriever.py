@@ -347,7 +347,7 @@ class HybridGraphVectorFusion:
                 f"• Makanan yang Ditanyakan : {high_risk_sweet['nama']}",
                 f"• Bahaya Klinis Prediabetes: {high_risk_sweet['risiko']}",
                 f"• Wajib Modifikasi Aman   : {high_risk_sweet['solusi']}",
-                f"[INSTRUKSI MUTLAK DOKTER PREDI]: Pasien menanyakan hidangan ini. Sesuai panduan PERKENI 2021, DILARANG KERAS memberikan resep tradisional dengan kuah gula merah pekat atau gorengan minyak jelantah! Anda WAJIB menjelaskan risiko lonjakan glukosa darah (glycemic spike) secara lugas, lalu HANYA menyajikan resep MODIFIKASI SEHAT RAMAH PREDIABETES (kuah asam segar + pemanis alami stevia dan tahu kukus/air-fryer).",
+                f"[INSTRUKSI MUTLAK DOKTER PREDI]: Pasien menanyakan hidangan ini. Sesuai panduan PERKENI 2021, DILARANG KERAS memberikan resep tradisional dengan kuah gula merah pekat atau gorengan minyak jelantah! Jelaskan risiko glycemic spike secara singkat (maks 2 kalimat), lalu sajikan resep MODIFIKASI SEHAT RAMAH PREDIABETES secara RINGKAS (maks 4 bahan & 3 langkah pendek agar tuntas tidak terpotong).",
             ])
 
         # Injeksi Data Cache Database Progres (Stateful Query Cache Anti-Ledakan Context)

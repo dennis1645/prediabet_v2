@@ -765,6 +765,12 @@ class Neo4jClinicalGraphManager:
             "yogurt": ["yogurt polos rendah lemak", "yogurt polos", "yogurt"],
             "yoghurt": ["yogurt polos rendah lemak", "yogurt polos", "yogurt"],
             "durian": ["durian", "buah durian"],
+            "pisang ambon": ["pisang ambon", "pisang"],
+            "pisang": ["pisang ambon", "pisang kepok", "pisang"],
+            "semangka": ["semangka"],
+            "apel": ["apel", "apel malang"],
+            "pir": ["pir"],
+            "pepaya": ["pepaya"],
             "alpukat": ["alpukat"],
             "brokoli": ["brokoli", "brokoli rebus"],
             "kembang kol": ["kembang kol"],
@@ -1386,7 +1392,10 @@ class Neo4jClinicalGraphManager:
             return item_copy
 
         # 0. Cek apakah pengguna meminta perbandingan dua atau lebih bahan makanan / olahan
-        is_comparative = len(search_terms) >= 2 and any(w in q for w in ["beda", "perbedaan", "dibanding", "bandingkan", "vs", "versus", "antara", "mana yang lebih", "bagusan mana", "lebih bagus", "lebih baik", "lebih sehat", "mendingan", "ataukah", "atau"])
+        is_comparative = len(search_terms) >= 2 and (
+            any(w in q for w in ["beda", "perbedaan", "dibanding", "bandingkan", "vs", "versus", "antara", "mana yang lebih", "bagusan mana", "lebih bagus", "lebih baik", "lebih sehat", "mendingan", "ataukah", "atau"])
+            or (any(w in q for w in [" sama ", " dan ", " sm "]) and not any(r in q for r in ["resep", "cara masak", "cara buat", "masak"]))
+        )
         if is_comparative:
             neo4j_logger.info("Permintaan perbandingan nutrisi terdeteksi untuk terms: %s", search_terms)
             foods = self._load_local_dataset()

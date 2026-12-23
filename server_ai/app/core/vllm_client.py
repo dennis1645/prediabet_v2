@@ -105,7 +105,7 @@ class VLLMInferenceClient:
             }
             est_in = _est_tokens(fitted_messages)
 
-        safe_max_tokens = min(max(max_tokens, 1280), max(1150, max_ctx - est_in - 120))
+        safe_max_tokens = min(max(max_tokens, 1350), max(1250, max_ctx - est_in - 120))
         payload = {
             "model": target_model,
             "messages": fitted_messages,
