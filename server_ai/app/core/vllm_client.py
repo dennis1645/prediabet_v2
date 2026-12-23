@@ -97,11 +97,11 @@ class VLLMInferenceClient:
             fitted_messages.pop(1)  # Hapus giliran chat_history tertua
 
         est_in = _est_tokens(fitted_messages)
-        if est_in > (max_ctx - 950) and len(fitted_messages[-1].get("content", "")) > 4500:
+        if est_in > (max_ctx - 1050) and len(fitted_messages[-1].get("content", "")) > 2400:
             last_txt = fitted_messages[-1]["content"]
             fitted_messages[-1] = {
                 **fitted_messages[-1],
-                "content": last_txt[:2200] + "\n...[dipadatkan]...\n" + last_txt[-1600:]
+                "content": last_txt[:1000] + "\n...[dipadatkan]...\n" + last_txt[-1300:]
             }
             est_in = _est_tokens(fitted_messages)
 
@@ -126,7 +126,7 @@ class VLLMInferenceClient:
                         fitted_messages[0],
                         {**fitted_messages[-1], "content": last_c[-1800:] if len(last_c) > 1800 else last_c},
                     ]
-                    compact_payload = {**payload, "messages": compact_msgs, "max_tokens": 512}
+                    compact_payload = {**payload, "messages": compact_msgs, "max_tokens": 768}
                     res = await client.post(url, headers=headers, json=compact_payload)
 
                 if res.status_code == 200:
