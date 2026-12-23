@@ -168,8 +168,11 @@ class HybridGraphVectorFusion:
             "pengen makan", "ingin makan", "makan siang", "makan malam", "sarapan",
             "seger", "segar", "berkuah", "kuah bening", "dikukus", "kukus", "rebus", "direbus"
         ])
-        if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or offered_dish or (specific_food and not explicit_recipe_or_suggestion):
+        is_lifestyle_activity_q = any(k in ql for k in ["ngapain", "aktivitas", "ngantuk", "mengantuk", "olahraga", "jalan kaki", "tidur"])
+        if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or offered_dish or is_lifestyle_activity_q or (specific_food and not explicit_recipe_or_suggestion):
             user_wants_recipe = False
+        if is_lifestyle_activity_q:
+            specific_food = None
 
         # JIKA PENGGUNA MENCERITAKAN KONSUMSI MAKANAN (STORY FOODS) ATAU LAPORAN SUDAH MAKAN BERLEBIHAN:
         # SUPPRESS specific_food mentah agar tidak menimpa menu konsumsi nyata atau memunculkan kartu "Rekomendasi Hidangan"

@@ -928,7 +928,7 @@ def build_vllm_messages(
                 f"  🛒 **Bahan Utama & Bumbu:**\n"
                 f"  (Buat daftar poin rapi berisi 4-6 bahan terpenting. WAJIB sertakan satuan masak/gram yang jelas pada setiap angka seperti **100g**, **50g**, **2 siung**, **1 sdm** — DILARANG menulis angka kalori mentah tanpa satuan seperti '239.0 Daging Ayam')\n\n"
                 f"  👩‍🍳 **Cara Memasak Praktis:**\n"
-                f"  (Gunakan maksimal 3 langkah bernomor 1, 2, 3 yang singkat, padat, dan tuntas sampai selesai; sorot teknik sehat: **Rebus**, **Kukus**, **Tumis air**)\n\n"
+                f"  (Tulis TEPAT 2-3 langkah singkat maksimal 15 kata per langkah agar tuntas dan tidak terpotong; sorot teknik sehat: **Rebus**, **Kukus**, **Tumis air**)\n\n"
                 f"  💡 **Catatan Nutrisi Sahabat Predi:**\n"
                 f"  **{rag_tips}**\n\n"
                 f"- Pastikan 100% bebas dari pantangan alergi: {allergen_str}."
