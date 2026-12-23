@@ -288,6 +288,7 @@ class ClinicalAllergenGuardrail:
             ql_nonfood,
         )
         ql_nonfood = re.sub(r"\b(?:di|dalam|pakai|pake|dari)\s+(?:piring|gelas|mangkok|mangkuk|botol|kaleng)\b", " ", ql_nonfood)
+        ql_nonfood = re.sub(r"\b(?:saus|saos|kecap|sambal|minuman|teh|kopi|susu|air|ikan|buah|jus|sirup)\s+(?:[a-z]+\s+)?(?:botol|kaleng|gelas|mangkok|piring)\b", " ", ql_nonfood)
         for non_food_pat in NON_FOOD_ENTITIES:
             match = re.search(non_food_pat, ql_nonfood, re.IGNORECASE)
             if match:
@@ -297,7 +298,7 @@ class ClinicalAllergenGuardrail:
                         f"'{entity}' adalah benda mati/komponen non-pangan yang tidak memiliki nilai gizi, tidak dapat dicerna tubuh, "
                         f"dan berbahaya bila tertelan. Sebagai asisten edukasi nutrisi (bukan dokter pemeriksa), saya hanya dapat membahas bahan makanan/minuman yang layak konsumsi."
                     )
-                if not any(k in ql for k in ["gula darah", "diabetes", "makan sehat", "nutrisi"]):
+                if not has_health and not any(k in ql for k in ["gula darah", "diabetes", "hipertensi", "darah tinggi", "makan sehat", "nutrisi", "gula", "garam", "kalori"]):
                     return True, f"Topik mengenai '{entity}' berada di luar lingkup asisten edukasi nutrisi PrediaBeat."
         
         return False, None
