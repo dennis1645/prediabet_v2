@@ -169,7 +169,8 @@ class HybridGraphVectorFusion:
             "seger", "segar", "berkuah", "kuah bening", "dikukus", "kukus", "rebus", "direbus"
         ])
         is_lifestyle_activity_q = any(k in ql for k in ["ngapain", "aktivitas", "ngantuk", "mengantuk", "olahraga", "jalan kaki", "tidur"])
-        if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or offered_dish or is_lifestyle_activity_q or (specific_food and not explicit_recipe_or_suggestion):
+        is_comparison_q = any(k in ql for k in [" vs ", "versus", "bedanya", "perbedaan", "bandingkan", "bagusan mana"])
+        if is_dietary_safety_inquiry or is_clarification_or_correction(user_query) or offered_dish or is_lifestyle_activity_q or is_comparison_q or (specific_food and not explicit_recipe_or_suggestion):
             user_wants_recipe = False
         if is_lifestyle_activity_q:
             specific_food = None
@@ -184,6 +185,8 @@ class HybridGraphVectorFusion:
         ])
         if ((story_foods and story_foods.get("items")) or is_past_intake_report) and not user_asks_nutrient_only and not is_dietary_safety_inquiry and not any(k in ql for k in ["makro", "kalori", "nilai gizi", "kandungan gizi"]):
             specific_food = None
+            if is_past_intake_report:
+                user_wants_recipe = False
 
         # JIKA PENGGUNA MENANYAKAN MEAL PLAN, PROGRESS TRACKER, MENU DIET SEHARIAN, ATAU KEAMANAN MAKANAN MENTAH:
         # SUPPRESS specific_food agar tidak terdistraksi oleh resep acak atau kartu log bahan mentah
