@@ -934,6 +934,17 @@ def build_vllm_messages(
                 f"- SESUAI TARGET KALORI PASIEN: Target harian pasien adalah **{daily_cal} kkal/hari** (Sarapan ~{round(daily_cal * 0.22)} kkal, Makan Siang ~{round(daily_cal * 0.35)} kkal, Makan Malam ~{round(daily_cal * 0.27)} kkal). Pastikan takaran porsi yang disarankan sesuai dengan kebutuhan kalori ini.\n"
             )
 
+            try:
+                gi_num = float(specific_food.get("gi") if specific_food.get("gi") is not None else 45)
+            except (ValueError, TypeError):
+                gi_num = 45
+            if gi_num < 55 and "gi sedang" not in str(clinical_tips).lower():
+                gi_label_txt = "**GI Rendah** *(aman untuk respon insulin)*"
+            elif gi_num < 70:
+                gi_label_txt = "**GI Sedang** *(perhatikan porsi & pendamping serat)*"
+            else:
+                gi_label_txt = "**GI Tinggi** *(batasi porsi secara ketat)*"
+
             current_user_content = (
                 f"Pesan Pasien: \"{user_query}\"\n\n"
                 f"[Rekomendasi Menu Ramah 3J]:\n"
@@ -948,7 +959,7 @@ def build_vllm_messages(
                 f"  🍲 **{food_title}**\n"
                 f"  • **Estimasi Kalori:** ~**{cal_val} kkal**\n"
                 f"  • **Makronutrisi:** Protein **{prot_val}g** • Karbo **{carb_val}g** • Lemak **{fat_val}g**\n"
-                f"  • **Indeks Glikemik:** **GI Rendah** *(aman untuk respon insulin)*\n"
+                f"  • **Indeks Glikemik:** {gi_label_txt}\n"
                 f"  • **Keunggulan Klinis:** **{clinical_tips}**\n\n"
                 f"- Di akhir respon, tanyakan secara singkat apakah {salutation} ingin dibuatkan langkah resepnya.\n"
                 f"- DILARANG KERAS menyalin teks instruksi prompt atau menyodorkan daftar bumbu panjang jika pasien belum meminta resep!"

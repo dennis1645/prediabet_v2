@@ -381,10 +381,12 @@ async def chat_endpoint(request: ChatRequest):
                 else:
                     gi_line = "Opsional / Tidak tersedia"
                 is_drink = specific_food.get("kategori") == "Minuman" or bool(re.search(r"\b(yogurt|yoghurt|susu|kopi|teh|jus|air|smoothie|soda|sirup)\b", f_name.lower()))
-                prep_label = "Saran Penyajian" if is_drink else "Cara Olah Sehat"
                 prep_val = specific_food.get("cara_olah") or ("Siap Minum (Sajikan dingin / suhu ruang tanpa tambahan gula)" if is_drink else "Kukus/Rebus tanpa minyak jelantah")
                 if is_drink and "kukus" in prep_val.lower():
                     prep_val = "Siap Minum (Sajikan dingin / suhu ruang tanpa tambahan gula)"
+                is_fried = "goreng" in prep_val.lower() and not is_drink
+                prep_icon = "⚠️" if is_fried else "💡"
+                prep_label = "Saran Penyajian" if is_drink else ("Catatan Cara Olah" if is_fried else "Cara Olah Sehat")
                 nutri_msg = (
                     f"Halo {display_name}! Berikut data nutrisi resmi dari dataset PrediaBeat untuk **{p_label}**:\n\n"
                     f"• **1. Makronutrisi:** Energi **{kal_val} kkal** | "
@@ -393,7 +395,7 @@ async def chat_endpoint(request: ChatRequest):
                     f"Lemak **{lemak_val}g**\n"
                     f"• **2. Kadar Gula:** **{gula_val}g**\n"
                     f"• **3. Indeks Glikemik (Opsional):** {gi_line}\n\n"
-                    f"💡 **{prep_label}:** {prep_val}."
+                    f"{prep_icon} **{prep_label}:** {prep_val}."
                 )
                 return ChatResponse(
                     success=True,

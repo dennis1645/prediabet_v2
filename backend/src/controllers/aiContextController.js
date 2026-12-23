@@ -964,7 +964,7 @@ export async function forwardChatToAI(req, res) {
             const tokens = itNameLower.split(/\s+/).filter(w => w.length > 3);
             const isItemMentioned = itNameLower.includes(lowerMessage) || 
               (tokens.length >= 2 && lowerMessage.includes(tokens[0] + " " + tokens[1])) ||
-              (tokens.length >= 1 && tokens.some(tok => lowerMessage.includes(tok) && !["ayam", "ikan", "nasi", "tahu", "telur"].includes(tok)));
+              (tokens.length >= 1 && tokens.some(tok => lowerMessage.includes(tok) && !["ayam", "ikan", "nasi", "tahu", "telur", "manis", "gurih", "pedas", "asin", "kuah", "berkuah", "goreng", "rebus", "kukus", "bakar", "panggang", "sayur", "buah", "sehat", "enak", "yang"].includes(tok)));
             if (isItemMentioned) {
               matchedSlotIdx = s;
               matchedItemIdx = it;
@@ -1088,25 +1088,15 @@ export async function forwardChatToAI(req, res) {
               lemak: Math.round(m.lemak || 3),
               gambar: "/food-images/bubur-oatmeal.jpg",
             };
-          } else {
-            // Gunakan nama makanan yang diminta user secara literal agar tidak diganti menu acak
-            const titleCaseName = replacementFoodCandidate.replace(/\b\w/g, (c) => c.toUpperCase());
-            replacementItem = {
-              nama: titleCaseName,
-              kalori: 180,
-              porsi: "1 porsi sedang",
-              gi: "Rendah (< 55)",
-              kategori: "Menu Sehat",
-              karbo: 25,
-              protein: 8,
-              lemak: 4,
-              gambar: "/food-images/bubur-oatmeal.jpg",
-            };
           }
         }
       }
 
-      if (!replacementItem) {
+      // Jika user menyebut kriteria/deskripsi (misal "yang gurih berkuah") dan tidak ditemukan di pool maupun DB makanan,
+      // jangan menimpa Dashboard Meal Plan dengan item fiktif — serahkan ke Server AI untuk rekomendasi percakapan!
+      if (!replacementItem && replacementFoodCandidate) {
+        replacementItem = null;
+      } else if (!replacementItem) {
         const poolForSlot = (DEFAULT_MEAL_POOL[slotPoolKey] || DEFAULT_MEAL_POOL.sarapan).filter((p) => !containsAllergen(p.nama, allergies));
         const currentNames = slotItems.map(it => it.nama.toLowerCase());
         const availablePool = poolForSlot.filter(p => !currentNames.some(cn => cn.includes(p.nama.toLowerCase()) || p.nama.toLowerCase().includes(cn)));
@@ -1117,48 +1107,50 @@ export async function forwardChatToAI(req, res) {
         }
       }
 
-      let itemReplaceIdx = matchedItemIdx;
-      if (itemReplaceIdx === -1 || itemReplaceIdx >= slotItems.length) {
-        itemReplaceIdx = 0;
+      if (replacementItem) {
+        let itemReplaceIdx = matchedItemIdx;
+        if (itemReplaceIdx === -1 || itemReplaceIdx >= slotItems.length) {
+          itemReplaceIdx = 0;
+        }
+
+        targetSlot.items[itemReplaceIdx] = { ...replacementItem };
+        targetSlot.total_kalori_slot = targetSlot.items.reduce((sum, it) => sum + (it.kalori || 0), 0);
+
+        db.prepare("UPDATE profiles SET analysis_result = ?, updated_at = ? WHERE user_id = ?").run(
+          JSON.stringify(analysis),
+          now,
+          userId
+        );
+
+        const itemsListFormatted = targetSlot.items.map(it => `• **${it.nama}** (~${it.kalori} kkal, ${it.porsi || '1 porsi'})`).join("\n");
+
+        const menuChangeResponse =
+          `Siap ${displayName}! Sahabat Predi sudah memperbarui menu **${targetSlot.waktu}** Anda langsung di Dashboard! 🍽️✨\n\n` +
+          `🔄 **Detail Perubahan Menu:**\n` +
+          `• **Menu Baru:** **${replacementItem.nama}** (~${replacementItem.kalori} kkal, ${replacementItem.porsi || '1 porsi'})\n` +
+          `• **Estimasi Makronutrisi:** Karbohidrat ~${replacementItem.karbo || 20}g • Protein ~${replacementItem.protein || 15}g • Lemak ~${replacementItem.lemak || 5}g\n` +
+          `• **Indeks Glikemik:** **${replacementItem.gi || "Rendah (< 55)"}** *(aman menstabilkan kurva glukosa)*\n\n` +
+          `📋 **Daftar Menu ${targetSlot.waktu} Terbaru:**\n` +
+          `${itemsListFormatted}\n` +
+          `*(Total Energi ${targetSlot.waktu}: ~**${targetSlot.total_kalori_slot} kkal**)*\n\n` +
+          `Data di Dashboard harian Anda telah otomatis tersinkronisasi secara realtime. Selamat menikmati makanan sehat dan beri tahu Sahabat Predi jika ada yang ingin disesuaikan lagi ya! 😊`;
+
+        db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
+          userId, sessionId, "user", sanitizedMessage, now
+        );
+        db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, metadata, created_at) VALUES (?, ?, ?, ?, ?, ?)").run(
+          userId, sessionId, "assistant", menuChangeResponse, JSON.stringify({ guardrail: "Menu Meal Plan Berhasil Diperbarui", meal_plan: analysis.meal_plan }), now
+        );
+
+        return res.json({
+          success: true,
+          session_id: sessionId,
+          response: menuChangeResponse,
+          meal_plan: analysis.meal_plan,
+          guardrail: { zero_allergen_verified: true, safety_message: "Menu Berhasil Diperbarui di Dashboard" },
+          telemetry: { latency_ms: 10, vllm_connected: false },
+        });
       }
-
-      targetSlot.items[itemReplaceIdx] = { ...replacementItem };
-      targetSlot.total_kalori_slot = targetSlot.items.reduce((sum, it) => sum + (it.kalori || 0), 0);
-
-      db.prepare("UPDATE profiles SET analysis_result = ?, updated_at = ? WHERE user_id = ?").run(
-        JSON.stringify(analysis),
-        now,
-        userId
-      );
-
-      const itemsListFormatted = targetSlot.items.map(it => `• **${it.nama}** (~${it.kalori} kkal, ${it.porsi || '1 porsi'})`).join("\n");
-
-      const menuChangeResponse =
-        `Siap ${displayName}! Sahabat Predi sudah memperbarui menu **${targetSlot.waktu}** Anda langsung di Dashboard! 🍽️✨\n\n` +
-        `🔄 **Detail Perubahan Menu:**\n` +
-        `• **Menu Baru:** **${replacementItem.nama}** (~${replacementItem.kalori} kkal, ${replacementItem.porsi || '1 porsi'})\n` +
-        `• **Estimasi Makronutrisi:** Karbohidrat ~${replacementItem.karbo || 20}g • Protein ~${replacementItem.protein || 15}g • Lemak ~${replacementItem.lemak || 5}g\n` +
-        `• **Indeks Glikemik:** **${replacementItem.gi || "Rendah (< 55)"}** *(aman menstabilkan kurva glukosa)*\n\n` +
-        `📋 **Daftar Menu ${targetSlot.waktu} Terbaru:**\n` +
-        `${itemsListFormatted}\n` +
-        `*(Total Energi ${targetSlot.waktu}: ~**${targetSlot.total_kalori_slot} kkal**)*\n\n` +
-        `Data di Dashboard harian Anda telah otomatis tersinkronisasi secara realtime. Selamat menikmati makanan sehat dan beri tahu Sahabat Predi jika ada yang ingin disesuaikan lagi ya! 😊`;
-
-      db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, created_at) VALUES (?, ?, ?, ?, ?)").run(
-        userId, sessionId, "user", sanitizedMessage, now
-      );
-      db.prepare("INSERT INTO chat_logs (user_id, session_id, role, content, metadata, created_at) VALUES (?, ?, ?, ?, ?, ?)").run(
-        userId, sessionId, "assistant", menuChangeResponse, JSON.stringify({ guardrail: "Menu Meal Plan Berhasil Diperbarui", meal_plan: analysis.meal_plan }), now
-      );
-
-      return res.json({
-        success: true,
-        session_id: sessionId,
-        response: menuChangeResponse,
-        meal_plan: analysis.meal_plan,
-        guardrail: { zero_allergen_verified: true, safety_message: "Menu Berhasil Diperbarui di Dashboard" },
-        telemetry: { latency_ms: 10, vllm_connected: false },
-      });
     }
 
     // 4. Pre-filter Guardrail Anti-Jailbreak & Bypass (Rule-Based & Regex)
