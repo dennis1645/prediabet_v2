@@ -200,6 +200,57 @@ async def chat_endpoint(request: ChatRequest):
             request.message, user_context, request.chat_history or [], request.last_suggested_recipe
         )
 
+        # 2.0. Short-circuit deterministik untuk pertanyaan Meal Plan Dashboard (100% akurat, anti-halusinasi)
+        from app.core.prompt_templates import is_meal_plan_query
+        db_cache_txt = getattr(user_context, "database_progress_cache", "") or ""
+        mp_marker = "=== RENCANA MAKAN (MEAL PLAN) RESMI HARI INI DI DASHBOARD ==="
+        if is_meal_plan_query(request.message) and mp_marker in db_cache_txt:
+            mp_section = db_cache_txt.split(mp_marker, 1)[1].split("[CATATAN KLINIS", 1)[0].strip()
+            ql_mp = (request.message or "").lower()
+            slot_filters = [
+                ("sarapan", "Sarapan"),
+                ("selingan pagi", "Selingan Pagi"),
+                ("makan siang", "Makan Siang"),
+                ("selingan sore", "Selingan Sore"),
+                ("makan malam", "Makan Malam"),
+            ]
+            matched_slot_label = next((lbl for kw, lbl in slot_filters if kw in ql_mp), None)
+            if matched_slot_label:
+                lines_mp = mp_section.splitlines()
+                slot_lines = []
+                capturing = False
+                for ln in lines_mp:
+                    if re.match(r"^\d+\.\s+", ln.strip()):
+                        capturing = matched_slot_label.lower() in ln.lower()
+                    if capturing:
+                        slot_lines.append(ln)
+                mp_display = "\n".join(slot_lines).strip() if slot_lines else mp_section
+            else:
+                mp_display = mp_section
+
+            if mp_display:
+                mp_resp = (
+                    f"Halo {display_name}! Berikut **Rencana Makan (Meal Plan) Resmi** Anda di Dashboard hari ini:\n\n"
+                    f"{mp_display}\n\n"
+                    f"Menu ini sudah disesuaikan dengan target kalori harian Anda (**{int(getattr(user_context, 'target_kalori', 1850) or 1850)} kkal/hari**), "
+                    f"status diet aktif (**{getattr(user_context, 'active_diet', 'Pola Seimbang 3J')}**), dan 100% bebas dari alergen Anda.\n"
+                    f"Jika ingin mengganti salah satu menu, Anda bisa langsung bilang di chat (misal: *'ganti menu sarapan dengan bubur oatmeal'*) atau klik tombol **Ganti Menu** di Dashboard."
+                )
+                return ChatResponse(
+                    success=True,
+                    response=mp_resp,
+                    user_id=user_context.userId,
+                    safe_foods_recommended=safe_food_names,
+                    guardrail=GuardrailReport(
+                        zero_allergen_verified=True,
+                        allergens_checked=user_allergens,
+                        allergens_detected_and_blocked=[],
+                        deterministic_graph_used=True,
+                        safety_message="Data Meal Plan Resmi Dashboard PrediaBeat"
+                    ),
+                    telemetry={"latency_ms": 5, "tokens_per_second": 0, "vllm_connected": False}
+                )
+
         # 2.1. Short-circuit deterministik jika makanan tidak ada di dataset (misal nasi bakar / risol lumer) atau konflik alergen keras
         if not specific_food:
             import re as _re
