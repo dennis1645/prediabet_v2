@@ -88,7 +88,7 @@ class VLLMInferenceClient:
         }
 
         def _est_tokens(msgs: List[Dict[str, str]]) -> int:
-            return sum(max(8, int(len(m.get("content", "")) / 2.6) + 8) for m in msgs)
+            return sum(max(8, int(len(m.get("content", "")) / 3.4) + 8) for m in msgs)
 
         # Jaga agar input_tokens + max_tokens selalu muat dalam context window vLLM (3584 untuk Gemma 4 12B di 16GB VRAM)
         max_ctx = getattr(settings, "VLLM_MAX_MODEL_LEN", 3584)

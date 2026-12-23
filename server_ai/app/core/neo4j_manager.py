@@ -890,7 +890,7 @@ class Neo4jClinicalGraphManager:
         # 1. PRIORITAS UTAMA: Cari kecocokan frasa makanan langsung di query pasien saat ini!
         # Deteksi negasi/koreksi pasien: contoh 'itu mah nasi putih bukan nasi padang' -> abaikan 'nasi putih'
         negated_terms = set()
-        for neg_match in re.finditer(r"(?:bukan|jangan|bukanlah|itu mah|itu kan)\s+([a-zA-Z\s]{2,25}?)(?=\s+(?:tapi|melainkan|tetapi)|[,.;!?]|$)", q, re.IGNORECASE):
+        for neg_match in re.finditer(r"(?:bukan|jangan|jgn|jg|tanpa|gak|ga|nggak|ngga|tidak|tdk|hindari|bukanlah|itu mah|itu kan)\s+([a-zA-Z\s]{2,30}?)(?=\s+(?:tapi|melainkan|tetapi|sm|sama|dan)|[,.;!?]|$)", q, re.IGNORECASE):
             neg_chunk = neg_match.group(1).strip()
             for ak in COMMON_FOOD_ALIASES.keys():
                 if ak in neg_chunk:

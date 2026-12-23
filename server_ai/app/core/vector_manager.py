@@ -428,12 +428,19 @@ class ClinicalVectorStoreManager:
             if r.get("safe_for_prediabetes", True):
                 score += 5
 
-            # Filter & Penalti Komorbiditas Khusus
+            # Filter & Penalti Komorbiditas & Kesesuaian Gaya Masakan
+            if any(bad in title_lower for bad in ["kentucky", "kfc", "mcd", "pizza", "burger", "sosis", "nugget", "mentah"]):
+                score -= 60
+            if any(fresh_kw in full_query for fresh_kw in ["seger", "segar", "berkuah", "kuah", "bening"]):
+                if any(good in r_text for good in ["bening", "sop", "sup", "soto", "kuah", "sayur", "asam", "tomat", "timun"]):
+                    score += 20
+                if "goreng" in title_lower:
+                    score -= 30
             if is_gout:
                 if any(p in r_text for p in ["bayam", "kangkung", "emping", "melinjo", "singkong", "jeroan", "hati", "ampela"]):
                     score -= 40
             if is_hypertension:
-                if r.get("natrium_mg", 0) > 350:
+                if r.get("natrium_mg", 0) > 350 or "goreng" in title_lower:
                     score -= 25
 
             # Bonus besar jika pasien menyebutkan bahan majemuk (misal 'ayam dan tahu', 'ikan dan kemangi')
