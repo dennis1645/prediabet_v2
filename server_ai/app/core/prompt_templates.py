@@ -785,8 +785,13 @@ def build_vllm_messages(
         )
     # 6.1. Jika pertanyaan seputar Rencana Makan (Meal Plan) Harian di Dashboard
     elif is_meal_plan_query(user_query):
+        mp_marker = "=== RENCANA MAKAN (MEAL PLAN) RESMI HARI INI DI DASHBOARD ==="
+        if mp_marker in clinical_dossier:
+            mp_only = mp_marker + clinical_dossier.split(mp_marker, 1)[1].split("===", 1)[0]
+        else:
+            mp_only = clinical_dossier
         current_user_content = (
-            f"{clinical_dossier}\n\n"
+            f"{mp_only.strip()}\n\n"
             f"Pesan Pasien: \"{user_query}\"\n\n"
             f"[Instruksi Respon Rencana Makan (Meal Plan) Harian]:\n"
             f"- Pasien menanyakan rencana makan / meal plan resminya hari ini ({user_query}).\n"
