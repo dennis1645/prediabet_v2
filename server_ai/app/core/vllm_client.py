@@ -105,7 +105,7 @@ class VLLMInferenceClient:
             }
             est_in = _est_tokens(fitted_messages)
 
-        safe_max_tokens = min(max(max_tokens, 1280), max(896, max_ctx - est_in - 120))
+        safe_max_tokens = min(max(max_tokens, 1280), max(1150, max_ctx - est_in - 120))
         payload = {
             "model": target_model,
             "messages": fitted_messages,
@@ -126,7 +126,7 @@ class VLLMInferenceClient:
                         fitted_messages[0],
                         {**fitted_messages[-1], "content": last_c[-1800:] if len(last_c) > 1800 else last_c},
                     ]
-                    compact_payload = {**payload, "messages": compact_msgs, "max_tokens": 768}
+                    compact_payload = {**payload, "messages": compact_msgs, "max_tokens": 900}
                     res = await client.post(url, headers=headers, json=compact_payload)
 
                 if res.status_code == 200:

@@ -176,7 +176,12 @@ class HybridGraphVectorFusion:
 
         # JIKA PENGGUNA MENCERITAKAN KONSUMSI MAKANAN (STORY FOODS) ATAU LAPORAN SUDAH MAKAN BERLEBIHAN:
         # SUPPRESS specific_food mentah agar tidak menimpa menu konsumsi nyata atau memunculkan kartu "Rekomendasi Hidangan"
-        is_past_intake_report = any(k in ql for k in ["abis makan", "habis makan", "baru makan", "barusan makan", "tadi makan", "tadi pagi gw makan", "tadi siang gw makan"])
+        is_past_intake_report = any(k in ql for k in [
+            "abis makan", "habis makan", "baru makan", "barusan makan", "tadi makan",
+            "tadi pagi gw makan", "tadi siang gw makan", "udah makan", "sudah makan",
+            "udah sarapan", "sudah sarapan", "udah makan siang", "sudah makan siang",
+            "udah makan malam", "sudah makan malam"
+        ])
         if ((story_foods and story_foods.get("items")) or is_past_intake_report) and not user_asks_nutrient_only and not is_dietary_safety_inquiry and not any(k in ql for k in ["makro", "kalori", "nilai gizi", "kandungan gizi"]):
             specific_food = None
 
