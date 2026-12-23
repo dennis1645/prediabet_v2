@@ -97,11 +97,11 @@ class VLLMInferenceClient:
             fitted_messages.pop(1)  # Hapus giliran chat_history tertua
 
         est_in = _est_tokens(fitted_messages)
-        if est_in > (max_ctx - 1400) and len(fitted_messages[-1].get("content", "")) > 2000:
+        if est_in > (max_ctx - 950) and len(fitted_messages[-1].get("content", "")) > 4500:
             last_txt = fitted_messages[-1]["content"]
             fitted_messages[-1] = {
                 **fitted_messages[-1],
-                "content": last_txt[:750] + "\n...[dipadatkan]...\n" + last_txt[-1150:]
+                "content": last_txt[:2200] + "\n...[dipadatkan]...\n" + last_txt[-1600:]
             }
             est_in = _est_tokens(fitted_messages)
 

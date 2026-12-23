@@ -208,7 +208,10 @@ async def chat_endpoint(request: ChatRequest):
                 "berapa kalori", "berapa makro", "kalori dari", "makro dari",
                 "nilai gizi", "kandungan gizi", "nutrisi dari"
             ])
-            not_personal_metric = not any(k in ql_nf for k in ["harian", "target", "sisa kalori", "terbakar", "hari ini", "berat badan", "tinggi"])
+            not_personal_metric = not any(k in ql_nf for k in [
+                "harian", "target", "sisa kalori", "terbakar", "kebakar", "hari ini", "berat badan", "tinggi",
+                "olahraga", "jalan kaki", "lari", "jogging", "bersepeda", "sepeda", "renang", "senam", "menit"
+            ])
             if asks_food_nutrition and not_personal_metric:
                 m_food = _re.search(r"(?:kalori|makro|gizi|nutrisi)\s+(?:dari\s+)?([a-zA-Z0-9\s\-]{3,40})", ql_nf)
                 missing_guess = (m_food.group(1).strip(" ?!.,") if m_food else "makanan tersebut").title()

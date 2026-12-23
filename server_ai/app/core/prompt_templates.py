@@ -932,7 +932,13 @@ def build_vllm_messages(
             prot_val = specific_food.get('protein', 15)
             carb_val = specific_food.get('karbohidrat', 10)
             fat_val = specific_food.get('lemak', 4)
-            clinical_tips = re.sub(r"\.{2,}", ".", str(specific_food.get('alasan_klinis') or "Kaya serat dan protein seimbang, menjaga kurva glukosa tetap stabil.")).strip()
+            is_packaged_drink = any(k in food_title.lower() for k in ["pocari", "isotonik", "soda", "sirup", "kopi", "teh", "susu", "yogurt", "yoghurt", "jus", "minuman"])
+            default_clinical_tip = (
+                "Minuman cair cepat serap (rendah serat/protein); konsumsi seperlunya dan perhatikan kandungan gula cair."
+                if is_packaged_drink else
+                "Kaya serat dan protein seimbang, menjaga kurva glukosa tetap stabil."
+            )
+            clinical_tips = re.sub(r"\.{2,}", ".", str(specific_food.get('alasan_klinis') or default_clinical_tip)).strip()
             daily_cal = int(getattr(user_context, 'target_kalori', 1850) or 1850)
             is_snack_query = any(k in ql for k in ["selingan", "cemilan", "camilan", "ngemil", "snack", "kudapan"])
             slot_budget_note = (
@@ -947,12 +953,21 @@ def build_vllm_messages(
                 gi_num = float(specific_food.get("gi") if specific_food.get("gi") is not None else 45)
             except (ValueError, TypeError):
                 gi_num = 45
-            if gi_num < 55 and "gi sedang" not in str(clinical_tips).lower():
+            if is_packaged_drink and (float(prot_val or 0) == 0 or any(k in food_title.lower() for k in ["pocari", "isotonik", "soda", "sirup"])):
+                gi_label_txt = "**GI Sedang–Tinggi** *(mengandung gula cair cepat serap)*"
+            elif gi_num < 55 and "gi sedang" not in str(clinical_tips).lower():
                 gi_label_txt = "**GI Rendah** *(aman untuk respon insulin)*"
             elif gi_num < 70:
                 gi_label_txt = "**GI Sedang** *(perhatikan porsi & pendamping serat)*"
             else:
                 gi_label_txt = "**GI Tinggi** *(batasi porsi secara ketat)*"
+
+            card_icon = "🥤" if is_packaged_drink else "🍲"
+            closing_prompt = (
+                f"- Di akhir respon, tanyakan apakah {salutation} ingin dibantu cek alternatif minuman yang lebih rendah gula (seperti air putih atau infused water)."
+                if is_packaged_drink else
+                f"- Di akhir respon, tanyakan secara singkat apakah {salutation} ingin dibuatkan langkah resepnya."
+            )
 
             current_user_content = (
                 f"Pesan Pasien: \"{user_query}\"\n\n"
@@ -964,13 +979,13 @@ def build_vllm_messages(
                 f"{slot_budget_note}\n"
                 f"[Instruksi Respon Saran Menu Cantik]: \n"
                 f"- Pasien meminta ide/saran menu hidangan ({user_query}). Sajikan secara elegan dan terstruktur per-list:\n\n"
-                f"  Halo {patient_name}! Berikut rekomendasi hidangan lezat dan ramah respon insulin Anda hari ini:\n\n"
-                f"  🍲 **{food_title}**\n"
+                f"  Halo {patient_name}! Berikut informasi hidangan/minuman yang relevan untuk Anda hari ini:\n\n"
+                f"  {card_icon} **{food_title}**\n"
                 f"  • **Estimasi Kalori:** ~**{cal_val} kkal**\n"
                 f"  • **Makronutrisi:** Protein **{prot_val}g** • Karbo **{carb_val}g** • Lemak **{fat_val}g**\n"
                 f"  • **Indeks Glikemik:** {gi_label_txt}\n"
-                f"  • **Keunggulan Klinis:** **{clinical_tips}**\n\n"
-                f"- Di akhir respon, tanyakan secara singkat apakah {salutation} ingin dibuatkan langkah resepnya.\n"
+                f"  • **Catatan Klinis:** **{clinical_tips}**\n\n"
+                f"{closing_prompt}\n"
                 f"- DILARANG KERAS menyalin teks instruksi prompt atau menyodorkan daftar bumbu panjang jika pasien belum meminta resep!"
             )
         else:
