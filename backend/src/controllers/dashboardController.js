@@ -1,6 +1,6 @@
 import db from "../database/connection.js";
 import { generateDailyMealPlan, containsAllergen, extractAllergies, MEAL_FREQUENCY_OPTIONS, resolveMealFrequencyConfig } from "../clinical/mealPlanEngine.js";
-import { hitungKesesuaianDiet, hitungTDEE, hitungTargetKaloriMakro } from "../clinical/assessment.js";
+import { hitungKesesuaianDiet, hitungTDEE, hitungTargetKaloriMakro, hitungBBI } from "../clinical/assessment.js";
 
 export function getDashboard(req, res) {
   try {
@@ -20,6 +20,13 @@ export function getDashboard(req, res) {
     // Sinkronkan TDEE/BMR/Target Kalori apabila profil aktivitas atau rumus klinis diperbarui
     let needsAnalysisSync = false;
     const { bmr: freshBmr, tdee: freshTdee } = hitungTDEE(profile);
+    const { bbi: freshBbi, selisih_bbi: freshSelisihBbi } = hitungBBI(
+      profile.tinggi_badan,
+      profile.jenis_kelamin,
+      profile.berat_badan
+    );
+    analysis.bbi = freshBbi;
+    analysis.selisih_bbi = freshSelisihBbi;
     if (analysis.bmr !== freshBmr || analysis.tdee !== freshTdee) {
       const freshMacro = hitungTargetKaloriMakro(
         freshTdee,

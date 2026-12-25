@@ -98,6 +98,30 @@ export function hitungBMI(beratKg, tinggiCm) {
 }
 
 /**
+ * 1b. Hitung Berat Badan Ideal (BBI) — Rumus Broca Modifikasi Kemenkes RI / PERKENI
+ * Laki-laki: (TB - 100) × 0.90  (bila TB < 160 cm gunakan TB - 100)
+ * Perempuan: (TB - 100) × 0.85  (bila TB < 150 cm gunakan TB - 100)
+ */
+export function hitungBBI(tinggiCm, jenisKelamin = "laki-laki", beratKg = null) {
+  const tb = parseFloat(tinggiCm);
+  if (!tb || tb <= 0) {
+    return { bbi: 0, selisih_bbi: 0 };
+  }
+  const gender = String(jenisKelamin || "laki-laki").toLowerCase();
+  const isFemale = gender.includes("perempuan") || gender.includes("wanita") || gender === "p" || gender === "f";
+  let rawBbi;
+  if (isFemale) {
+    rawBbi = tb < 150 ? tb - 100 : (tb - 100) * 0.85;
+  } else {
+    rawBbi = tb < 160 ? tb - 100 : (tb - 100) * 0.9;
+  }
+  const bbi = Math.round(rawBbi * 10) / 10;
+  const bb = beratKg !== null ? parseFloat(beratKg) : NaN;
+  const selisih_bbi = Number.isFinite(bb) && bb > 0 ? Math.round((bb - bbi) * 10) / 10 : 0;
+  return { bbi, selisih_bbi };
+}
+
+/**
  * 2. Hitung Total Daily Energy Expenditure (TDEE) — Formula Mifflin-St Jeor
  */
 export function hitungTDEE(profil) {
@@ -472,6 +496,7 @@ export function prosesAnalisisKlinis(profil) {
   );
 
   const { bmr, tdee } = hitungTDEE(profil);
+  const { bbi, selisih_bbi } = hitungBBI(profil.tinggi_badan, profil.jenis_kelamin, profil.berat_badan);
 
   const { skor: skorRisiko, kategori: kategoriRisiko } = hitungSkorRisiko(profil, bmi);
 
@@ -506,6 +531,8 @@ export function prosesAnalisisKlinis(profil) {
     bmi,
     kategori_bmi: kategoriBMI,
     status_bmi: kategoriBMI,
+    bbi,
+    selisih_bbi,
     bmr,
     tdee,
     skor_risiko: skorRisiko,

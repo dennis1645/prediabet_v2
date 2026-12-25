@@ -292,6 +292,13 @@ export default function MenuListPage() {
         </section>
 
         {/* FOOD CARDS GRID */}
+        <div className="mb-5 rounded-2xl bg-amber-50/90 border border-amber-200/80 px-4 py-3 flex items-start gap-2.5 text-xs text-amber-900">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <p className="leading-relaxed">
+            <strong>Disclaimer:</strong> Gambar hanya sebagai ilustrasi dan bukan representasi produk tertentu maupun acuan nilai gizi. Informasi nilai gizi tetap mengacu pada dataset PrediaBeat (TKPI/Kemenkes).
+          </p>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {paginatedFoods.map((food) => (
             <div
@@ -301,17 +308,18 @@ export default function MenuListPage() {
               <div>
                 <div className="relative h-40 bg-slate-100 overflow-hidden">
                   <img
-                    src={
-                      food.gambar && !/^https?:\/\//i.test(food.gambar)
-                        ? food.gambar
-                        : resolveMenuImage(food.nama, food.kategori)
-                    }
+                    src={food.gambar || resolveMenuImage(food.nama, food.kategori)}
                     alt={food.nama}
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/food-images/salad-sayur.jpg";
+                      const fallback = resolveMenuImage(food.nama, food.kategori);
+                      if (e.currentTarget.src !== window.location.origin + fallback) {
+                        e.currentTarget.src = fallback;
+                      } else {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/food-images/salad-sayur.jpg";
+                      }
                     }}
                     className="w-full h-full object-cover"
                   />

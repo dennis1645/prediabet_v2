@@ -64,6 +64,15 @@ export function submitQuestionnaire(req, res) {
       });
     }
 
+    // Sinkronkan pantangan_makanan jika pantangan_alergi diubah secara eksplisit (cegah nilai lama seperti "Vegetarian" tertinggal)
+    if (Array.isArray(profil.pantangan_alergi)) {
+      const cleanAllergies = profil.pantangan_alergi
+        .map((s) => String(s || "").trim())
+        .filter((s) => s && !["skip", "tdl", "tidak ada", "none", "-", "1"].includes(s.toLowerCase()));
+      profil.pantangan_alergi = cleanAllergies;
+      profil.pantangan_makanan = cleanAllergies.length > 0 ? cleanAllergies.join(", ") : "Tidak ada";
+    }
+
     // 1. Jalankan Analisis Klinis Presisi
     const analysis = prosesAnalisisKlinis(profil);
 

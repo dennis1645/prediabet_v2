@@ -107,7 +107,12 @@ export function extractAllergies(profile = {}) {
     if (typeof val === "string") return val.split(",");
     return [];
   };
-  const combined = [...toList(profile?.pantangan_alergi), ...toList(profile?.pantangan_makanan)]
+  // Jika pengguna sudah menyimpan pantangan_alergi secara eksplisit sebagai array (misal via /profile),
+  // gunakan itu sebagai sumber kebenaran agar nilai lama di pantangan_makanan (misal "Vegetarian") tidak terbawa.
+  const source = Array.isArray(profile?.pantangan_alergi)
+    ? profile.pantangan_alergi
+    : [...toList(profile?.pantangan_alergi), ...toList(profile?.pantangan_makanan)];
+  const combined = source
     .map((s) => String(s || "").trim())
     .filter((s) => s && !["skip", "tdl", "tidak ada", "none", "-", "1"].includes(s.toLowerCase()));
   return Array.from(new Set(combined));

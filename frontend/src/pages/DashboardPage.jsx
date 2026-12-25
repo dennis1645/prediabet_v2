@@ -475,6 +475,25 @@ export default function DashboardPage() {
               <span className="inline-flex mt-3 bg-emerald-50 text-emerald-700 border border-emerald-100 text-xs font-extrabold px-3 py-1 rounded-full">
                 {currentAnalysis.status_bmi || currentAnalysis.kategori_bmi || "Normal"}
               </span>
+              {(() => {
+                const bbiVal = Number(currentAnalysis.bbi || 0);
+                if (!bbiVal) return null;
+                const selisih = Number(currentAnalysis.selisih_bbi ?? 0);
+                const selisihLabel =
+                  Math.abs(selisih) < 0.5
+                    ? "Ideal"
+                    : selisih > 0
+                    ? `+${selisih} kg dari ideal`
+                    : `${selisih} kg dari ideal`;
+                return (
+                  <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span className="font-bold text-slate-500">BBI (Ideal):</span>
+                    <span className="font-black text-slate-800">
+                      {bbiVal} kg <span className="font-semibold text-slate-500">({selisihLabel})</span>
+                    </span>
+                  </div>
+                );
+              })()}
             </div>
           </div>
 
