@@ -263,39 +263,63 @@ export default function DashboardPage() {
         )}
 
         {/* ========================================================= */}
-        {/* 2. HEADER KLINIS RINGKAS (No AI Slop Hero Banner)         */}
+        {/* 2. BANNER GRADASI BIRU + MASKOT + RINGKASAN STATUS        */}
         {/* ========================================================= */}
-        <section className="bg-white border border-[#DCE3EC] rounded-xl p-5 sm:p-6 mb-6 shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_.8fr] gap-6 items-center">
+        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#071324] via-[#102A43] to-[#0284C7] p-6 sm:p-7 text-white mb-6 shadow-md border border-[#1E3A5F]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_auto_.75fr] gap-6 items-center">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[#0284C7] mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#0284C7]"></span>
-                <span>Ringkasan Klinis Harian</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102A43] tracking-tight leading-snug">
-                Selamat datang, {formatDisplayName(profile?.nama || user?.username)}
-              </h1>
-              <p className="mt-1.5 text-slate-600 text-sm leading-relaxed max-w-xl">
-                Target kalori, makronutrien, jadwal makan 3J, dan rekomendasi menu hari ini disesuaikan dengan profil medis Anda.
+              <p className="text-xs font-bold uppercase tracking-widest text-[#7DD3FC] mb-2">
+                Ringkasan Klinis Harian
               </p>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                Halo, {formatDisplayName(profile?.nama || user?.username)}
+              </h1>
+              <p className="mt-2 text-slate-200 text-sm leading-relaxed max-w-xl">
+                Target kalori, makronutrien, jadwal makan 3J, dan rekomendasi hidangan hari ini telah disesuaikan dengan profil medis Anda.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <Link
+                  to="/chatbot"
+                  className="inline-flex items-center gap-2 bg-white text-[#102A43] hover:bg-[#E0F2FE] font-bold text-xs px-4 py-2.5 rounded-lg transition-colors"
+                >
+                  <span>Tanya Sahabat Predi</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  to="/progress"
+                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs px-4 py-2.5 rounded-lg transition-colors"
+                >
+                  <span>Catat Jurnal Hari Ini</span>
+                </Link>
+              </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 tabular-nums">
-              <div className="rounded-lg bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
-                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Pola Makan</p>
-                <div className="text-base sm:text-lg font-extrabold text-[#102A43] mt-1">Normal 3J</div>
-                <p className="text-[11px] text-slate-500 mt-0.5 truncate">{analysis.frekuensi_makan || "3x makan utama"}</p>
+            {/* Maskot Sahabat Predi */}
+            <div className="hidden sm:flex items-center justify-center px-2">
+              <img
+                src="/Maskot.png"
+                alt="Maskot Sahabat Predi"
+                className="w-32 lg:w-36 h-auto object-contain drop-shadow-[0_12px_24px_rgba(2,132,199,0.45)] animate-float-slow"
+              />
+            </div>
+
+            {/* 3 Kartu Status Ringkas */}
+            <div className="grid grid-cols-2 gap-2.5 tabular-nums">
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3.5">
+                <p className="text-[10px] font-bold text-[#BAE6FD] uppercase tracking-wider">Pola Makan</p>
+                <div className="text-lg font-extrabold mt-1">Normal 3J</div>
+                <p className="text-[11px] text-slate-300 mt-0.5 truncate">{analysis.frekuensi_makan || "3x makan utama"}</p>
               </div>
 
-              <div className="rounded-lg bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
-                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Skor Risiko</p>
-                <div className="text-xl sm:text-2xl font-extrabold text-[#102A43] mt-0.5">{analysis.skor_risiko || "68"}</div>
-                <p className="text-[11px] text-slate-500 mt-0.5 truncate">{analysis.kategori_risiko || "Prediabetes"}</p>
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3.5">
+                <p className="text-[10px] font-bold text-[#BAE6FD] uppercase tracking-wider">Skor Risiko</p>
+                <div className="text-2xl font-extrabold mt-0.5">{analysis.skor_risiko || "68"}</div>
+                <p className="text-[11px] text-slate-300 mt-0.5 truncate">{analysis.kategori_risiko || "Prediabetes"}</p>
               </div>
 
-              <div className="col-span-2 sm:col-span-1 rounded-lg bg-[#F0F4F8] border border-[#BAE6FD] p-3.5">
-                <p className="text-[11px] font-bold text-[#0369A1] uppercase tracking-wider">Diet Aktif</p>
-                <div className="text-sm font-extrabold text-[#102A43] mt-1 line-clamp-2">
+              <div className="col-span-2 rounded-xl bg-white/10 border border-white/15 p-3.5">
+                <p className="text-[10px] font-bold text-[#BAE6FD] uppercase tracking-wider">Status Diet Aktif</p>
+                <div className="text-sm font-extrabold mt-1 truncate">
                   {analysis.active_diet_label || "Pola Seimbang 3J"}
                 </div>
               </div>
