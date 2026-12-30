@@ -667,30 +667,146 @@ export default function ProfileJournalPage() {
   const SETTINGS_CHAPTERS = JOURNAL_CHAPTERS.filter((c) => [2, 3, 5].includes(c.id));
   const visibleChapters = isSettingsGroup ? SETTINGS_CHAPTERS : PROFILE_CHAPTERS;
 
+  // Hitung kelengkapan profil klinis nyata (untuk kartu gamifikasi atas)
+  const completenessChecks = [
+    Boolean(nama && nama.trim().length >= 2),
+    Boolean(email && email.includes("@")),
+    Boolean(usia && Number(usia) > 0),
+    Boolean(tinggiBadan && Number(tinggiBadan) > 0),
+    Boolean(beratBadan && Number(beratBadan) > 0),
+    Boolean(phoneNumber && phoneNumber.trim().length >= 8),
+  ];
+  const completenessPct = Math.round(
+    (completenessChecks.filter(Boolean).length / completenessChecks.length) * 100
+  );
+
   return (
     <div className="min-h-screen py-6 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB]">
-      <div className="max-w-5xl mx-auto">
-        {/* Header Profil & Pengaturan */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102A43] tracking-tight">
-              {isSettingsGroup ? "Pengaturan Akun & Preferensi" : "Profil Kesehatan & Medis"}
-            </h1>
-            <p className="text-sm text-slate-500 mt-1">
-              {isSettingsGroup
-                ? "Kelola keamanan kata sandi, frekuensi makan 3J, dan pengingat WhatsApp."
-                : "Kelola identitas akun, data fisik BMR/TDEE, serta alergi dan komorbiditas."}
-            </p>
+      <div className="max-w-5xl mx-auto space-y-5">
+        {/* ========================================================= */}
+        {/* GAMIFICATION HERO CARD (Ringkasan & Kelengkapan Profil)   */}
+        {/* ========================================================= */}
+        <section className="rounded-2xl bg-gradient-to-r from-[#071324] via-[#102A43] to-[#0284C7] p-5 sm:p-6 text-white shadow-md border border-[#1E3A5F]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            {/* Kiri: Avatar + Identitas + Level Kelengkapan */}
+            <div className="flex items-center gap-4">
+              <div className="relative shrink-0">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 border-2 border-[#38BDF8]/50 text-white font-extrabold text-2xl flex items-center justify-center uppercase overflow-hidden shadow-lg">
+                  {user?.avatar_url && !avatarFailed ? (
+                    <img
+                      src={user.avatar_url}
+                      alt={user.username}
+                      onError={() => setAvatarFailed(true)}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    formatName(user?.username)[0]
+                  )}
+                </div>
+                <button
+                  type="button"
+                  disabled={uploadingAvatar}
+                  onClick={() => avatarInputRef.current?.click()}
+                  title="Ganti foto profil (JPG/PNG/WEBP, maks 2MB)"
+                  className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-white text-[#102A43] hover:bg-[#E0F2FE] flex items-center justify-center shadow-md cursor-pointer disabled:opacity-50"
+                >
+                  <Camera className="w-3.5 h-3.5" />
+                </button>
+                <input
+                  ref={avatarInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={handleAvatarUpload}
+                  className="hidden"
+                />
+              </div>
+
+              <div className="min-w-0">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/15 border border-white/20 text-[11px] font-bold text-[#BAE6FD] mb-1.5">
+                  <span>{completenessPct === 100 ? "Profil Klinis Lengkap" : "Lengkapi Profil Klinis"}</span>
+                  <span>•</span>
+                  <span className="tabular-nums">{completenessPct}%</span>
+                </div>
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight truncate">
+                  {formatName(profile?.nama || user?.username)}
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-300 truncate">{user?.email || "-"}</p>
+              </div>
+            </div>
+
+            {/* Kanan: 3 Gamified Stat Tiles */}
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3 tabular-nums lg:min-w-[380px]">
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#BAE6FD]">
+                  Kelengkapan
+                </p>
+                <p className="text-lg sm:text-xl font-extrabold mt-0.5">{completenessPct}%</p>
+                <div className="mt-1.5 h-1.5 rounded-full bg-white/20 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#38BDF8] transition-all duration-500"
+                    style={{ width: `${completenessPct}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#BAE6FD]">
+                  Target Kalori
+                </p>
+                <p className="text-lg sm:text-xl font-extrabold mt-0.5">
+                  {analysis?.target_kalori || 1850}
+                </p>
+                <p className="text-[10px] text-slate-300 mt-0.5">kkal / hari</p>
+              </div>
+
+              <div className="rounded-xl bg-white/10 border border-white/15 p-3">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#BAE6FD]">
+                  BMI / Ideal
+                </p>
+                <p className="text-lg sm:text-xl font-extrabold mt-0.5">
+                  {analysis?.bmi || "-"}
+                </p>
+                <p className="text-[10px] text-slate-300 mt-0.5">
+                  BBI {analysis?.bbi ? `${analysis.bbi} kg` : "-"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Switcher Utama (Profil & Medis vs Pengaturan) + Sub-Tabs */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Sub Menu Profil">
+            {visibleChapters.map((ch) => {
+              const isActive = ch.id === activePage;
+              const Icon = ch.icon;
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => goToPage(ch.id)}
+                  className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer border ${
+                    isActive
+                      ? "bg-[#102A43] text-white border-[#102A43]"
+                      : "bg-white text-slate-600 border-[#DCE3EC] hover:border-[#0284C7]/60"
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${isActive ? "text-[#38BDF8]" : "text-[#0284C7]"}`} />
+                  <span>{ch.tab}</span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Segmented Switcher: Profil vs Pengaturan */}
           <div className="inline-flex p-1 bg-white border border-[#DCE3EC] rounded-xl shadow-2xs self-start sm:self-auto">
             <button
               type="button"
               onClick={() => goToPage(0)}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                 !isSettingsGroup
-                  ? "bg-[#102A43] text-white"
+                  ? "bg-[#0284C7] text-white"
                   : "text-slate-600 hover:text-[#102A43]"
               }`}
             >
@@ -701,7 +817,7 @@ export default function ProfileJournalPage() {
               onClick={() => goToPage(2)}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                 isSettingsGroup
-                  ? "bg-[#102A43] text-white"
+                  ? "bg-[#0284C7] text-white"
                   : "text-slate-600 hover:text-[#102A43]"
               }`}
             >
@@ -710,32 +826,7 @@ export default function ProfileJournalPage() {
           </div>
         </div>
 
-        {/* Sub-Tabs untuk Grup Aktif */}
-        <div className="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Sub Menu Profil">
-          {visibleChapters.map((ch) => {
-            const isActive = ch.id === activePage;
-            const Icon = ch.icon;
-            return (
-              <button
-                key={ch.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => goToPage(ch.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer border ${
-                  isActive
-                    ? "bg-[#E0F2FE] text-[#102A43] border-[#0284C7]"
-                    : "bg-white text-slate-600 border-[#DCE3EC] hover:border-[#0284C7]/50"
-                }`}
-              >
-                <Icon className="w-4 h-4 text-[#0284C7]" />
-                <span>{ch.tab}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Clean Two-Column Clinical Card */}
+        {/* Modern 2-Column Content Card */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
@@ -743,96 +834,48 @@ export default function ProfileJournalPage() {
         >
           <div
             key={activePage}
-            className="grid grid-cols-1 md:grid-cols-[0.86fr_1.14fr] min-h-[460px]"
+            className="grid grid-cols-1 md:grid-cols-[0.82fr_1.18fr] min-h-[430px]"
             style={{
               animation: `${slideDir === "next" ? "journalSlideNext" : "journalSlidePrev"} 240ms cubic-bezier(0.22, 1, 0.36, 1)`,
             }}
           >
-            {/* LEFT PANEL */}
-            <div className="p-6 sm:p-8 bg-[#F6F8FB] border-b md:border-b-0 md:border-r border-[#DCE3EC] flex flex-col justify-between">
+            {/* LEFT SUMMARY PANEL */}
+            <div className="p-6 sm:p-7 bg-[#F6F8FB] border-b md:border-b-0 md:border-r border-[#DCE3EC] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-5">
-                  <span className="text-xs font-bold tracking-wider uppercase text-[#0369A1] bg-[#E0F2FE] px-3 py-1 rounded-md border border-[#BAE6FD]">
-                    {isSettingsGroup ? "Pengaturan" : "Profil"}
-                  </span>
-                  <span className="text-[11px] font-semibold text-slate-400">PrediaBeat</span>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#102A43] text-white flex items-center justify-center shrink-0">
+                    <ChapterIcon className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-extrabold text-[#102A43] tracking-tight leading-snug">
+                      {currentChapter.title}
+                    </h2>
+                    <p className="text-xs text-slate-500">Ringkasan data aktif Anda</p>
+                  </div>
                 </div>
 
-                <div className="w-12 h-12 rounded-xl bg-[#102A43] text-white flex items-center justify-center mb-4">
-                  <ChapterIcon className="w-6 h-6" />
-                </div>
-
-                <h2 className="text-xl font-extrabold text-[#102A43] tracking-tight mb-2">
-                  {currentChapter.title}
-                </h2>
-                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
                   {currentChapter.subtitle}
                 </p>
 
                 <div className="rounded-xl bg-white border border-[#DCE3EC] p-4 space-y-2.5">
-                  <div className="flex items-center gap-3">
-                    <div className="relative group shrink-0">
-                      <div className="w-12 h-12 rounded-xl bg-[#102A43] text-white font-extrabold flex items-center justify-center uppercase overflow-hidden border border-[#DCE3EC]">
-                        {user?.avatar_url && !avatarFailed ? (
-                          <img
-                            src={user.avatar_url}
-                            alt={user.username}
-                            onError={() => setAvatarFailed(true)}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          formatName(user?.username)[0]
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        disabled={uploadingAvatar}
-                        onClick={() => avatarInputRef.current?.click()}
-                        title="Ganti foto profil (JPG/PNG/WEBP, maks 2MB)"
-                        className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-900 hover:bg-[#0B1F33] text-white flex items-center justify-center shadow-sm cursor-pointer disabled:opacity-50"
-                      >
-                        <Camera className="w-3 h-3" />
-                      </button>
-                      <input
-                        ref={avatarInputRef}
-                        type="file"
-                        accept="image/jpeg,image/png,image/webp"
-                        onChange={handleAvatarUpload}
-                        className="hidden"
-                      />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-extrabold text-slate-800 truncate">
-                        {formatName(profile?.nama || user?.username)}
-                      </p>
-                      <p className="text-xs text-slate-500 truncate">{user?.email || "-"}</p>
-                      <button
-                        type="button"
-                        disabled={uploadingAvatar}
-                        onClick={() => avatarInputRef.current?.click()}
-                        className="mt-1 text-[10px] font-bold text-[#0369A1] hover:underline cursor-pointer"
-                      >
-                        {uploadingAvatar ? "Memverifikasi & mengunggah..." : "Ubah Foto Profil (JPG/PNG/WEBP, maks 2MB)"}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="pt-2 border-t border-stone-100 grid grid-cols-2 gap-2 text-xs">
+                  <div className="grid grid-cols-2 gap-3 text-xs">
                     <div>
-                      <span className="text-stone-400 block text-[10px] font-bold uppercase">Target Kalori</span>
-                      <span className="font-extrabold text-slate-800">
+                      <span className="text-slate-400 block text-[10px] font-bold uppercase">Target Kalori</span>
+                      <span className="font-extrabold text-[#102A43]">
                         {analysis?.target_kalori ? `${analysis.target_kalori} kkal` : "Belum dihitung"}
                       </span>
                     </div>
                     <div>
-                      <span className="text-stone-400 block text-[10px] font-bold uppercase">Alergi Aktif</span>
-                      <span className="font-extrabold text-rose-700 truncate block">
+                      <span className="text-slate-400 block text-[10px] font-bold uppercase">Alergi Aktif</span>
+                      <span className="font-extrabold text-[#D94E41] truncate block">
                         {selectedPantangan.filter((p) => p.toLowerCase() !== "tidak ada").length > 0
                           ? selectedPantangan.filter((p) => p.toLowerCase() !== "tidak ada").join(", ")
                           : "Tidak ada"}
                       </span>
                     </div>
-                    <div className="col-span-2 pt-1 border-t border-stone-100">
-                      <span className="text-stone-400 block text-[10px] font-bold uppercase">Komorbiditas Aktif</span>
+                    <div className="col-span-2 pt-2 border-t border-slate-100">
+                      <span className="text-slate-400 block text-[10px] font-bold uppercase">Komorbiditas Aktif</span>
                       <span className="font-extrabold text-[#102A43] truncate block">
                         {selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada").length > 0
                           ? selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada").join(", ")

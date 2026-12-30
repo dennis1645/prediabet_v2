@@ -279,17 +279,17 @@ export default function DashboardPage() {
               </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <Link
-                  to="/chatbot"
+                  to="/progress"
                   className="inline-flex items-center gap-2 bg-white text-[#102A43] hover:bg-[#E0F2FE] font-bold text-xs px-4 py-2.5 rounded-lg transition-colors"
                 >
-                  <span>Tanya Sahabat Predi</span>
+                  <span>Catat Jurnal Hari Ini</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
-                  to="/progress"
+                  to="/diet"
                   className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs px-4 py-2.5 rounded-lg transition-colors"
                 >
-                  <span>Catat Jurnal Hari Ini</span>
+                  <span>Atur Program Diet</span>
                 </Link>
               </div>
             </div>
@@ -328,160 +328,24 @@ export default function DashboardPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 3. HEALTH SCORE MINGGU INI & RINGKASAN PROGRESS           */}
-        {/* ========================================================= */}
-        <section className="rounded-xl p-5 md:p-6 mb-6 border border-[#DCE3EC] bg-white shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-6 items-stretch">
-            
-            {/* Kiri: Health Score Widget */}
-            <div className="flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-3">
-                  <HeartPulse className="w-4 h-4 text-[#0284C7]" />
-                  <span>Health Score Minggu Ini</span>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-end gap-4">
-                  <div className="flex items-end gap-2">
-                    <span className="text-6xl md:text-7xl font-black tracking-tight text-slate-900 leading-none">
-                      {healthScore.score}
-                    </span>
-                    <span className="text-xl md:text-2xl font-black text-slate-400 mb-2">/100</span>
-                  </div>
-
-                  <div className="sm:mb-2">
-                    <span className="inline-flex items-center gap-2 bg-[#F0F4F8] text-[#0369A1] border border-[#DCE3EC] px-4 py-2 rounded-2xl text-sm font-black">
-                      <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />
-                      <span>{healthScore.status}</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Score Bar */}
-                <div className="mt-5 h-4 rounded-full bg-slate-100 overflow-hidden border border-slate-200/60">
-                  <div
-                    className="h-full rounded-full bg-[#102A43] transition-all duration-700"
-                    style={{ width: `${Math.min(100, healthScore.score)}%` }}
-                  ></div>
-                </div>
-
-                <p className="text-sm md:text-base font-bold text-slate-700 mt-4 leading-relaxed">
-                  {weeklyInsight.message}
-                </p>
-
-                <p className="text-xs font-semibold text-slate-400 mt-3 leading-relaxed">
-                  Dihitung dari {healthScore.metrics.days_logged} hari catatan pada minggu berjalan.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-3 mt-6">
-                <Link
-                  to="/progress"
-                  className="inline-flex justify-center items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-5 py-3 rounded-2xl shadow-lg transition-all  text-sm"
-                >
-                  <span>Lihat Detail Progress</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/chatbot"
-                  className="inline-flex justify-center items-center gap-2 bg-white hover:bg-[#F0F4F8] border border-[#BAE6FD] text-[#0369A1] font-black px-5 py-3 rounded-2xl transition-all  text-sm"
-                >
-                  <span>Tanya Sahabat Predi</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Kanan: Ringkasan Progress Grid */}
-            <div className="rounded-xl bg-slate-50/90 border border-slate-100 p-5 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-4">
-                  <div>
-                    <p className="text-sm font-black text-slate-900 flex items-center gap-2">
-                      <ListCheck className="w-4 h-4 text-[#0284C7]" />
-                      <span>Ringkasan Progress Mingguan</span>
-                    </p>
-                    <p className="text-xs font-bold text-slate-400 mt-0.5">Detail log harian ada di halaman Progress.</p>
-                  </div>
-                  <span className="hidden sm:inline-flex text-[10px] font-black text-slate-500 bg-white border border-slate-200 px-3 py-1 rounded-full">
-                    7 Hari Terakhir
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-2xs">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-wide">Catatan Log</p>
-                    <p className="text-2xl font-black text-slate-900 mt-1">
-                      {healthScore.metrics.days_logged}
-                      <span className="text-sm text-slate-400">/7 hari</span>
-                    </p>
-                  </div>
-                  
-                  <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-2xs">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-wide">Meal Plan</p>
-                    <p className="text-2xl font-black text-[#0369A1] mt-1">
-                      {healthScore.metrics.avg_adherence}%
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-2xs">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-wide">Aktivitas Fisik</p>
-                    <p className="text-2xl font-black text-orange-600 mt-1">
-                      {healthScore.metrics.total_exercise_minutes}
-                      <span className="text-sm text-slate-400">/150 mnt</span>
-                    </p>
-                  </div>
-
-                  <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-2xs">
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-wide">Kualitas Makanan</p>
-                    <p className="text-base font-black text-purple-700 mt-2">
-                      {(() => {
-                        const fq = Number(healthScore.breakdown?.food_quality || 0);
-                        const label =
-                          fq <= 0
-                            ? "Belum Ada Data"
-                            : fq >= 8
-                            ? "Sangat Baik"
-                            : fq >= 6
-                            ? "Cukup Baik"
-                            : "Perlu Perbaikan";
-                        return `${label} (${fq}/10)`;
-                      })()}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {weeklyInsight.priorities && weeklyInsight.priorities.length > 0 && (
-                <div className="mt-4 rounded-2xl bg-amber-50 border border-amber-200/80 p-3.5 flex items-start gap-2.5">
-                  <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs font-black text-amber-900">Fokus Langkah Berikutnya:</p>
-                    <p className="text-xs font-medium text-amber-800 mt-0.5 leading-relaxed">
-                      {weeklyInsight.priorities[0]}
-                    </p>
-                  </div>
-                </div>
-              )}
-            </div>
-
-          </div>
-        </section>
-
-        {/* ========================================================= */}
-        {/* 4. SUMMARY CARDS (BMI + BBI, RISIKO, TARGET KALORI, TDEE) */}
+        {/* 3. 4 KARTU METRIK UTAMA (Langsung terbaca tanpa scroll)   */}
         {/* ========================================================= */}
         <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6 tabular-nums">
           
           {/* Card 1: BMI & BBI */}
           <div className="bg-white border border-[#DCE3EC] rounded-xl p-5 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center mb-3.5">
-              <Scale className="w-5 h-5" />
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">BMI &amp; BBI Ideal</p>
+              <div className="w-8 h-8 rounded-lg bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center">
+                <Scale className="w-4 h-4" />
+              </div>
             </div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">BMI Anda</p>
-            <div className="text-3xl font-extrabold text-[#102A43] mt-1">{currentAnalysis.bmi || 0}</div>
-            <span className="inline-flex mt-2.5 bg-[#F0F4F8] text-[#0369A1] border border-[#DCE3EC] text-xs font-bold px-2.5 py-0.5 rounded-md">
-              {currentAnalysis.status_bmi || currentAnalysis.kategori_bmi || "Normal"}
-            </span>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl font-extrabold text-[#102A43]">{currentAnalysis.bmi || 0}</span>
+              <span className="text-xs font-bold text-[#0369A1] bg-[#E0F2FE] px-2 py-0.5 rounded">
+                {currentAnalysis.status_bmi || currentAnalysis.kategori_bmi || "Normal"}
+              </span>
+            </div>
             {(() => {
               const bbiVal = Number(currentAnalysis.bbi || 0);
               if (!bbiVal) return null;
@@ -490,13 +354,13 @@ export default function DashboardPage() {
                 Math.abs(selisih) < 0.5
                   ? "Ideal"
                   : selisih > 0
-                  ? `+${selisih} kg dari ideal`
-                  : `${selisih} kg dari ideal`;
+                  ? `+${selisih} kg`
+                  : `${selisih} kg`;
               return (
-                <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-slate-500">BBI (Ideal):</span>
+                <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span className="font-medium text-slate-500">BBI (Ideal):</span>
                   <span className="font-bold text-[#102A43]">
-                    {bbiVal} kg <span className="font-medium text-slate-500">({selisihLabel})</span>
+                    {bbiVal} kg <span className="text-slate-500 font-medium">({selisihLabel})</span>
                   </span>
                 </div>
               );
@@ -505,28 +369,38 @@ export default function DashboardPage() {
 
           {/* Card 2: Risiko Diabetes */}
           <div className="bg-white border border-[#DCE3EC] rounded-xl p-5 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-rose-50 text-[#D94E41] flex items-center justify-center mb-3.5">
-              <HeartPulse className="w-5 h-5" />
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Risiko Diabetes</p>
+              <div className="w-8 h-8 rounded-lg bg-rose-50 text-[#D94E41] flex items-center justify-center">
+                <HeartPulse className="w-4 h-4" />
+              </div>
             </div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Risiko Diabetes</p>
-            <div className="text-3xl font-extrabold text-[#102A43] mt-1">{currentAnalysis.skor_risiko ?? 0}</div>
-            <span className="inline-flex mt-2.5 bg-rose-50 text-[#D94E41] border border-rose-200 text-xs font-bold px-2.5 py-0.5 rounded-md">
-              {currentAnalysis.kategori_risiko || "Rendah"}
-            </span>
+            <div className="flex items-baseline gap-2">
+              <span className="text-3xl font-extrabold text-[#102A43]">{currentAnalysis.skor_risiko ?? 0}</span>
+              <span className="text-xs font-bold text-[#D94E41] bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">
+                {currentAnalysis.kategori_risiko || "Rendah"}
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 mt-3 pt-2.5 border-t border-slate-100">
+              Evaluasi skor klinis PERKENI
+            </p>
           </div>
 
           {/* Card 3: Target Kalori */}
           <div className="bg-white border border-[#DCE3EC] rounded-xl p-5 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center mb-3.5">
-              <Flame className="w-5 h-5" />
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Target Kalori</p>
+              <div className="w-8 h-8 rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center">
+                <Flame className="w-4 h-4" />
+              </div>
             </div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Target Kalori</p>
-            <div className="text-3xl font-extrabold text-[#102A43] mt-1">{currentAnalysis.target_kalori || 1850}</div>
-            <div className="flex flex-wrap gap-1.5 mt-2.5">
-              <span className="bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] text-xs font-bold px-2.5 py-0.5 rounded-md">
-                kkal / hari
-              </span>
-              <span className="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md">
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-3xl font-extrabold text-[#102A43]">{currentAnalysis.target_kalori || 1850}</span>
+              <span className="text-xs font-semibold text-slate-500">kkal / hari</span>
+            </div>
+            <div className="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span className="text-slate-500">Penyesuaian:</span>
+              <span className="font-bold text-amber-700">
                 {diffCal < 0 ? `Defisit ${Math.abs(diffCal)} kkal` : "Sesuai TDEE"}
               </span>
             </div>
@@ -534,14 +408,135 @@ export default function DashboardPage() {
 
           {/* Card 4: TDEE */}
           <div className="bg-white border border-[#DCE3EC] rounded-xl p-5 shadow-xs">
-            <div className="w-10 h-10 rounded-lg bg-[#F0F4F8] text-[#102A43] flex items-center justify-center mb-3.5">
-              <Zap className="w-5 h-5" />
+            <div className="flex items-center justify-between mb-3">
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">TDEE Harian</p>
+              <div className="w-8 h-8 rounded-lg bg-[#F0F4F8] text-[#102A43] flex items-center justify-center">
+                <Zap className="w-4 h-4" />
+              </div>
             </div>
-            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">TDEE</p>
-            <div className="text-3xl font-extrabold text-[#102A43] mt-1">{currentAnalysis.tdee || 2150}</div>
-            <p className="text-xs text-slate-500 font-medium mt-2.5">Estimasi pembakaran energi harian.</p>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-3xl font-extrabold text-[#102A43]">{currentAnalysis.tdee || 2150}</span>
+              <span className="text-xs font-semibold text-slate-500">kkal</span>
+            </div>
+            <p className="text-xs text-slate-500 mt-3 pt-2.5 border-t border-slate-100">
+              Estimasi pembakaran energi harian
+            </p>
           </div>
 
+        </section>
+
+        {/* ========================================================= */}
+        {/* 4. HEALTH SCORE & RINGKASAN PROGRESS MINGGUAN             */}
+        {/* ========================================================= */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-6">
+          {/* Kiri (5 cols): Health Score */}
+          <div className="lg:col-span-5 rounded-xl p-5 sm:p-6 border border-[#DCE3EC] bg-white shadow-xs flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0284C7]">
+                  <HeartPulse className="w-4 h-4" />
+                  <span>Health Score Minggu Ini</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] px-2.5 py-1 rounded-md text-xs font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>{healthScore.status}</span>
+                </span>
+              </div>
+
+              <div className="flex items-baseline gap-1.5 tabular-nums">
+                <span className="text-5xl font-extrabold tracking-tight text-[#102A43]">
+                  {healthScore.score}
+                </span>
+                <span className="text-lg font-bold text-slate-400">/100</span>
+              </div>
+
+              <div className="mt-4 h-2.5 rounded-full bg-[#F0F4F8] overflow-hidden border border-[#DCE3EC]">
+                <div
+                  className="h-full rounded-full bg-[#0284C7] transition-all duration-700"
+                  style={{ width: `${Math.min(100, healthScore.score)}%` }}
+                />
+              </div>
+
+              <p className="text-sm font-medium text-slate-600 mt-4 leading-relaxed">
+                {weeklyInsight.message}
+              </p>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+              <span className="text-xs text-slate-400 font-medium">
+                Dari {healthScore.metrics.days_logged} hari log minggu ini
+              </span>
+              <Link
+                to="/progress"
+                className="inline-flex items-center gap-1.5 bg-[#102A43] hover:bg-[#0B1F33] text-white font-bold px-4 py-2 rounded-lg text-xs transition-colors"
+              >
+                <span>Detail Progress</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Kanan (7 cols): Ringkasan Progress Mingguan */}
+          <div className="lg:col-span-7 rounded-xl bg-white border border-[#DCE3EC] p-5 sm:p-6 shadow-xs flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between gap-4 mb-4">
+                <div>
+                  <h3 className="text-base font-extrabold text-[#102A43] flex items-center gap-2">
+                    <ListCheck className="w-4 h-4 text-[#0284C7]" />
+                    <span>Ringkasan Progress Mingguan</span>
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5">Rekap 7 hari terakhir dari Jurnal Harian</p>
+                </div>
+                <span className="text-[11px] font-bold text-[#0369A1] bg-[#E0F2FE] border border-[#BAE6FD] px-2.5 py-1 rounded-md">
+                  7 Hari Terakhir
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
+                <div className="rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
+                  <p className="text-[10px] font-bold text-slate-500 uppercase">Catatan Log</p>
+                  <p className="text-xl font-extrabold text-[#102A43] mt-1">
+                    {healthScore.metrics.days_logged}
+                    <span className="text-xs text-slate-400 font-semibold">/7 hari</span>
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
+                  <p className="text-[10px] font-bold text-slate-500 uppercase">Meal Plan</p>
+                  <p className="text-xl font-extrabold text-[#0284C7] mt-1">
+                    {healthScore.metrics.avg_adherence}%
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
+                  <p className="text-[10px] font-bold text-slate-500 uppercase">Aktivitas</p>
+                  <p className="text-xl font-extrabold text-[#102A43] mt-1">
+                    {healthScore.metrics.total_exercise_minutes}
+                    <span className="text-xs text-slate-400 font-semibold">/150m</span>
+                  </p>
+                </div>
+
+                <div className="rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
+                  <p className="text-[10px] font-bold text-slate-500 uppercase">Kualitas</p>
+                  <p className="text-sm font-extrabold text-[#102A43] mt-1.5">
+                    {Number(healthScore.breakdown?.food_quality || 0)}/10
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {weeklyInsight.priorities && weeklyInsight.priorities.length > 0 && (
+              <div className="mt-4 rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-start gap-2.5">
+                <Lightbulb className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-xs font-extrabold text-amber-900">Fokus Langkah Berikutnya:</p>
+                  <p className="text-xs text-amber-800 mt-0.5 leading-relaxed">
+                    {weeklyInsight.priorities[0]}
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
         </section>
 
         {/* ========================================================= */}
