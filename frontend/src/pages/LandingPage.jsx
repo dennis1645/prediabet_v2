@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { showToast } from "../utils/alerts";
 import {
@@ -8,7 +8,6 @@ import {
   Apple,
   Clock,
   Scale,
-  UtensilsCrossed,
   CheckCircle2,
   ChevronRight,
   ChevronDown,
@@ -17,12 +16,62 @@ import {
   Mail,
   MapPin,
   HelpCircle,
-  Stethoscope,
 } from "lucide-react";
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Typewriter Effect (dipertahankan sesuai permintaan)
+  const dynamicWords = [
+    "Sahabat Predi AI",
+    "Panduan Nutrisi 3J",
+    "Pola Hidup Sehat",
+    "PrediaBeat",
+  ];
+  const [wordIndex, setWordIndex] = useState(0);
+  const [currentWord, setCurrentWord] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // Highlight animasi slot 3J di Hero
+  const [activeSlot, setActiveSlot] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const slotTimer = setInterval(() => {
+      setActiveSlot((prev) => (prev + 1) % 3);
+    }, 2800);
+    return () => clearInterval(slotTimer);
+  }, []);
+
+  useEffect(() => {
+    const targetWord = dynamicWords[wordIndex];
+    const typingSpeed = isDeleting ? 40 : 80;
+
+    const timeout = setTimeout(() => {
+      if (!isDeleting) {
+        setCurrentWord(targetWord.substring(0, currentWord.length + 1));
+        if (currentWord === targetWord) {
+          setTimeout(() => setIsDeleting(true), 2000);
+        }
+      } else {
+        setCurrentWord(targetWord.substring(0, currentWord.length - 1));
+        if (currentWord === "") {
+          setIsDeleting(false);
+          setWordIndex((prev) => (prev + 1) % dynamicWords.length);
+        }
+      }
+    }, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [currentWord, isDeleting, wordIndex]);
 
   const faqs = [
     {
@@ -52,11 +101,17 @@ export default function LandingPage() {
   };
 
   return (
-    <div className="bg-[#F6F8FB] text-slate-900 relative min-h-screen flex flex-col justify-between pt-20">
+    <div className="bg-[#F6F8FB] text-slate-900 relative min-h-screen flex flex-col justify-between selection:bg-[#0284C7] selection:text-white">
       {/* ========================================================= */}
-      {/* 1. NAVBAR RESPONSIF                                       */}
+      {/* 1. NAVBAR RESPONSIF (Transparan di Hero -> Putih saat Scroll) */}
       {/* ========================================================= */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#DCE3EC]">
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-white/95 backdrop-blur-md border-b border-[#DCE3EC] shadow-xs"
+            : "bg-transparent border-b border-white/10"
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <Link to="/" className="flex items-center space-x-3 cursor-pointer group">
@@ -67,25 +122,48 @@ export default function LandingPage() {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <span className="text-xl md:text-2xl font-extrabold text-[#102A43] tracking-tight">
+              <span
+                className={`text-xl md:text-2xl font-extrabold tracking-tight transition-colors ${
+                  scrolled ? "text-[#102A43]" : "text-white"
+                }`}
+              >
                 Prediabeat
               </span>
             </Link>
 
-            <div className="hidden md:flex items-center space-x-7 text-sm font-semibold text-slate-600">
-              <a href="#home" className="hover:text-[#0284C7] transition-colors">
+            <div
+              className={`hidden md:flex items-center space-x-7 text-sm font-semibold transition-colors ${
+                scrolled ? "text-slate-600" : "text-slate-200"
+              }`}
+            >
+              <a
+                href="#home"
+                className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
+              >
                 Beranda
               </a>
-              <a href="#cara-kerja" className="hover:text-[#0284C7] transition-colors">
+              <a
+                href="#cara-kerja"
+                className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
+              >
                 Cara Kerja
               </a>
-              <a href="#fitur" className="hover:text-[#0284C7] transition-colors">
+              <a
+                href="#fitur"
+                className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
+              >
                 Metode 3J
               </a>
-              <a href="#faq" className="hover:text-[#0284C7] transition-colors">
+              <a
+                href="#faq"
+                className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
+              >
                 Tanya Jawab (FAQ)
               </a>
-              <a href="#aplikasi" className="hover:text-[#0284C7] transition-colors">
+              <a
+                href="#aplikasi"
+                className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
+              >
                 Aplikasi
               </a>
             </div>
@@ -93,13 +171,21 @@ export default function LandingPage() {
             <div className="hidden sm:flex items-center space-x-3">
               <Link
                 to="/login"
-                className="text-[#102A43] bg-white px-5 py-2.5 rounded-lg font-bold hover:bg-[#F0F4F8] transition-colors text-sm border border-[#DCE3EC]"
+                className={`px-5 py-2.5 rounded-lg font-bold transition-colors text-sm border ${
+                  scrolled
+                    ? "text-[#102A43] bg-white hover:bg-[#F0F4F8] border-[#DCE3EC]"
+                    : "text-white bg-white/10 hover:bg-white/20 border-white/25"
+                }`}
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="bg-[#102A43] hover:bg-[#0B1F33] text-white px-5 py-2.5 rounded-lg font-bold transition-colors text-sm shadow-xs"
+                className={`px-5 py-2.5 rounded-lg font-bold transition-colors text-sm shadow-xs ${
+                  scrolled
+                    ? "bg-[#102A43] hover:bg-[#0B1F33] text-white"
+                    : "bg-[#0284C7] hover:bg-[#0369A1] text-white"
+                }`}
               >
                 Sign Up
               </Link>
@@ -109,7 +195,11 @@ export default function LandingPage() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg text-[#102A43] hover:bg-[#F0F4F8] transition-colors cursor-pointer"
+                className={`p-2 rounded-lg transition-colors cursor-pointer ${
+                  scrolled
+                    ? "text-[#102A43] hover:bg-[#F0F4F8]"
+                    : "text-white hover:bg-white/10"
+                }`}
                 aria-label="Toggle Menu"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -176,127 +266,147 @@ export default function LandingPage() {
       </nav>
 
       {/* ========================================================= */}
-      {/* 2. HERO SECTION (Editorial Clinical Navy — Zero AI Slop)  */}
+      {/* 2. HERO SECTION (100vh Deep Clinical Blue + Animasi)      */}
       {/* ========================================================= */}
       <section
         id="home"
-        className="w-full py-12 lg:py-20 border-b border-[#DCE3EC] bg-white"
+        className="relative w-full min-h-screen flex items-center pt-24 pb-12 lg:py-0 overflow-hidden bg-gradient-to-br from-[#081627] via-[#102A43] to-[#0C4A6E] text-white"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        {/* Subtle Architectural Grid Overlay */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:44px_44px] pointer-events-none"
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Kolom Teks Kiri */}
             <div className="lg:col-span-6 space-y-6 text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#E0F2FE] text-[#0369A1] font-bold rounded-md text-xs tracking-wide border border-[#BAE6FD]">
-                <Stethoscope className="w-3.5 h-3.5" />
-                <span>Standar Klinis PERKENI &amp; Kemenkes RI</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-[#102A43] tracking-tight leading-[1.15]">
-                Kendalikan Gula Darah{" "}
-                <span className="text-[#0284C7]">Sebelum Jadi Diabetes.</span>
+              <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-white tracking-tight leading-[1.15]">
+                <span className="block">Cegah Diabetes Bersama</span>
+                <span className="block text-[#38BDF8] min-h-[44px] sm:min-h-[60px] lg:min-h-[68px] flex items-center mt-1">
+                  <span>{currentWord}</span>
+                  <span className="inline-block w-[3px] h-[28px] sm:h-[42px] lg:h-[48px] bg-[#38BDF8] ml-2 animate-pulse"></span>
+                </span>
               </h1>
 
-              <p className="text-slate-600 text-base sm:text-lg max-w-xl leading-relaxed">
-                Platform skrining prediabetes, penyusun meal plan metode 3J (Jadwal, Jumlah, Jenis), dan pendamping nutrisi klinis harian berbasis data pangan Indonesia.
+              <p className="text-slate-200 text-base sm:text-lg max-w-xl leading-relaxed">
+                Kendalikan gula darah Anda sejak dini melalui panduan nutrisi metode 3J (Jadwal, Jumlah, Jenis) dan pendampingan cerdas berbasis data pangan Indonesia.
               </p>
 
-              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                 <Link
                   to="/register"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#102A43] hover:bg-[#0B1F33] text-white px-6 py-3.5 rounded-lg font-bold text-sm sm:text-base transition-colors group"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#0284C7] hover:bg-[#0EA5E9] text-white px-7 py-3.5 rounded-lg font-bold text-sm sm:text-base transition-colors shadow-lg shadow-sky-950/30 group"
                 >
                   <span>Mulai Skrining Gratis</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
                 <a
                   href="#cara-kerja"
-                  className="inline-flex items-center justify-center gap-2 bg-[#F6F8FB] hover:bg-[#E2E8F0]/60 text-[#102A43] px-6 py-3.5 rounded-lg font-bold text-sm border border-[#DCE3EC] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white px-6 py-3.5 rounded-lg font-bold text-sm border border-white/20 transition-colors"
                 >
                   <span>Pelajari Alur Kerja</span>
-                  <ChevronRight className="w-4 h-4 text-[#0284C7]" />
+                  <ChevronRight className="w-4 h-4 text-[#38BDF8]" />
                 </a>
               </div>
 
-              <div className="pt-6 border-t border-[#DCE3EC] grid grid-cols-3 gap-4 sm:gap-6 max-w-lg tabular-nums">
+              <div className="pt-6 border-t border-white/15 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg tabular-nums">
                 <div>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-[#102A43]">2.200+</p>
-                  <p className="text-xs font-semibold text-slate-500 mt-0.5">Basis Data Pangan</p>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-white">2.200+</p>
+                  <p className="text-xs font-semibold text-slate-300 mt-0.5">Basis Data Pangan</p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-[#0284C7]">3J</p>
-                  <p className="text-xs font-semibold text-slate-500 mt-0.5">Pedoman PERKENI</p>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-[#38BDF8]">3J</p>
+                  <p className="text-xs font-semibold text-slate-300 mt-0.5">Pedoman Nutrisi</p>
                 </div>
                 <div>
-                  <p className="text-2xl sm:text-3xl font-extrabold text-[#102A43]">58%</p>
-                  <p className="text-xs font-semibold text-slate-500 mt-0.5">Turunkan Risiko (DPP)</p>
+                  <p className="text-2xl sm:text-3xl font-extrabold text-white">58%</p>
+                  <p className="text-xs font-semibold text-slate-300 mt-0.5">Turunkan Risiko (DPP)</p>
                 </div>
               </div>
             </div>
 
-            {/* Kolom Kanan: Panel Klinis Terstruktur + Maskot */}
+            {/* Kolom Kanan: Maskot Mengambang Halus + Kartu 3J Interaktif */}
             <div className="lg:col-span-6">
-              <div className="bg-[#F6F8FB] border border-[#DCE3EC] rounded-2xl p-6 sm:p-8">
+              <div className="relative bg-[#0B1F33]/80 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl">
                 <div className="flex flex-col sm:flex-row items-center gap-6">
-                  <div className="w-40 sm:w-44 shrink-0 flex flex-col items-center">
+                  {/* Maskot dengan animasi melayang halus */}
+                  <div className="w-44 sm:w-48 shrink-0 flex flex-col items-center relative">
+                    <div className="absolute inset-4 rounded-full bg-[#0284C7]/25 blur-2xl pointer-events-none" />
                     <img
                       src="/Maskot.png"
                       alt="Maskot Sahabat Predi"
-                      className="w-full h-auto object-contain"
+                      className="w-full h-auto object-contain relative z-10 animate-float-slow drop-shadow-[0_18px_30px_rgba(2,132,199,0.35)]"
                     />
-                    <span className="mt-2 text-[11px] font-bold text-[#102A43] bg-white border border-[#DCE3EC] px-3 py-1 rounded-md">
-                      Sahabat Predi
-                    </span>
                   </div>
 
-                  {/* Preview Nyata Ringkasan Meal Plan 3J */}
-                  <div className="flex-1 w-full bg-white border border-[#DCE3EC] rounded-xl p-4 space-y-3">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                  {/* Preview Animasi Siklus Rencana 3J */}
+                  <div className="flex-1 w-full bg-[#081627]/90 border border-white/10 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
                       <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#0284C7]">
-                          Contoh Rencana 3J
+                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">
+                          Simulasi Jadwal 3J
                         </p>
-                        <p className="text-sm font-extrabold text-[#102A43]">
+                        <p className="text-sm font-extrabold text-white">
                           Target Harian Terukur
                         </p>
                       </div>
-                      <span className="text-xs font-extrabold text-[#102A43] bg-[#F0F4F8] px-2.5 py-1 rounded-md tabular-nums">
+                      <span className="text-xs font-extrabold text-[#7DD3FC] bg-[#0284C7]/20 border border-[#38BDF8]/30 px-2.5 py-1 rounded-md tabular-nums">
                         1.850 kkal
                       </span>
                     </div>
 
                     <div className="space-y-2 text-xs">
-                      <div className="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#F6F8FB] border border-[#DCE3EC]/70">
-                        <div>
-                          <p className="font-bold text-[#102A43]">07:00 • Sarapan</p>
-                          <p className="text-slate-500">Oatmeal Telur Rebus &amp; Sayur</p>
-                        </div>
-                        <span className="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                          GI Rendah
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#F6F8FB] border border-[#DCE3EC]/70">
-                        <div>
-                          <p className="font-bold text-[#102A43]">12:30 • Makan Siang</p>
-                          <p className="text-slate-500">Pepes Ikan Kembung &amp; Nasi Merah</p>
-                        </div>
-                        <span className="font-bold text-[#0369A1] bg-[#E0F2FE] border border-[#BAE6FD] px-2 py-0.5 rounded tabular-nums">
-                          520 kkal
-                        </span>
-                      </div>
-                      <div className="flex items-center justify-between py-1.5 px-2.5 rounded-lg bg-[#F6F8FB] border border-[#DCE3EC]/70">
-                        <div>
-                          <p className="font-bold text-[#102A43]">18:30 • Makan Malam</p>
-                          <p className="text-slate-500">Sup Tahu Jamur &amp; Tumis Bayam</p>
-                        </div>
-                        <span className="font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                          Bebas Alergen
-                        </span>
-                      </div>
+                      {[
+                        {
+                          time: "07:00 • Sarapan",
+                          dish: "Oatmeal Telur Rebus & Sayur",
+                          tag: "GI Rendah",
+                        },
+                        {
+                          time: "12:30 • Makan Siang",
+                          dish: "Pepes Ikan Kembung & Nasi Merah",
+                          tag: "520 kkal",
+                        },
+                        {
+                          time: "18:30 • Makan Malam",
+                          dish: "Sup Tahu Jamur & Tumis Bayam",
+                          tag: "Bebas Alergen",
+                        },
+                      ].map((slot, idx) => {
+                        const isCurrent = activeSlot === idx;
+                        return (
+                          <div
+                            key={slot.time}
+                            className={`flex items-center justify-between py-2 px-3 rounded-lg border transition-all duration-500 ${
+                              isCurrent
+                                ? "bg-[#0284C7]/20 border-[#38BDF8]/60 translate-x-1"
+                                : "bg-white/5 border-white/10 opacity-75"
+                            }`}
+                          >
+                            <div>
+                              <p className="font-bold text-white flex items-center gap-1.5">
+                                <span
+                                  className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                                    isCurrent ? "bg-[#38BDF8]" : "bg-slate-500"
+                                  }`}
+                                />
+                                <span>{slot.time}</span>
+                              </p>
+                              <p className="text-slate-300 mt-0.5">{slot.dish}</p>
+                            </div>
+                            <span className="font-bold text-[#7DD3FC] bg-[#0284C7]/25 border border-[#38BDF8]/30 px-2 py-0.5 rounded tabular-nums shrink-0">
+                              {slot.tag}
+                            </span>
+                          </div>
+                        );
+                      })}
                     </div>
 
-                    <div className="pt-1 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                      <span className="inline-flex items-center gap-1 text-[#102A43]">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#0284C7]" />
+                    <div className="pt-1 flex items-center justify-between text-[11px] font-semibold text-slate-300">
+                      <span className="inline-flex items-center gap-1.5">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#38BDF8]" />
                         Terverifikasi Guardrail Alergi &amp; Komorbid
                       </span>
                     </div>

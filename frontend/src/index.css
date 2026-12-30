@@ -26,6 +26,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+::selection {
+  background-color: #0284C7;
+  color: #FFFFFF;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
 /* Custom animations */
 @keyframes fadeInUp {
   from {
