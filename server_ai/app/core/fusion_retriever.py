@@ -285,8 +285,10 @@ class HybridGraphVectorFusion:
                 effective_recipe_query = user_query
                 if is_alt_followup and chat_history:
                     for h_msg in reversed(chat_history):
-                        if h_msg.get("role") == "user":
-                            h_txt = (h_msg.get("content") or "").strip()
+                        h_role = h_msg.get("role") if isinstance(h_msg, dict) else getattr(h_msg, "role", "")
+                        if h_role == "user":
+                            h_raw = h_msg.get("content") if isinstance(h_msg, dict) else getattr(h_msg, "content", "")
+                            h_txt = (h_raw or "").strip()
                             h_clean = re.sub(r"[^\w\s]", " ", h_txt.lower()).strip()
                             if h_txt and len(h_clean.split()) >= 2 and not any(
                                 p in h_clean for p in ["ada lagi", "apa lagi", "selain itu", "opsi lain", "pilihan lain", "menu lain", "yang lain"]
