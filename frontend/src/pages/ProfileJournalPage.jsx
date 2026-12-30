@@ -699,6 +699,10 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
       month: "2-digit",
       year: "numeric",
     });
+    const uidNum = Number(user?.id) || 1;
+    const ageCode = String(Math.max(15, Number(profile?.usia) || 25)).padStart(2, "0");
+    const genderOffset = profile?.jenis_kelamin === "Perempuan" ? "48" : "12";
+    const nikPatientId = `327304${ageCode}${genderOffset}${String(100000 + ((uidNum * 7919) % 899999)).slice(0, 6)}`;
 
     return (
       <div className="min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB]">
@@ -783,28 +787,28 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
               <div className="flex items-center justify-center gap-2">
                 <img src="/WajahMaskot2.png" alt="PrediaBeat" className="w-6 h-6 object-contain" />
                 <h2 className="text-sm sm:text-base font-black uppercase tracking-[0.14em] text-[#102A43]">
-                  Republik Kesehatan PrediaBeat
+                  KARTU TANDA PASIEN
                 </h2>
               </div>
               <p className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] text-[#0369A1]">
-                Kartu Identitas Klinis Pasien
+                Aplikasi PrediaBeat
               </p>
               <span className="hidden sm:inline-flex items-center gap-1.5 absolute right-5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#102A43] text-white text-[10px] font-bold">
                 Kelengkapan {completenessPct}%
               </span>
             </div>
 
-            {/* Body KTP: Kiri Data Kolom Titik Dua, Kanan Foto Merah/Biru + Stempel */}
-            <div className="relative z-10 p-5 sm:p-7 grid grid-cols-1 md:grid-cols-[1fr_185px] gap-6 items-start">
+            {/* Body KTP: Kiri Data Kolom Titik Dua, Kanan Foto Merah + Stempel */}
+            <div className="relative z-10 p-5 sm:p-7 grid grid-cols-1 md:grid-cols-[1fr_185px] gap-6 items-start md:items-center">
               {/* Kolom Kiri: Format Baris KTP */}
               <div className="space-y-2.5">
-                {/* Baris NIK / No. Rekam Medis */}
+                {/* Baris NIK / No. Rekam Medis 16 Digit */}
                 <div className="flex flex-wrap items-baseline gap-2 pb-1.5 border-b border-[#0284C7]/20">
                   <span className="w-32 sm:w-36 text-xs sm:text-sm font-black tracking-wide text-[#102A43] uppercase">
-                    No. Rekam
+                    ID Pasien
                   </span>
-                  <span className="text-sm sm:text-base font-black text-[#102A43] tracking-wider tabular-nums">
-                    : PB-{String(user?.id || 1).padStart(5, "0")}-3J
+                  <span className="text-sm sm:text-base font-black text-[#102A43] tracking-[0.12em] tabular-nums">
+                    : {nikPatientId}
                   </span>
                 </div>
 
@@ -856,7 +860,7 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                   </div>
                   <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
                     <dt className="text-[#1E3A5F]">Berlaku Hingga</dt>
-                    <dd className="uppercase">: SEUMUR HIDUP (POLA 3J)</dd>
+                    <dd className="uppercase">: SEUMUR HIDUP</dd>
                   </div>
                 </dl>
 

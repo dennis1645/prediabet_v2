@@ -7,6 +7,7 @@ import { showToast } from "../utils/alerts";
 import {
   Home,
   Utensils,
+  CalendarClock,
   Sprout,
   TrendingUp,
   MessageSquareHeart,
@@ -23,7 +24,8 @@ import {
 } from "lucide-react";
 
 const PAGE_TITLES = {
-  "/dashboard": { title: "Dashboard Kesehatan", subtitle: "Ringkasan klinis, target kalori, dan rencana makan 3J" },
+  "/dashboard": { title: "Dashboard Kesehatan", subtitle: "Ringkasan klinis, target kalori, dan progres harian" },
+  "/meal-plan": { title: "Rencana Makan 3J", subtitle: "Jadwal makan harian personal sesuai target kalori" },
   "/menu": { title: "Daftar Makanan", subtitle: "Basis data pangan & indeks glikemik PrediaBeat" },
   "/diet": { title: "Program Diet", subtitle: "Pilihan pola makan klinis terstruktur" },
   "/progress": { title: "Jurnal Harian", subtitle: "Catatan asupan makan dan aktivitas fisik harian" },
@@ -34,20 +36,8 @@ const PAGE_TITLES = {
   "/admin": { title: "Dashboard Admin", subtitle: "Manajemen pengguna dan pemantauan sistem" },
 };
 
-export default function AppShell({ children }) {
-  const { user, profile, logout } = useAuth();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [avatarFailed, setAvatarFailed] = useState(false);
+function SidebarClock() {
   const [now, setNow] = useState(() => new Date());
-
-  const currentPath = location.pathname;
-  const isChatbotPage = currentPath.startsWith("/chatbot");
-
-  useEffect(() => {
-    setAvatarFailed(false);
-  }, [user?.avatar_url]);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
@@ -69,6 +59,36 @@ export default function AppShell({ children }) {
     second: "2-digit",
     hour12: false,
   }).format(now);
+
+  return (
+    <div className="px-4 pt-4 pb-2 shrink-0">
+      <div className="rounded-xl bg-[#102A43] border border-white/10 px-3.5 py-2.5">
+        <div className="flex items-center gap-2 text-[11px] font-semibold text-[#7DD3FC]">
+          <Calendar className="w-3.5 h-3.5 shrink-0" />
+          <span className="truncate">{dateLabel}</span>
+        </div>
+        <div className="flex items-center gap-2 text-sm font-extrabold text-white mt-1 tabular-nums">
+          <Clock className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+          <span>{timeLabel} WIB</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AppShell({ children }) {
+  const { user, profile, logout } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
+  const currentPath = location.pathname;
+  const isChatbotPage = currentPath.startsWith("/chatbot");
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.avatar_url]);
 
   const displayName = (user?.username || "User")
     .replace(/[_.-]+/g, " ")
@@ -112,6 +132,7 @@ export default function AppShell({ children }) {
       ]
     : [
         { to: "/dashboard", label: "Dashboard", icon: Home, match: (p) => p === "/dashboard" },
+        { to: "/meal-plan", label: "Rencana Makan", icon: CalendarClock, match: (p) => p.startsWith("/meal-plan") },
         { to: "/menu", label: "Daftar Makanan", icon: Utensils, match: (p) => p.startsWith("/menu") },
         { to: "/diet", label: "Program Diet", icon: Sprout, match: (p) => p.startsWith("/diet") },
         { to: "/progress", label: "Jurnal Harian", icon: TrendingUp, match: (p) => p.startsWith("/progress") },
@@ -138,7 +159,7 @@ export default function AppShell({ children }) {
     </div>
   );
 
-  const SidebarBody = () => (
+  const sidebarBodyContent = (
     <div className="flex flex-col h-full bg-[#0B192C] text-slate-200 select-none">
       {/* Brand Header */}
       <div className="px-5 h-16 md:h-20 flex items-center justify-between border-b border-white/10 shrink-0">
@@ -170,18 +191,7 @@ export default function AppShell({ children }) {
       </div>
 
       {/* Hari, Tanggal & Jam WIB di Atas Sidebar */}
-      <div className="px-4 pt-4 pb-2 shrink-0">
-        <div className="rounded-xl bg-[#102A43] border border-white/10 px-3.5 py-2.5">
-          <div className="flex items-center gap-2 text-[11px] font-semibold text-[#7DD3FC]">
-            <Calendar className="w-3.5 h-3.5 shrink-0" />
-            <span className="truncate">{dateLabel}</span>
-          </div>
-          <div className="flex items-center gap-2 text-sm font-extrabold text-white mt-1 tabular-nums">
-            <Clock className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
-            <span>{timeLabel} WIB</span>
-          </div>
-        </div>
-      </div>
+      <SidebarClock />
 
       {/* Menu Navigasi */}
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-1">
@@ -256,7 +266,7 @@ export default function AppShell({ children }) {
     <div className="min-h-screen flex bg-[#F6F8FB] text-slate-900">
       {/* Desktop Fixed Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen border-r border-[#1E3A5F] z-40">
-        <SidebarBody />
+        {sidebarBodyContent}
       </aside>
 
       {/* Mobile Drawer Sidebar */}
@@ -267,7 +277,7 @@ export default function AppShell({ children }) {
             onClick={() => setSidebarOpen(false)}
           />
           <aside className="relative w-72 max-w-[85vw] h-full z-10 shadow-2xl">
-            <SidebarBody />
+            {sidebarBodyContent}
           </aside>
         </div>
       )}

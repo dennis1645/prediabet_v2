@@ -9,6 +9,7 @@ import DashboardPage from "./pages/DashboardPage";
 import QuestionnairePage from "./pages/QuestionnairePage";
 import ChatbotPage from "./pages/ChatbotPage";
 import MenuListPage from "./pages/MenuListPage";
+import MealPlanPage from "./pages/MealPlanPage";
 import DietListPage from "./pages/DietListPage";
 import ProgressTrackerPage from "./pages/ProgressTrackerPage";
 import AdminDashboardPage from "./pages/AdminDashboardPage";
@@ -87,6 +88,7 @@ export default function App() {
 
       {/* Halaman Fitur Utama: Mensyaratkan Kuesioner Profil Kesehatan Sudah Lengkap */}
       <Route path="/dashboard" element={<RequireQuestionnaireCompleted><DashboardPage /></RequireQuestionnaireCompleted>} />
+      <Route path="/meal-plan" element={<RequireQuestionnaireCompleted><MealPlanPage /></RequireQuestionnaireCompleted>} />
       <Route path="/menu" element={<RequireQuestionnaireCompleted><MenuListPage /></RequireQuestionnaireCompleted>} />
       <Route path="/diet" element={<RequireQuestionnaireCompleted><DietListPage /></RequireQuestionnaireCompleted>} />
       <Route path="/progress" element={<RequireQuestionnaireCompleted><ProgressTrackerPage /></RequireQuestionnaireCompleted>} />
