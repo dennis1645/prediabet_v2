@@ -34,21 +34,11 @@ export default function LandingPage() {
   const [currentWord, setCurrentWord] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Highlight animasi slot 3J di Hero
-  const [activeSlot, setActiveSlot] = useState(0);
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const slotTimer = setInterval(() => {
-      setActiveSlot((prev) => (prev + 1) % 3);
-    }, 2800);
-    return () => clearInterval(slotTimer);
   }, []);
 
   useEffect(() => {
@@ -109,7 +99,7 @@ export default function LandingPage() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
             ? "bg-white/95 backdrop-blur-md border-b border-[#DCE3EC] shadow-xs"
-            : "bg-transparent border-b border-white/10"
+            : "bg-transparent border-b border-transparent"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -266,16 +256,16 @@ export default function LandingPage() {
       </nav>
 
       {/* ========================================================= */}
-      {/* 2. HERO SECTION (100vh Deep Clinical Blue + Animasi)      */}
+      {/* 2. HERO SECTION (100vh Gradasi Biru + Maskot Besar)       */}
       {/* ========================================================= */}
       <section
         id="home"
-        className="relative w-full min-h-screen flex items-center pt-24 pb-12 lg:py-0 overflow-hidden bg-gradient-to-br from-[#081627] via-[#102A43] to-[#0C4A6E] text-white"
+        className="relative w-full min-h-screen flex items-center pt-24 pb-12 lg:py-0 overflow-hidden bg-gradient-to-br from-[#071324] via-[#102A43] to-[#0C4A6E] text-white"
       >
-        {/* Subtle Architectural Grid Overlay */}
+        {/* Cahaya lembut halus di belakang maskot agar tidak datar */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:44px_44px] pointer-events-none"
+          className="absolute right-[6%] top-1/2 -translate-y-1/2 w-[30rem] h-[30rem] rounded-full bg-[#0284C7]/20 blur-[110px] pointer-events-none"
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
@@ -327,91 +317,19 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Kolom Kanan: Maskot Mengambang Halus + Kartu 3J Interaktif */}
-            <div className="lg:col-span-6">
-              <div className="relative bg-[#0B1F33]/80 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl">
-                <div className="flex flex-col sm:flex-row items-center gap-6">
-                  {/* Maskot dengan animasi melayang halus */}
-                  <div className="w-44 sm:w-48 shrink-0 flex flex-col items-center relative">
-                    <div className="absolute inset-4 rounded-full bg-[#0284C7]/25 blur-2xl pointer-events-none" />
-                    <img
-                      src="/Maskot.png"
-                      alt="Maskot Sahabat Predi"
-                      className="w-full h-auto object-contain relative z-10 animate-float-slow drop-shadow-[0_18px_30px_rgba(2,132,199,0.35)]"
-                    />
-                  </div>
+            {/* Kolom Kanan: Maskot Besar dengan Hiasan Halus */}
+            <div className="lg:col-span-6 flex items-center justify-center relative">
+              <div className="relative flex items-center justify-center w-72 h-72 sm:w-96 sm:h-96 lg:w-[440px] lg:h-[440px]">
+                {/* Lingkaran orbit tipis sebagai hiasan minimal */}
+                <div className="absolute inset-4 rounded-full border border-white/10 pointer-events-none" />
+                <div className="absolute inset-12 rounded-full border border-[#38BDF8]/20 pointer-events-none" />
+                <div className="absolute inset-10 rounded-full bg-gradient-to-tr from-[#0284C7]/25 to-[#38BDF8]/10 blur-2xl pointer-events-none" />
 
-                  {/* Preview Animasi Siklus Rencana 3J */}
-                  <div className="flex-1 w-full bg-[#081627]/90 border border-white/10 rounded-xl p-4 space-y-3">
-                    <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">
-                          Simulasi Jadwal 3J
-                        </p>
-                        <p className="text-sm font-extrabold text-white">
-                          Target Harian Terukur
-                        </p>
-                      </div>
-                      <span className="text-xs font-extrabold text-[#7DD3FC] bg-[#0284C7]/20 border border-[#38BDF8]/30 px-2.5 py-1 rounded-md tabular-nums">
-                        1.850 kkal
-                      </span>
-                    </div>
-
-                    <div className="space-y-2 text-xs">
-                      {[
-                        {
-                          time: "07:00 • Sarapan",
-                          dish: "Oatmeal Telur Rebus & Sayur",
-                          tag: "GI Rendah",
-                        },
-                        {
-                          time: "12:30 • Makan Siang",
-                          dish: "Pepes Ikan Kembung & Nasi Merah",
-                          tag: "520 kkal",
-                        },
-                        {
-                          time: "18:30 • Makan Malam",
-                          dish: "Sup Tahu Jamur & Tumis Bayam",
-                          tag: "Bebas Alergen",
-                        },
-                      ].map((slot, idx) => {
-                        const isCurrent = activeSlot === idx;
-                        return (
-                          <div
-                            key={slot.time}
-                            className={`flex items-center justify-between py-2 px-3 rounded-lg border transition-all duration-500 ${
-                              isCurrent
-                                ? "bg-[#0284C7]/20 border-[#38BDF8]/60 translate-x-1"
-                                : "bg-white/5 border-white/10 opacity-75"
-                            }`}
-                          >
-                            <div>
-                              <p className="font-bold text-white flex items-center gap-1.5">
-                                <span
-                                  className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                                    isCurrent ? "bg-[#38BDF8]" : "bg-slate-500"
-                                  }`}
-                                />
-                                <span>{slot.time}</span>
-                              </p>
-                              <p className="text-slate-300 mt-0.5">{slot.dish}</p>
-                            </div>
-                            <span className="font-bold text-[#7DD3FC] bg-[#0284C7]/25 border border-[#38BDF8]/30 px-2 py-0.5 rounded tabular-nums shrink-0">
-                              {slot.tag}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    <div className="pt-1 flex items-center justify-between text-[11px] font-semibold text-slate-300">
-                      <span className="inline-flex items-center gap-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#38BDF8]" />
-                        Terverifikasi Guardrail Alergi &amp; Komorbid
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                <img
+                  src="/Maskot.png"
+                  alt="Maskot Sahabat Predi"
+                  className="w-64 sm:w-80 lg:w-[370px] h-auto object-contain relative z-10 animate-float-slow drop-shadow-[0_24px_40px_rgba(2,132,199,0.35)]"
+                />
               </div>
             </div>
           </div>
