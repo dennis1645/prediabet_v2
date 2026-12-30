@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import { showToast } from "../utils/alerts";
 import {
   ArrowRight,
   ShieldCheck,
-  Activity,
   Apple,
   Clock,
   Scale,
@@ -16,6 +15,39 @@ import {
   X,
   HelpCircle,
 } from "lucide-react";
+
+function Reveal({ children, className = "", delay = 0 }) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out will-change-transform ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 export default function LandingPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -89,6 +121,15 @@ export default function LandingPage() {
     setOpenFaq(openFaq === index ? null : index);
   };
 
+  const scrollToSection = (e, id) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className="bg-[#F6F8FB] text-slate-900 relative min-h-screen flex flex-col justify-between selection:bg-[#0284C7] selection:text-white">
       {/* ========================================================= */}
@@ -127,30 +168,35 @@ export default function LandingPage() {
             >
               <a
                 href="#home"
+                onClick={(e) => scrollToSection(e, "home")}
                 className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
               >
                 Beranda
               </a>
               <a
                 href="#cara-kerja"
+                onClick={(e) => scrollToSection(e, "cara-kerja")}
                 className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
               >
                 Cara Kerja
               </a>
               <a
                 href="#fitur"
+                onClick={(e) => scrollToSection(e, "fitur")}
                 className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
               >
                 Metode 3J
               </a>
               <a
                 href="#faq"
+                onClick={(e) => scrollToSection(e, "faq")}
                 className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
               >
                 Tanya Jawab (FAQ)
               </a>
               <a
                 href="#aplikasi"
+                onClick={(e) => scrollToSection(e, "aplikasi")}
                 className={`transition-colors ${scrolled ? "hover:text-[#0284C7]" : "hover:text-white"}`}
               >
                 Aplikasi
@@ -293,6 +339,7 @@ export default function LandingPage() {
                 </Link>
                 <a
                   href="#cara-kerja"
+                  onClick={(e) => scrollToSection(e, "cara-kerja")}
                   className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white px-6 py-3.5 rounded-lg font-bold text-sm border border-white/20 transition-colors"
                 >
                   <span>Pelajari Alur Kerja</span>
@@ -342,20 +389,23 @@ export default function LandingPage() {
         id="cara-kerja"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 w-full"
       >
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7] mb-2">
-            Alur Klinis Terstruktur
-          </p>
-          <h2 className="text-3xl md:text-4xl font-extrabold text-[#102A43] tracking-tight">
-            3 Langkah Menuju Gula Darah Stabil
-          </h2>
-          <p className="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
-            Tidak perlu bingung mengatur pola makan. Prediabeat memandu Anda langkah demi langkah dengan pendekatan personalisasi klinis.
-          </p>
-        </div>
+        <Reveal>
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7] mb-2">
+              Alur Klinis Terstruktur
+            </p>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-[#102A43] tracking-tight">
+              3 Langkah Menuju Gula Darah Stabil
+            </h2>
+            <p className="text-slate-600 text-sm md:text-base mt-3 leading-relaxed">
+              Tidak perlu bingung mengatur pola makan. Prediabeat memandu Anda langkah demi langkah dengan pendekatan personalisasi klinis.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white border border-[#DCE3EC] rounded-xl p-7 flex flex-col justify-between">
+          <Reveal delay={0}>
+            <div className="h-full bg-white border border-[#DCE3EC] rounded-xl p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-[#102A43] text-white flex items-center justify-center font-extrabold text-base tabular-nums">
@@ -376,9 +426,11 @@ export default function LandingPage() {
               <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />
               <span>Skor Risiko Klinis Dihitung Seketika</span>
             </div>
-          </div>
+            </div>
+          </Reveal>
 
-          <div className="bg-white border border-[#DCE3EC] rounded-xl p-7 flex flex-col justify-between">
+          <Reveal delay={100}>
+            <div className="h-full bg-white border border-[#DCE3EC] rounded-xl p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-[#0284C7] text-white flex items-center justify-center font-extrabold text-base tabular-nums">
@@ -399,9 +451,11 @@ export default function LandingPage() {
               <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />
               <span>Variasi Menu Bisa Diacak Kapan Saja</span>
             </div>
-          </div>
+            </div>
+          </Reveal>
 
-          <div className="bg-white border border-[#DCE3EC] rounded-xl p-7 flex flex-col justify-between">
+          <Reveal delay={200}>
+            <div className="h-full bg-white border border-[#DCE3EC] rounded-xl p-7 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div className="w-11 h-11 rounded-lg bg-[#102A43] text-white flex items-center justify-center font-extrabold text-base tabular-nums">
@@ -422,7 +476,8 @@ export default function LandingPage() {
               <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />
               <span>Health Score Mingguan Terpantau</span>
             </div>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -433,7 +488,7 @@ export default function LandingPage() {
         id="fitur"
         className="w-full py-16 md:py-20 bg-white border-y border-[#DCE3EC]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Reveal className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7] mb-2">
               Metode Klinis 3J
@@ -483,7 +538,7 @@ export default function LandingPage() {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ========================================================= */}
@@ -493,6 +548,7 @@ export default function LandingPage() {
         id="faq"
         className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 w-full"
       >
+        <Reveal>
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#0284C7] mb-2">
             <HelpCircle className="w-3.5 h-3.5" />
@@ -547,6 +603,7 @@ export default function LandingPage() {
             );
           })}
         </div>
+        </Reveal>
       </section>
 
       {/* ========================================================= */}
@@ -556,6 +613,7 @@ export default function LandingPage() {
         id="aplikasi"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 w-full"
       >
+        <Reveal>
         <div className="bg-white border border-[#DCE3EC] rounded-2xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
           <div className="w-full lg:w-5/12 flex justify-center">
             <img
@@ -623,12 +681,14 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ========================================================= */}
       {/* 7. CTA BANNER PRA-FOOTER (DEEP CLINICAL NAVY)             */}
       {/* ========================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <Reveal>
         <div className="rounded-2xl bg-[#102A43] px-8 pt-8 pb-8 sm:px-12 sm:pt-12 sm:pb-0 lg:px-14 lg:pt-14 text-white border border-[#1E3A5F]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 pb-4 sm:pb-12 text-left space-y-4">
@@ -668,6 +728,7 @@ export default function LandingPage() {
             </div>
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* ========================================================= */}

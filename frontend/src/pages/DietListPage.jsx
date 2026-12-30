@@ -236,7 +236,7 @@ export default function DietListPage() {
         {/* 2 Banner Atas */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10">
           {/* Card Target Kalori */}
-          <div className="bg-white/90 backdrop-blur-xl rounded-3xl border border-slate-100 shadow-sm p-6 flex flex-col justify-between">
+          <div className="bg-white  rounded-3xl border border-slate-100 shadow-sm p-6 flex flex-col justify-between">
             <div>
               <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">
                 Target Kalori Harian
@@ -271,7 +271,7 @@ export default function DietListPage() {
           <div className="lg:col-span-2 bg-[#102A43] rounded-3xl shadow-xl shadow-slate-900/10 p-6 md:p-8 text-white relative overflow-hidden">
             <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
-                <div className="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-emerald-100 mb-3 border border-white/20">
+                <div className="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-emerald-100 mb-3 border border-[#DCE3EC]/20">
                   <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
                   Rekomendasi Utama Aktif ({topMatchScore}% Match)
                 </div>
@@ -285,7 +285,7 @@ export default function DietListPage() {
               </div>
 
               {activeDietId === availableDiet.id ? (
-                <div className="bg-white/20 border border-white/30 text-white px-6 py-3 rounded-2xl font-black text-sm shrink-0 flex items-center gap-2">
+                <div className="bg-white/20 border border-[#DCE3EC]/30 text-white px-6 py-3 rounded-2xl font-black text-sm shrink-0 flex items-center gap-2">
                   <Check className="w-4 h-4 stroke-[3]" />
                   Sedang Aktif
                 </div>
@@ -311,12 +311,12 @@ export default function DietListPage() {
             return (
               <div
                 key={diet.id}
-                className={`bg-white/90 backdrop-blur-xl rounded-3xl overflow-hidden shadow-sm border transition-all flex flex-col justify-between group ${
+                className={`bg-white  rounded-3xl overflow-hidden shadow-sm border transition-all flex flex-col justify-between group ${
                   isComingSoon
                     ? "border-slate-200/80 opacity-85"
                     : isActive
                     ? "border-emerald-500 ring-2 ring-[#0284C7]/30 shadow-xl"
-                    : "border-slate-100 hover:shadow-xl hover:-translate-y-1"
+                    : "border-slate-100 hover:shadow-xl "
                 }`}
               >
                 <div className="relative h-56 bg-slate-100 overflow-hidden">
@@ -327,7 +327,7 @@ export default function DietListPage() {
                       isComingSoon ? "grayscale-[35%]" : "group-hover:scale-105"
                     }`}
                   />
-                  <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-800 shadow-sm">
+                  <div className="absolute top-4 left-4 bg-white  px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-800 shadow-sm">
                     {diet.kategori}
                   </div>
                   {isComingSoon ? (
@@ -427,7 +427,7 @@ export default function DietListPage() {
 
       {/* MODAL PENGATURAN & SKRINING KEAMANAN INTERMITTENT FASTING */}
       {showIfModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 -xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-100 overflow-hidden my-8">
             <div className="bg-[#102A43] text-white px-6 py-5 flex items-center justify-between">
               <div>

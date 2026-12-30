@@ -235,7 +235,7 @@ export default function DashboardPage() {
         {/* 1. REMINDER UPDATE PROFIL (Hanya muncul >= 30 hari)        */}
         {/* ========================================================= */}
         {liveData?.needsUpdate && (
-          <div className="mb-8 bg-white/80 backdrop-blur-xl rounded-[1.75rem] p-5 md:p-6 border-l-4 border-amber-400 border border-slate-200/60 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5 animate-fade-in">
+          <div className="mb-8 bg-white  rounded-xl p-5 md:p-6 border-l-4 border-amber-400 border border-slate-200/60 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5 animate-fade-in">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl shrink-0 shadow-xs">
                 <Bell className="w-6 h-6 text-amber-600" />
@@ -255,7 +255,7 @@ export default function DashboardPage() {
             </div>
             <Link
               to="/questionnaire"
-              className="shrink-0 w-full md:w-auto text-center bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-extrabold text-sm transition-all shadow-lg shadow-amber-500/20 hover:-translate-y-0.5"
+              className="shrink-0 w-full md:w-auto text-center bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl font-extrabold text-sm transition-all shadow-lg shadow-amber-500/20 "
             >
               Perbarui Sekarang
             </Link>
@@ -263,49 +263,41 @@ export default function DashboardPage() {
         )}
 
         {/* ========================================================= */}
-        {/* 2. HERO GREETING (Sesuai dashboard.html)                  */}
+        {/* 2. HEADER KLINIS RINGKAS (No AI Slop Hero Banner)         */}
         {/* ========================================================= */}
-        <section className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 p-6 md:p-8 lg:p-10 text-white shadow-2xl shadow-slate-900/10 mb-8 animate-fade-in">
-          <div className="absolute inset-0 opacity-20 pointer-events-none">
-            <div className="absolute -top-24 -right-16 w-72 h-72 bg-white rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 left-1/3 w-96 h-32 bg-[#BAE6FD]/40 rounded-full blur-3xl"></div>
-          </div>
-          
-          <div className="relative grid grid-cols-1 lg:grid-cols-[1.25fr_.75fr] gap-8 items-center">
+        <section className="bg-white border border-[#DCE3EC] rounded-xl p-5 sm:p-6 mb-6 shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_.8fr] gap-6 items-center">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/20 px-3.5 py-1.5 text-xs font-bold mb-5 backdrop-blur">
-                <span className="w-2 h-2 rounded-full bg-lime-300 animate-pulse"></span>
-                <span>Dashboard Kesehatan Aktif</span>
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0284C7] mb-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#0284C7]"></span>
+                <span>Ringkasan Klinis Harian</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
-                Halo, {formatDisplayName(profile?.nama || user?.username)} 👋<br />
-                <span className="text-emerald-100">menu harianmu siap.</span>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102A43] tracking-tight leading-snug">
+                Selamat datang, {formatDisplayName(profile?.nama || user?.username)}
               </h1>
-              <p className="mt-4 text-emerald-50/90 text-sm md:text-base leading-relaxed max-w-2xl font-normal">
-                Target kalori, makronutrien, jadwal makan teratur, diet aktif, dan rekomendasi hidangan hari ini telah disesuaikan dengan panduan medis PERKENI.
+              <p className="mt-1.5 text-slate-600 text-sm leading-relaxed max-w-xl">
+                Target kalori, makronutrien, jadwal makan 3J, dan rekomendasi menu hari ini disesuaikan dengan profil medis Anda.
               </p>
             </div>
 
-            {/* Status Pills Widget */}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-3xl bg-white/15 border border-white/20 backdrop-blur p-5">
-                <p className="text-xs font-bold text-emerald-100 uppercase tracking-wider mb-2">Pola Makan</p>
-                <div className="text-2xl font-black">Normal 3J</div>
-                <p className="text-xs text-emerald-100 mt-1">{analysis.frekuensi_makan || "3x makan utama"}</p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 tabular-nums">
+              <div className="rounded-lg bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
+                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Pola Makan</p>
+                <div className="text-base sm:text-lg font-extrabold text-[#102A43] mt-1">Normal 3J</div>
+                <p className="text-[11px] text-slate-500 mt-0.5 truncate">{analysis.frekuensi_makan || "3x makan utama"}</p>
               </div>
 
-              <div className="rounded-3xl bg-white/15 border border-white/20 backdrop-blur p-5">
-                <p className="text-xs font-bold text-emerald-100 uppercase tracking-wider mb-2">Skor Risiko</p>
-                <div className="text-3xl font-black">{analysis.skor_risiko || "68"}</div>
-                <p className="text-xs text-emerald-100 mt-1 truncate">{analysis.kategori_risiko || "Prediabetes"}</p>
+              <div className="rounded-lg bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
+                <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Skor Risiko</p>
+                <div className="text-xl sm:text-2xl font-extrabold text-[#102A43] mt-0.5">{analysis.skor_risiko || "68"}</div>
+                <p className="text-[11px] text-slate-500 mt-0.5 truncate">{analysis.kategori_risiko || "Prediabetes"}</p>
               </div>
 
-              <div className="col-span-2 rounded-3xl bg-white/15 border border-white/20 backdrop-blur p-5">
-                <p className="text-xs font-bold text-emerald-100 uppercase tracking-wider mb-1">Status Diet Aktif</p>
-                <div className="text-xl font-black">{analysis.active_diet_label || "Diet Mediterania"}</div>
-                <p className="text-xs text-emerald-100 mt-1 leading-relaxed">
-                  Pola makan seimbang kaya serat dan rendah indeks glikemik untuk stabilisasi insulin.
-                </p>
+              <div className="col-span-2 sm:col-span-1 rounded-lg bg-[#F0F4F8] border border-[#BAE6FD] p-3.5">
+                <p className="text-[11px] font-bold text-[#0369A1] uppercase tracking-wider">Diet Aktif</p>
+                <div className="text-sm font-extrabold text-[#102A43] mt-1 line-clamp-2">
+                  {analysis.active_diet_label || "Pola Seimbang 3J"}
+                </div>
               </div>
             </div>
           </div>
@@ -314,16 +306,13 @@ export default function DashboardPage() {
         {/* ========================================================= */}
         {/* 3. HEALTH SCORE MINGGU INI & RINGKASAN PROGRESS           */}
         {/* ========================================================= */}
-        <section className="rounded-[2rem] p-5 md:p-7 mb-8 border border-[#DCE3EC] bg-white/95 backdrop-blur-xl relative overflow-hidden shadow-sm animate-fade-in">
-          <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#E0F2FE] blur-3xl pointer-events-none"></div>
-          <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#E0F2FE] blur-3xl pointer-events-none"></div>
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-8 items-stretch">
+        <section className="rounded-xl p-5 md:p-6 mb-6 border border-[#DCE3EC] bg-white shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-6 items-stretch">
             
             {/* Kiri: Health Score Widget */}
             <div className="flex flex-col justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#F0F4F8] border border-[#DCE3EC] px-3.5 py-1.5 text-[11px] font-black uppercase tracking-wider text-[#0369A1] mb-4">
+                <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0284C7] mb-3">
                   <HeartPulse className="w-4 h-4 text-[#0284C7]" />
                   <span>Health Score Minggu Ini</span>
                 </div>
@@ -364,14 +353,14 @@ export default function DashboardPage() {
               <div className="flex flex-col sm:flex-row gap-3 mt-6">
                 <Link
                   to="/progress"
-                  className="inline-flex justify-center items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-5 py-3 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 text-sm"
+                  className="inline-flex justify-center items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black px-5 py-3 rounded-2xl shadow-lg transition-all  text-sm"
                 >
                   <span>Lihat Detail Progress</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   to="/chatbot"
-                  className="inline-flex justify-center items-center gap-2 bg-white hover:bg-[#F0F4F8] border border-[#BAE6FD] text-[#0369A1] font-black px-5 py-3 rounded-2xl transition-all hover:-translate-y-0.5 text-sm"
+                  className="inline-flex justify-center items-center gap-2 bg-white hover:bg-[#F0F4F8] border border-[#BAE6FD] text-[#0369A1] font-black px-5 py-3 rounded-2xl transition-all  text-sm"
                 >
                   <span>Tanya Sahabat Predi</span>
                 </Link>
@@ -379,7 +368,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Kanan: Ringkasan Progress Grid */}
-            <div className="rounded-[1.75rem] bg-slate-50/90 border border-slate-100 p-5 flex flex-col justify-between">
+            <div className="rounded-xl bg-slate-50/90 border border-slate-100 p-5 flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <div>
@@ -455,90 +444,78 @@ export default function DashboardPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 4. SUMMARY CARDS (BMI, RISIKO, TARGET KALORI, TDEE)       */}
+        {/* 4. SUMMARY CARDS (BMI + BBI, RISIKO, TARGET KALORI, TDEE) */}
         {/* ========================================================= */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+        <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6 tabular-nums">
           
-          {/* Card 1: BMI */}
-          <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-[1.75rem] p-6 relative overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
-            <div className="absolute -right-8 -top-8 w-28 h-28 bg-[#E0F2FE] rounded-full blur-2xl pointer-events-none"></div>
-            <div className="relative">
-              <div className="w-12 h-12 rounded-2xl bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center text-xl mb-4">
-                <Scale className="w-6 h-6 text-[#0284C7]" />
-              </div>
-              <p className="text-xs font-black text-slate-400 uppercase tracking-wider">BMI Anda</p>
-              <div className="text-4xl font-black text-slate-800 mt-1">{currentAnalysis.bmi || 0}</div>
-              <span className="inline-flex mt-3 bg-[#F0F4F8] text-[#0369A1] border border-[#DCE3EC] text-xs font-extrabold px-3 py-1 rounded-full">
-                {currentAnalysis.status_bmi || currentAnalysis.kategori_bmi || "Normal"}
-              </span>
-              {(() => {
-                const bbiVal = Number(currentAnalysis.bbi || 0);
-                if (!bbiVal) return null;
-                const selisih = Number(currentAnalysis.selisih_bbi ?? 0);
-                const selisihLabel =
-                  Math.abs(selisih) < 0.5
-                    ? "Ideal"
-                    : selisih > 0
-                    ? `+${selisih} kg dari ideal`
-                    : `${selisih} kg dari ideal`;
-                return (
-                  <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                    <span className="font-bold text-slate-500">BBI (Ideal):</span>
-                    <span className="font-black text-slate-800">
-                      {bbiVal} kg <span className="font-semibold text-slate-500">({selisihLabel})</span>
-                    </span>
-                  </div>
-                );
-              })()}
+          {/* Card 1: BMI & BBI */}
+          <div className="bg-white border border-[#DCE3EC] rounded-xl p-5 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center mb-3.5">
+              <Scale className="w-5 h-5" />
             </div>
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">BMI Anda</p>
+            <div className="text-3xl font-extrabold text-[#102A43] mt-1">{currentAnalysis.bmi || 0}</div>
+            <span className="inline-flex mt-2.5 bg-[#F0F4F8] text-[#0369A1] border border-[#DCE3EC] text-xs font-bold px-2.5 py-0.5 rounded-md">
+              {currentAnalysis.status_bmi || currentAnalysis.kategori_bmi || "Normal"}
+            </span>
+            {(() => {
+              const bbiVal = Number(currentAnalysis.bbi || 0);
+              if (!bbiVal) return null;
+              const selisih = Number(currentAnalysis.selisih_bbi ?? 0);
+              const selisihLabel =
+                Math.abs(selisih) < 0.5
+                  ? "Ideal"
+                  : selisih > 0
+                  ? `+${selisih} kg dari ideal`
+                  : `${selisih} kg dari ideal`;
+              return (
+                <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                  <span className="font-semibold text-slate-500">BBI (Ideal):</span>
+                  <span className="font-bold text-[#102A43]">
+                    {bbiVal} kg <span className="font-medium text-slate-500">({selisihLabel})</span>
+                  </span>
+                </div>
+              );
+            })()}
           </div>
 
           {/* Card 2: Risiko Diabetes */}
-          <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-[1.75rem] p-6 relative overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
-            <div className="absolute -right-8 -top-8 w-28 h-28 bg-rose-100 rounded-full blur-2xl pointer-events-none"></div>
-            <div className="relative">
-              <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl mb-4">
-                <HeartPulse className="w-6 h-6 text-rose-600" />
-              </div>
-              <p className="text-xs font-black text-slate-400 uppercase tracking-wider">Risiko Diabetes</p>
-              <div className="text-4xl font-black text-slate-800 mt-1">{currentAnalysis.skor_risiko ?? 0}</div>
-              <span className="inline-flex mt-3 bg-rose-50 text-rose-700 border border-rose-100 text-xs font-extrabold px-3 py-1 rounded-full">
-                {currentAnalysis.kategori_risiko || "Rendah"}
-              </span>
+          <div className="bg-white border border-[#DCE3EC] rounded-xl p-5 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-rose-50 text-[#D94E41] flex items-center justify-center mb-3.5">
+              <HeartPulse className="w-5 h-5" />
             </div>
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Risiko Diabetes</p>
+            <div className="text-3xl font-extrabold text-[#102A43] mt-1">{currentAnalysis.skor_risiko ?? 0}</div>
+            <span className="inline-flex mt-2.5 bg-rose-50 text-[#D94E41] border border-rose-200 text-xs font-bold px-2.5 py-0.5 rounded-md">
+              {currentAnalysis.kategori_risiko || "Rendah"}
+            </span>
           </div>
 
           {/* Card 3: Target Kalori */}
-          <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-[1.75rem] p-6 relative overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
-            <div className="absolute -right-8 -top-8 w-28 h-28 bg-[#E0F2FE] rounded-full blur-2xl pointer-events-none"></div>
-            <div className="relative">
-              <div className="w-12 h-12 rounded-2xl bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center text-xl mb-4">
-                <Flame className="w-6 h-6 text-[#0284C7]" />
-              </div>
-              <p className="text-xs font-black text-slate-400 uppercase tracking-wider">Target Kalori</p>
-              <div className="text-4xl font-black text-slate-800 mt-1">{currentAnalysis.target_kalori || 1850}</div>
-              <div className="flex flex-wrap gap-2 mt-3">
-                <span className="bg-[#F0F4F8] text-[#0369A1] border border-[#DCE3EC] text-xs font-extrabold px-3 py-1 rounded-full">
-                  kkal / hari
-                </span>
-                <span className="bg-amber-50 text-amber-700 border border-amber-100 text-xs font-extrabold px-3 py-1 rounded-full">
-                  {diffCal < 0 ? `Defisit ${Math.abs(diffCal)} kkal` : "Sesuai TDEE"}
-                </span>
-              </div>
+          <div className="bg-white border border-[#DCE3EC] rounded-xl p-5 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-[#E0F2FE] text-[#0284C7] flex items-center justify-center mb-3.5">
+              <Flame className="w-5 h-5" />
+            </div>
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Target Kalori</p>
+            <div className="text-3xl font-extrabold text-[#102A43] mt-1">{currentAnalysis.target_kalori || 1850}</div>
+            <div className="flex flex-wrap gap-1.5 mt-2.5">
+              <span className="bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] text-xs font-bold px-2.5 py-0.5 rounded-md">
+                kkal / hari
+              </span>
+              <span className="bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-2.5 py-0.5 rounded-md">
+                {diffCal < 0 ? `Defisit ${Math.abs(diffCal)} kkal` : "Sesuai TDEE"}
+              </span>
             </div>
           </div>
 
           {/* Card 4: TDEE */}
-          <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-[1.75rem] p-6 relative overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
-            <div className="absolute -right-8 -top-8 w-28 h-28 bg-cyan-100 rounded-full blur-2xl pointer-events-none"></div>
-            <div className="relative">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-xl mb-4">
-                <Zap className="w-6 h-6 text-cyan-600" />
-              </div>
-              <p className="text-xs font-black text-slate-400 uppercase tracking-wider">TDEE</p>
-              <div className="text-4xl font-black text-slate-800 mt-1">{currentAnalysis.tdee || 2150}</div>
-              <p className="text-xs text-slate-500 font-semibold mt-3">Estimasi pembakaran energi harian.</p>
+          <div className="bg-white border border-[#DCE3EC] rounded-xl p-5 shadow-xs">
+            <div className="w-10 h-10 rounded-lg bg-[#F0F4F8] text-[#102A43] flex items-center justify-center mb-3.5">
+              <Zap className="w-5 h-5" />
             </div>
+            <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">TDEE</p>
+            <div className="text-3xl font-extrabold text-[#102A43] mt-1">{currentAnalysis.tdee || 2150}</div>
+            <p className="text-xs text-slate-500 font-medium mt-2.5">Estimasi pembakaran energi harian.</p>
           </div>
 
         </section>
@@ -549,7 +526,7 @@ export default function DashboardPage() {
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
           
           {/* Kiri (2 Kolom): Target Makro & Pola Makan */}
-          <div className="lg:col-span-2 bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.06)]">
+          <div className="lg:col-span-2 bg-white  border border-[#DCE3EC] rounded-xl p-6 md:p-8 shadow-xs">
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-7">
               <div>
                 <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
@@ -718,7 +695,7 @@ export default function DashboardPage() {
                       <span className="text-xs font-black text-[#0284C7]">{proteinProgress}%</span>
                     </div>
                     <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-1.5">
-                      <div className="h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-500 transition-all" style={{ width: `${proteinProgress}%` }}></div>
+                      <div className="h-full rounded-full bg-[#0284C7] transition-all" style={{ width: `${proteinProgress}%` }}></div>
                     </div>
                     <p className="text-[11px] text-slate-400 font-medium">Porsi target: {proteinPct}% energi harian</p>
                   </div>
@@ -734,7 +711,7 @@ export default function DashboardPage() {
                       <span className="text-xs font-black text-[#0284C7]">{lemakProgress}%</span>
                     </div>
                     <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-1.5">
-                      <div className="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all" style={{ width: `${lemakProgress}%` }}></div>
+                      <div className="h-full rounded-full bg-[#102A43] transition-all" style={{ width: `${lemakProgress}%` }}></div>
                     </div>
                     <p className="text-[11px] text-slate-400 font-medium">Porsi target: {lemakPct}% energi harian</p>
                   </div>
@@ -749,11 +726,11 @@ export default function DashboardPage() {
           </div>
 
           {/* Kanan (1 Kolom): ASIDE MASCOT & CHAT (Sesuai aside dashboard.html) */}
-          <aside className="bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-7 flex flex-col justify-between overflow-hidden relative shadow-[0_24px_70px_rgba(15,23,42,0.06)]">
-            <div className="absolute -top-20 -right-20 w-44 h-44 bg-[#BAE6FD]/40 rounded-full blur-3xl pointer-events-none"></div>
+          <aside className="bg-white  border border-[#DCE3EC] rounded-xl p-6 md:p-7 flex flex-col justify-between overflow-hidden relative shadow-xs">
+            
             
             <div className="relative flex-1 flex flex-col">
-              <div className="rounded-[1.75rem] bg-[#102A43] p-6 text-white text-center overflow-hidden relative mb-5 shadow-lg shadow-slate-900/10">
+              <div className="rounded-xl bg-[#102A43] p-6 text-white text-center overflow-hidden relative mb-5 shadow-lg shadow-slate-900/10">
                 <div className="relative">
                   <img
                     src="/WajahMaskot2.png"
@@ -769,7 +746,7 @@ export default function DashboardPage() {
 
               <Link
                 to="/chatbot"
-                className="w-full inline-flex justify-center items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black py-3.5 px-5 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 text-sm"
+                className="w-full inline-flex justify-center items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black py-3.5 px-5 rounded-2xl shadow-lg transition-all  text-sm"
               >
                 <span>Mulai Konsultasi Chat</span>
                 <ArrowRight className="w-4 h-4" />
@@ -811,7 +788,7 @@ export default function DashboardPage() {
           return (
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 animate-fade-in">
               {/* Kiri: Grafik Kalori, Makro & Pengingat Olahraga 150 mnt/minggu */}
-              <div className="lg:col-span-7 bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-7 shadow-[0_20px_60px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-5">
+              <div className="lg:col-span-7 bg-white  border border-[#DCE3EC] rounded-xl p-6 md:p-7 shadow-xs flex flex-col justify-between gap-5">
                 <div>
                   <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
                     Grafik Nutrisi &amp; Aktivitas
@@ -977,7 +954,7 @@ export default function DashboardPage() {
               </div>
 
               {/* Kanan: Isi Piringku (Kemenkes RI) & Referensi Porsi Harian */}
-              <div className="lg:col-span-5 bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-7 shadow-[0_20px_60px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-4">
+              <div className="lg:col-span-5 bg-white  border border-[#DCE3EC] rounded-xl p-6 md:p-7 shadow-xs flex flex-col justify-between gap-4">
                 <div>
                   <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
                     Panduan Kemenkes RI
@@ -1075,7 +1052,7 @@ export default function DashboardPage() {
                 type="button"
                 onClick={handleRegenerateMenu}
                 disabled={shuffling}
-                className="group inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-[#102A43] text-white px-5 py-3 rounded-2xl font-black shadow-xl shadow-slate-900/10 transition-all hover:-translate-y-0.5 cursor-pointer disabled:opacity-75 text-sm"
+                className="group inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-[#102A43] text-white px-5 py-3 rounded-2xl font-black shadow-xl shadow-slate-900/10 transition-all  cursor-pointer disabled:opacity-75 text-sm"
               >
                 <RotateCw className={`w-4 h-4 ${shuffling ? "animate-spin" : "group-hover:rotate-180 transition-transform duration-500"}`} />
                 <span>{shuffling ? "Mengacak Menu..." : "Ganti Menu"}</span>
@@ -1107,12 +1084,12 @@ export default function DashboardPage() {
                 return (
                   <article
                     key={idx}
-                    className={`bg-white/85 backdrop-blur-xl border rounded-[2rem] p-5 md:p-6 shadow-[0_14px_40px_rgba(15,23,42,0.055)] hover:-translate-y-0.5 transition-all ${
+                    className={`bg-white  border rounded-xl p-5 md:p-6 shadow-xs  transition-all ${
                       isConsumed
                         ? matchesPlanned
                           ? "border-[#0284C7] ring-1 ring-[#0284C7]/30"
                           : "border-teal-300 ring-1 ring-teal-400/30"
-                        : "border-white"
+                        : "border-[#DCE3EC]"
                     }`}
                   >
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
@@ -1213,7 +1190,7 @@ export default function DashboardPage() {
                         return (
                           <div
                             key={itemIdx}
-                            className={`rounded-[1.65rem] bg-white border overflow-hidden shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col relative ${
+                            className={`rounded-xl bg-white border overflow-hidden shadow-2xs hover:shadow-md  transition-all flex flex-col relative ${
                               itemConsumed ? "border-[#0284C7] ring-2 ring-[#0284C7]/30" : "border-slate-200/80"
                             }`}
                           >
@@ -1233,7 +1210,7 @@ export default function DashboardPage() {
                               )}
                               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none"></div>
                               
-                              <span className="absolute top-3 left-3 bg-slate-900/80 backdrop-blur text-white text-[10px] font-black px-3 py-1 rounded-full">
+                              <span className="absolute top-3 left-3 bg-slate-900/80  text-white text-[10px] font-black px-3 py-1 rounded-full">
                                 {slot.waktu}
                               </span>
 
@@ -1243,7 +1220,7 @@ export default function DashboardPage() {
                                   <span>Sudah Dimakan</span>
                                 </span>
                               ) : (
-                                <span className="absolute bottom-3 right-3 bg-white/95 text-amber-600 border border-white text-[11px] font-black px-3 py-1.5 rounded-full shadow-xs">
+                                <span className="absolute bottom-3 right-3 bg-white text-amber-600 border border-[#DCE3EC] text-[11px] font-black px-3 py-1.5 rounded-full shadow-xs">
                                   {item.kalori} kkal
                                 </span>
                               )}
@@ -1296,7 +1273,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Disclaimer Medis Bawah */}
-            <div className="mt-8 bg-white/80 backdrop-blur-md rounded-[1.75rem] p-5 text-center border border-slate-200/70 shadow-2xs">
+            <div className="mt-8 bg-white  rounded-xl p-5 text-center border border-slate-200/70 shadow-2xs">
               <p className="text-xs text-slate-500 font-medium leading-relaxed max-w-3xl mx-auto">
                 ⚠️ Rekomendasi nutrisi ini bersifat informatif berbasis dataset klinis metode 3J. Konsultasikan dengan dokter spesialis atau ahli gizi klinis untuk intervensi medis personal lebih lanjut.
               </p>
