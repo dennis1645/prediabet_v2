@@ -560,16 +560,15 @@ export default function LandingPage() {
           <div className="w-full lg:w-5/12 flex justify-center">
             <img
               src="/Hp.jpg"
-              alt="Aplikasi Prediabetes Mockup"
-              className="w-64 sm:w-72 md:w-80 rounded-2xl border border-[#DCE3EC] shadow-md object-contain"
+              alt="Aplikasi PrediaBeat Mobile Mockup"
+              className="w-64 sm:w-72 md:w-80 rounded-2xl object-contain"
             />
           </div>
 
           <div className="w-full lg:w-7/12 space-y-5 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#E0F2FE] text-[#0369A1] text-xs font-bold uppercase tracking-wider border border-[#BAE6FD]">
-              <Activity className="w-3.5 h-3.5" />
-              Akses Kapan Saja &amp; Di Mana Saja
-            </div>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#0284C7]">
+              Aplikasi Mobile &amp; Web
+            </p>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#102A43] tracking-tight leading-tight">
               Pantau Gula Darah di{" "}
