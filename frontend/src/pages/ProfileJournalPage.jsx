@@ -1031,380 +1031,85 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
   // MODE 2: HALAMAN PENGATURAN AKUN & PREFERENSI (/settings)
   // =========================================================
   const visibleChapters = SETTINGS_CHAPTERS;
+  const activeSettingsTab = visibleChapters.some((c) => c.id === activePage) ? activePage : 2;
 
   return (
-    <div className="min-h-screen py-6 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB]">
-      <div className="max-w-5xl mx-auto space-y-5">
+    <div className="min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB]">
+      <div className="max-w-5xl mx-auto space-y-6">
         <div>
+          <p className="text-[11px] font-bold text-[#0284C7] uppercase tracking-widest mb-1">
+            Preferences &amp; Security
+          </p>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102A43] tracking-tight">
             Pengaturan Akun &amp; Preferensi
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Kelola keamanan kata sandi, frekuensi makan 3J, dan pengingat WhatsApp.
+            Kelola keamanan kata sandi, jadwal makan 3J, dan notifikasi WhatsApp otomatis.
           </p>
         </div>
 
-        {/* Tabs Pengaturan */}
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Menu Pengaturan">
-          {visibleChapters.map((ch) => {
-            const isActive = ch.id === activePage;
-            const Icon = ch.icon;
-            return (
-              <button
-                key={ch.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => goToPage(ch.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer border ${
-                  isActive
-                    ? "bg-[#102A43] text-white border-[#102A43]"
-                    : "bg-white text-slate-600 border-[#DCE3EC] hover:border-[#0284C7]/60"
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${isActive ? "text-[#38BDF8]" : "text-[#0284C7]"}`} />
-                <span>{ch.tab}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Modern 2-Column Content Card */}
-        <div
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          className="relative rounded-2xl bg-white border border-[#DCE3EC] shadow-xs overflow-hidden"
-        >
-          <div
-            key={activePage}
-            className="grid grid-cols-1 md:grid-cols-[0.82fr_1.18fr] min-h-[430px]"
-            style={{
-              animation: `${slideDir === "next" ? "journalSlideNext" : "journalSlidePrev"} 240ms cubic-bezier(0.22, 1, 0.36, 1)`,
-            }}
-          >
-            {/* LEFT SUMMARY PANEL */}
-            <div className="p-6 sm:p-7 bg-[#F6F8FB] border-b md:border-b-0 md:border-r border-[#DCE3EC] flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-[#102A43] text-white flex items-center justify-center shrink-0">
-                    <ChapterIcon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h2 className="text-lg font-extrabold text-[#102A43] tracking-tight leading-snug">
-                      {currentChapter.title}
-                    </h2>
-                    <p className="text-xs text-slate-500">Ringkasan data aktif Anda</p>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
-                  {currentChapter.subtitle}
-                </p>
-
-                <div className="rounded-xl bg-white border border-[#DCE3EC] p-4 space-y-2.5">
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div>
-                      <span className="text-slate-400 block text-[10px] font-bold uppercase">Target Kalori</span>
-                      <span className="font-extrabold text-[#102A43]">
-                        {analysis?.target_kalori ? `${analysis.target_kalori} kkal` : "Belum dihitung"}
-                      </span>
+        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
+          {/* Sidebar Menu Pengaturan (3 Tab Fokus) */}
+          <aside className="space-y-3">
+            <div className="bg-white border border-[#DCE3EC] rounded-2xl p-2.5 space-y-1.5" role="tablist" aria-label="Menu Pengaturan">
+              {visibleChapters.map((ch) => {
+                const isActive = ch.id === activeSettingsTab;
+                const Icon = ch.icon;
+                return (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => goToPage(ch.id)}
+                    className={`w-full text-left flex items-start gap-3 p-3.5 rounded-xl transition-colors cursor-pointer ${
+                      isActive
+                        ? "bg-[#102A43] text-white"
+                        : "bg-transparent text-slate-700 hover:bg-[#F6F8FB]"
+                    }`}
+                  >
+                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                      isActive ? "bg-[#0284C7] text-white" : "bg-[#F0F4F8] text-[#0284C7]"
+                    }`}>
+                      <Icon className="w-4 h-4" />
                     </div>
-                    <div>
-                      <span className="text-slate-400 block text-[10px] font-bold uppercase">Alergi Aktif</span>
-                      <span className="font-extrabold text-[#D94E41] truncate block">
-                        {selectedPantangan.filter((p) => p.toLowerCase() !== "tidak ada").length > 0
-                          ? selectedPantangan.filter((p) => p.toLowerCase() !== "tidak ada").join(", ")
-                          : "Tidak ada"}
-                      </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-extrabold leading-tight">{ch.tab}</p>
+                      <p className={`text-[11px] mt-1 leading-snug ${isActive ? "text-slate-300" : "text-slate-500"}`}>
+                        {ch.id === 2
+                          ? "Perbarui password akun"
+                          : ch.id === 3
+                          ? "Atur jumlah makan utama & selingan"
+                          : "Jadwal pengingat makan & obat"}
+                      </p>
                     </div>
-                    <div className="col-span-2 pt-2 border-t border-slate-100">
-                      <span className="text-slate-400 block text-[10px] font-bold uppercase">Komorbiditas Aktif</span>
-                      <span className="font-extrabold text-[#102A43] truncate block">
-                        {selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada").length > 0
-                          ? selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada").join(", ")
-                          : "Tidak ada"}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Profil Dasar & Data Fisik */}
-                  <div className="pt-2.5 border-t border-stone-100 space-y-2 text-xs">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43]">
-                        1. Profil Dasar &amp; Data Fisik
-                      </span>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          goToPage(1);
-                          await Swal.fire({
-                            title: "Ubah Profil Dasar & Data Fisik",
-                            text: "Silakan perbarui Usia, Jenis Kelamin, Tinggi/Berat Badan, Lingkar Pinggang, atau Aktivitas Fisik pada formulir di bawah, lalu tekan 'Simpan & Hitung Ulang BMR/TDEE'.",
-                            icon: "info",
-                            confirmButtonColor: "#102A43",
-                            confirmButtonText: "Mulai Ubah",
-                            customClass: {
-                              popup: "rounded-3xl shadow-2xl font-sans",
-                              confirmButton: "rounded-xl font-bold px-6 py-2.5",
-                            },
-                          });
-                          const el = document.getElementById("physical-profile-form");
-                          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                          document.getElementById("journal-usia")?.focus({ preventScroll: true });
-                        }}
-                        className="text-[10px] font-bold text-[#0369A1] hover:underline cursor-pointer"
-                      >
-                        Ubah Data →
-                      </button>
-                    </div>
-                    <p className="text-[11px] text-stone-500 leading-snug">
-                      Digunakan untuk menghitung BMR, TDEE, dan Indeks Massa Tubuh (BMI).
-                    </p>
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 bg-stone-50/80 rounded-xl p-2.5 border border-stone-200/70">
-                      <div>
-                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Usia (Tahun)</span>
-                        <span className="font-extrabold text-slate-800">{profile?.usia ? `${profile.usia} tahun` : "-"}</span>
-                      </div>
-                      <div>
-                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Jenis Kelamin</span>
-                        <span className="font-extrabold text-slate-800">{profile?.jenis_kelamin || "-"}</span>
-                      </div>
-                      <div>
-                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Tinggi Badan (cm)</span>
-                        <span className="font-extrabold text-slate-800">{profile?.tinggi_badan ? `${profile.tinggi_badan} cm` : "-"}</span>
-                      </div>
-                      <div>
-                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Berat Badan (kg)</span>
-                        <span className="font-extrabold text-slate-800">{profile?.berat_badan ? `${profile.berat_badan} kg` : "-"}</span>
-                      </div>
-                      <div>
-                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Lingkar Pinggang (cm)</span>
-                        <span className="font-extrabold text-slate-800">{profile?.lingkar_pinggang ? `${profile.lingkar_pinggang} cm` : "-"}</span>
-                      </div>
-                      <div>
-                        <span className="text-stone-400 block text-[10px] font-bold uppercase">BMR / TDEE</span>
-                        <span className="font-extrabold text-[#102A43]">
-                          {analysis?.bmr || "-"} / {analysis?.tdee || "-"} kkal
-                        </span>
-                      </div>
-                      <div className="col-span-2 pt-1 border-t border-stone-200/60">
-                        <span className="text-stone-400 block text-[10px] font-bold uppercase">Aktivitas Fisik Sehari-hari</span>
-                        <span className="font-extrabold text-slate-800">
-                          {ACTIVITY_LABELS[resolveActivityKey(profile?.aktivitas || profile?.frekuensi_olahraga)]}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-stone-300/60 flex items-center gap-2 text-xs text-stone-500 font-semibold">
-                <ShieldCheck className="w-4 h-4 text-[#0369A1] shrink-0" />
-                <span>Tersimpan aman &amp; langsung tersinkron ke Sahabat Predi</span>
-              </div>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* RIGHT PAGE */}
-            <div className="p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-              {activePage === 0 && (
-                <form onSubmit={handleSaveIdentity} className="space-y-5">
-                  <div>
-                    <h3 className="text-lg font-extrabold text-slate-900">Ubah Identitas Akun</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Perubahan nama, email, dan WhatsApp akan langsung tampil di Dashboard &amp; Sahabat Predi.
-                    </p>
-                  </div>
+            <div className="bg-white border border-[#DCE3EC] rounded-2xl p-4 space-y-2">
+              <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#102A43]">
+                Kelola Data Lainnya
+              </p>
+              <p className="text-xs text-slate-500 leading-relaxed">
+                Identitas &amp; foto pasien ada di{" "}
+                <button type="button" onClick={() => navigate("/profile")} className="font-bold text-[#0284C7] hover:underline cursor-pointer">
+                  Kartu Profil
+                </button>
+                , sedangkan data fisik, lab, alergi &amp; komorbiditas ada di{" "}
+                <button type="button" onClick={() => navigate("/questionnaire")} className="font-bold text-[#0284C7] hover:underline cursor-pointer">
+                  Skrining &amp; Lab
+                </button>
+                .
+              </p>
+            </div>
+          </aside>
 
-                  <div>
-                    <label htmlFor="journal-nama" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Nama Lengkap
-                    </label>
-                    <div className="relative flex items-center">
-                      <User className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
-                      <input
-                        id="journal-nama"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        value={nama}
-                        onChange={(e) => setNama(sanitizeNameInput(e.target.value))}
-                        placeholder="Masukkan nama Anda (tanpa angka)"
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="journal-email" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Alamat Email
-                    </label>
-                    <div className="relative flex items-center">
-                      <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
-                      <input
-                        id="journal-email"
-                        type="email"
-                        required
-                        autoComplete="email"
-                        inputMode="email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="nama@email.com"
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="journal-wa" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                      Nomor WhatsApp <span className="text-stone-400 font-normal lowercase">(opsional)</span>
-                    </label>
-                    <div className="relative flex items-center">
-                      <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
-                      <input
-                        id="journal-wa"
-                        type="tel"
-                        autoComplete="tel"
-                        inputMode="tel"
-                        value={phoneNumber}
-                        onChange={(e) => setPhoneNumber(sanitizePhoneInput(e.target.value))}
-                        placeholder="08xxxxxxxxxx"
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
-                      />
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={savingIdentity}
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
-                  >
-                    <Save className="w-4 h-4" />
-                    <span>{savingIdentity ? "Menyimpan..." : "Simpan Identitas"}</span>
-                  </button>
-                </form>
-              )}
-
-              {activePage === 1 && (
-                <form id="physical-profile-form" onSubmit={handleSavePhysicalProfile} className="space-y-4 scroll-mt-6">
-                  <div>
-                    <h3 className="text-lg font-extrabold text-slate-900">1. Profil Dasar &amp; Data Fisik</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Digunakan untuk menghitung BMR, TDEE, dan Indeks Massa Tubuh (BMI) Anda.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="journal-usia" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Usia (Tahun)
-                      </label>
-                      <input
-                        id="journal-usia"
-                        type="number"
-                        min="10"
-                        max="120"
-                        required
-                        value={usia}
-                        onChange={(e) => setUsia(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="journal-gender" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Jenis Kelamin
-                      </label>
-                      <select
-                        id="journal-gender"
-                        value={jenisKelamin}
-                        onChange={(e) => setJenisKelamin(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] cursor-pointer"
-                      >
-                        <option value="Laki-laki">Laki-laki</option>
-                        <option value="Perempuan">Perempuan</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label htmlFor="journal-tb" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Tinggi Badan (cm)
-                      </label>
-                      <input
-                        id="journal-tb"
-                        type="number"
-                        min="100"
-                        max="250"
-                        step="0.1"
-                        required
-                        value={tinggiBadan}
-                        onChange={(e) => setTinggiBadan(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="journal-bb" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Berat Badan (kg)
-                      </label>
-                      <input
-                        id="journal-bb"
-                        type="number"
-                        min="25"
-                        max="300"
-                        step="0.1"
-                        required
-                        value={beratBadan}
-                        onChange={(e) => setBeratBadan(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="journal-lp" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Lingkar Pinggang (cm)
-                      </label>
-                      <input
-                        id="journal-lp"
-                        type="number"
-                        min="40"
-                        max="200"
-                        step="0.1"
-                        value={lingkarPinggang}
-                        onChange={(e) => setLingkarPinggang(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="journal-aktivitas" className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                        Aktivitas Fisik Sehari-hari
-                      </label>
-                      <select
-                        id="journal-aktivitas"
-                        value={aktivitas}
-                        onChange={(e) => setAktivitas(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] cursor-pointer"
-                      >
-                        <option value="sedentary">Sangat Sedikit Gerak (Banyak duduk)</option>
-                        <option value="ringan">Ringan (Olahraga ringan 1–3 hari/minggu)</option>
-                        <option value="sedang">Sedang (Olahraga teratur 3–5 hari/minggu)</option>
-                        <option value="berat">Sangat Aktif (Latihan berat / pekerja lapangan)</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={savingPhysical}
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
-                  >
-                    <Save className="w-4 h-4" />
-                    <span>{savingPhysical ? "Menghitung Ulang..." : "Simpan & Hitung Ulang BMR/TDEE"}</span>
-                  </button>
-                </form>
-              )}
-
-              {activePage === 2 && (
+          {/* Panel Form Pengaturan Aktif */}
+          <section className="bg-white border border-[#DCE3EC] rounded-2xl p-6 sm:p-8 shadow-2xs">
+            <div key={activeSettingsTab}>
+              {activeSettingsTab === 2 && (
                 <form onSubmit={handleSavePassword} className="space-y-5">
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Ganti Kata Sandi</h3>
@@ -1499,7 +1204,7 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                 </form>
               )}
 
-              {activePage === 3 && (
+              {activeSettingsTab === 3 && (
                 <div className="space-y-5">
                   <div>
                     <h3 className="text-lg font-extrabold text-slate-900">Atur Frekuensi Makan Bebas</h3>
@@ -1570,7 +1275,7 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                     </div>
                   </div>
 
-                  <div className="rounded-xl bg-[#F0F4F8] border border-[#BAE6FD] px-4 py-3 text-xs font-bold text-emerald-900">
+                  <div className="rounded-xl bg-[#F0F4F8] border border-[#BAE6FD] px-4 py-3 text-xs font-bold text-[#102A43]">
                     Ringkasan Jadwal: {mainMeals}x Makan Utama + {snacks}x Selingan ({mainMeals + snacks} slot waktu makan di Dashboard)
                   </div>
 
@@ -1586,176 +1291,12 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                 </div>
               )}
 
-              {activePage === 4 && (
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-lg font-extrabold text-slate-900">Alergi &amp; Penyakit Komorbiditas</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Ubah pantangan alergi atau riwayat penyakit penyerta kapan saja. Sahabat Predi otomatis memblokir makanan pemicu.
-                    </p>
-                  </div>
-
-                  {/* Alergi / Pantangan */}
-                  <div>
-                    <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Pantangan &amp; Alergi Makanan
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 mb-2">
-                      {PRESET_PANTANGAN.map((item) => {
-                        const active = selectedPantangan.some((p) => p.toLowerCase() === item.value.toLowerCase());
-                        return (
-                          <button
-                            key={item.value}
-                            type="button"
-                            onClick={() => toggleChip(item.value, selectedPantangan, setSelectedPantangan)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1 ${
-                              active
-                                ? "bg-rose-600 text-white border-rose-600"
-                                : "bg-white text-slate-700 border-stone-300 hover:bg-rose-50"
-                            }`}
-                          >
-                            {active && <Check className="w-3 h-3" />}
-                            <span>{item.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={customPantangan}
-                        onChange={(e) => setCustomPantangan(e.target.value)}
-                        onKeyDown={(e) => e.key === "Enter" && handleAddCustomPantangan(e)}
-                        placeholder="Tambah alergi lain (misal: Kerang, Udang)..."
-                        className="flex-1 px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs font-semibold text-slate-800"
-                      />
-                      <button
-                        type="button"
-                        onClick={handleAddCustomPantangan}
-                        className="px-3 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Tambah</span>
-                      </button>
-                    </div>
-                    {selectedPantangan.filter((p) => !PRESET_PANTANGAN.some((pr) => pr.value.toLowerCase() === p.toLowerCase())).length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-2">
-                        {selectedPantangan
-                          .filter((p) => !PRESET_PANTANGAN.some((pr) => pr.value.toLowerCase() === p.toLowerCase()))
-                          .map((p) => (
-                            <span
-                              key={p}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold"
-                            >
-                              {p}
-                              <button
-                                type="button"
-                                onClick={() => setSelectedPantangan((prev) => prev.filter((x) => x !== p))}
-                                className="cursor-pointer"
-                              >
-                                <X className="w-3 h-3" />
-                              </button>
-                            </span>
-                          ))}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Komorbiditas */}
-                  <div>
-                    <p className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Riwayat Penyakit Penyerta (Komorbiditas)
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 mb-2">
-                      {PRESET_KOMORBID.map((item) => {
-                        const active = selectedKomorbid.some((k) => k.toLowerCase() === item.value.toLowerCase());
-                        return (
-                          <button
-                            key={item.value}
-                            type="button"
-                            onClick={() => toggleChip(item.value, selectedKomorbid, setSelectedKomorbid)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1 ${
-                              active
-                                ? "bg-[#0284C7] text-white border-[#0284C7]"
-                                : "bg-white text-slate-700 border-stone-300 hover:bg-[#F0F4F8]"
-                            }`}
-                          >
-                            {active && <Check className="w-3 h-3" />}
-                            <span>{item.label}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={customKomorbid}
-                        onChange={(e) => setCustomKomorbid(e.target.value)}
-                        onKeyDown={(e) => e.key === "Enter" && handleAddCustomKomorbid(e)}
-                        placeholder="Tambah kondisi lain (misal: GERD, Maag)..."
-                        className="flex-1 px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs font-semibold text-slate-800"
-                      />
-                      <button
-                        type="button"
-                        onClick={handleAddCustomKomorbid}
-                        className="px-3 py-2 bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Tambah</span>
-                      </button>
-                    </div>
-                    {selectedKomorbid.filter((k) => !PRESET_KOMORBID.some((pr) => pr.value.toLowerCase() === k.toLowerCase())).length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mt-2">
-                        {selectedKomorbid
-                          .filter((k) => !PRESET_KOMORBID.some((pr) => pr.value.toLowerCase() === k.toLowerCase()))
-                          .map((k) => (
-                            <span
-                              key={k}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-[#0369A1] text-xs font-bold"
-                            >
-                              {k}
-                              <button
-                                type="button"
-                                onClick={() => setSelectedKomorbid((prev) => prev.filter((x) => x !== k))}
-                                className="cursor-pointer"
-                                aria-label={`Hapus ${k}`}
-                              >
-                                <X className="w-3 h-3" />
-                              </button>
-                            </span>
-                          ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-                    <button
-                      type="button"
-                      disabled={savingClinical}
-                      onClick={handleSaveClinicalLists}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
-                    >
-                      <Save className="w-4 h-4" />
-                      <span>{savingClinical ? "Menyimpan..." : "Simpan Alergi & Komorbid"}</span>
-                    </button>
-
-                    <Link
-                      to="/questionnaire"
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold transition"
-                    >
-                      <FileText className="w-3.5 h-3.5" />
-                      <span>Edit Data Fisik &amp; Lab</span>
-                    </Link>
-                  </div>
-                </div>
-              )}
-
               {/* BAB 06: PENGINGAT & BOT WHATSAPP */}
-              {activePage === 5 && (
+              {activeSettingsTab === 5 && (
                 <form onSubmit={handleSaveWaReminders} className="space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD]">
                     <div>
-                      <p className="text-xs font-black text-emerald-900 uppercase tracking-wider">Aktifkan Pengingat WhatsApp</p>
+                      <p className="text-xs font-black text-[#102A43] uppercase tracking-wider">Aktifkan Pengingat WhatsApp</p>
                       <p className="text-[11px] text-[#102A43] mt-0.5">Kirim pengingat jam makan, obat, dan olahraga otomatis ke WA Anda.</p>
                     </div>
                     <label className="inline-flex items-center gap-2 cursor-pointer">
@@ -1763,9 +1304,9 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                         type="checkbox"
                         checked={waSettings.enabled}
                         onChange={(e) => setWaSettings((p) => ({ ...p, enabled: e.target.checked }))}
-                        className="w-5 h-5 accent-emerald-600 rounded cursor-pointer"
+                        className="w-5 h-5 accent-[#0284C7] rounded cursor-pointer"
                       />
-                      <span className="text-xs font-extrabold text-emerald-900">
+                      <span className="text-xs font-extrabold text-[#102A43]">
                         {waSettings.enabled ? "Aktif" : "Nonaktif"}
                       </span>
                     </label>
@@ -1786,10 +1327,10 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                         </div>
                         <button
                           type="button"
-                          onClick={() => goToPage(0)}
+                          onClick={() => navigate("/profile")}
                           className="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-[11px] font-extrabold transition cursor-pointer self-start sm:self-auto"
                         >
-                          {activePhone ? "Ubah di Bab 01" : "Isi Nomor di Bab 01"}
+                          {activePhone ? "Ubah di Profil" : "Isi Nomor di Profil"}
                         </button>
                       </div>
                     );
@@ -1826,7 +1367,7 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                                 onChange={(e) =>
                                   setWaSettings((p) => ({ ...p, [`${slot.key}_enabled`]: e.target.checked }))
                                 }
-                                className="w-3.5 h-3.5 accent-emerald-600 cursor-pointer"
+                                className="w-3.5 h-3.5 accent-[#0284C7] cursor-pointer"
                                 title={`Aktifkan/nonaktifkan pengingat ${slot.label}`}
                               />
                             </label>
@@ -1855,7 +1396,7 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                           type="checkbox"
                           checked={waSettings.medicine_enabled}
                           onChange={(e) => setWaSettings((p) => ({ ...p, medicine_enabled: e.target.checked }))}
-                          className="w-4 h-4 accent-emerald-600 cursor-pointer"
+                          className="w-4 h-4 accent-[#0284C7] cursor-pointer"
                         />
                       </div>
                       <input
@@ -1881,7 +1422,7 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                           type="checkbox"
                           checked={waSettings.exercise_enabled}
                           onChange={(e) => setWaSettings((p) => ({ ...p, exercise_enabled: e.target.checked }))}
-                          className="w-4 h-4 accent-emerald-600 cursor-pointer"
+                          className="w-4 h-4 accent-[#0284C7] cursor-pointer"
                         />
                       </div>
                       <input
@@ -1959,7 +1500,7 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                                 type="checkbox"
                                 checked={cr.enabled !== false}
                                 onChange={() => handleToggleCustomReminder(cr.id)}
-                                className="w-4 h-4 accent-emerald-600 cursor-pointer shrink-0"
+                                className="w-4 h-4 accent-[#0284C7] cursor-pointer shrink-0"
                               />
                               <span className="font-mono font-black text-[#102A43] bg-[#E0F2FE] px-2 py-0.5 rounded">
                                 {cr.time}
@@ -2057,44 +1598,8 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                 </form>
               )}
 
-              {/* Bottom Page Flip Navigation */}
-              <div className="mt-8 pt-5 border-t border-stone-200/80 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  disabled={activePage === 0}
-                  onClick={() => goToPage(activePage - 1)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-slate-700 hover:bg-stone-50 disabled:opacity-35 cursor-pointer"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  <span>Halaman Sebelumnya</span>
-                </button>
-
-                <div className="flex items-center gap-1.5">
-                  {JOURNAL_CHAPTERS.map((ch) => (
-                    <button
-                      key={ch.id}
-                      type="button"
-                      aria-label={`Ke halaman ${ch.id + 1}`}
-                      onClick={() => goToPage(ch.id)}
-                      className={`h-2 rounded-full transition-all cursor-pointer ${
-                        ch.id === activePage ? "w-6 bg-[#102A43]" : "w-2 bg-stone-300 hover:bg-stone-400"
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  disabled={activePage === JOURNAL_CHAPTERS.length - 1}
-                  onClick={() => goToPage(activePage + 1)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold disabled:opacity-35 cursor-pointer"
-                >
-                  <span>Halaman Berikutnya</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
             </div>
-          </div>
+          </section>
         </div>
       </div>
 
