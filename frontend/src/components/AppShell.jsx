@@ -12,6 +12,7 @@ import {
   MessageSquareHeart,
   UserCheck,
   ClipboardCheck,
+  Settings,
   LogOut,
   Shield,
   Menu,
@@ -27,7 +28,8 @@ const PAGE_TITLES = {
   "/diet": { title: "Program Diet", subtitle: "Pilihan pola makan klinis terstruktur" },
   "/progress": { title: "Jurnal Harian", subtitle: "Catatan asupan makan dan aktivitas fisik harian" },
   "/chatbot": { title: "Sahabat Predi AI", subtitle: "Konsultasi nutrisi & keamanan pangan personal" },
-  "/profile": { title: "Profil & Pengaturan", subtitle: "Identitas akun, data fisik, alergi, dan preferensi" },
+  "/profile": { title: "Kartu Profil Klinis", subtitle: "Identitas pasien, ringkasan fisik, alergi, dan komorbiditas" },
+  "/settings": { title: "Pengaturan Akun", subtitle: "Keamanan kata sandi, frekuensi makan 3J, dan pengingat WhatsApp" },
   "/questionnaire": { title: "Skrining & Lab", subtitle: "Kuesioner klinis, GDP, HbA1c, dan parameter medis" },
   "/admin": { title: "Dashboard Admin", subtitle: "Manajemen pengguna dan pemantauan sistem" },
 };
@@ -115,7 +117,8 @@ export default function AppShell({ children }) {
         { to: "/progress", label: "Jurnal Harian", icon: TrendingUp, match: (p) => p.startsWith("/progress") },
         { to: "/chatbot", label: "Sahabat Predi AI", icon: MessageSquareHeart, match: (p) => p.startsWith("/chatbot") },
         { to: "/questionnaire", label: "Skrining & Lab", icon: ClipboardCheck, match: (p) => p.startsWith("/questionnaire") },
-        { to: "/profile", label: "Profil & Pengaturan", icon: UserCheck, match: (p) => p.startsWith("/profile") },
+        { to: "/profile", label: "Profil", icon: UserCheck, match: (p) => p.startsWith("/profile") },
+        { to: "/settings", label: "Pengaturan", icon: Settings, match: (p) => p.startsWith("/settings") },
       ];
 
   const renderAvatar = (sizeCls = "w-9 h-9") => (

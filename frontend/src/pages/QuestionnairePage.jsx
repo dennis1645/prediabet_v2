@@ -119,6 +119,25 @@ export default function QuestionnairePage() {
   const [customPantangan, setCustomPantangan] = useState("");
   const [customKomorbid, setCustomKomorbid] = useState("");
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState(0);
+
+  const STEPS = [
+    { id: 0, num: "01", title: "Data Fisik" },
+    { id: 1, num: "02", title: "Lab & Glukosa" },
+    { id: 2, num: "03", title: "Alergi" },
+    { id: 3, num: "04", title: "Komorbiditas" },
+  ];
+
+  const handleNextStep = () => {
+    if (step === 0 && (!formData.usia || !formData.tinggi_badan || !formData.berat_badan)) {
+      showErrorAlert(
+        "Data Belum Lengkap",
+        "Mohon isi data Usia, Tinggi Badan, dan Berat Badan terlebih dahulu."
+      );
+      return;
+    }
+    setStep((s) => Math.min(STEPS.length - 1, s + 1));
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -231,36 +250,67 @@ export default function QuestionnairePage() {
   };
 
   return (
-    <div className="relative min-h-screen py-5 sm:py-10 font-sans overflow-x-hidden">
-      {/* Background Orbs */}
-      
-
-      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+    <div className="min-h-screen py-6 sm:py-8 font-sans bg-[#F6F8FB]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header Section */}
-        <div className="text-center mb-6 sm:mb-10">
-          <div className="inline-flex items-center gap-2 bg-[#F0F4F8] border border-[#BAE6FD] text-[#102A43] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#0284C7]" />
-            <span>Skrining Klinis Nutrisi 3J</span>
-          </div>
-          <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Kuesioner Profil &amp; Parameter Medis
+        {/* Header Ringkas + Stepper Horizontal */}
+        <div className="mb-6">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102A43] tracking-tight">
+            Skrining Klinis &amp; Parameter Lab
           </h1>
-          <p className="text-slate-500 text-xs sm:text-base mt-2 max-w-xl mx-auto">
-            Lengkapi data di bawah untuk menghitung skor risiko, kebutuhan kalori harian, serta meal plan yang dipersonalisasi.
+          <p className="text-slate-500 text-xs sm:text-sm mt-1">
+            Lengkapi 4 langkah singkat berikut untuk menghitung skor risiko, BMR/TDEE, dan meal plan 3J Anda.
           </p>
+
+          {/* Horizontal Pagination Stepper */}
+          <div className="mt-5 grid grid-cols-4 gap-2">
+            {STEPS.map((st) => {
+              const isCurrent = step === st.id;
+              const isDone = step > st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => {
+                    if (st.id > 0 && (!formData.usia || !formData.tinggi_badan || !formData.berat_badan)) return;
+                    setStep(st.id);
+                  }}
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                    isCurrent
+                      ? "bg-[#102A43] text-white border-[#102A43]"
+                      : isDone
+                      ? "bg-[#E0F2FE] text-[#102A43] border-[#BAE6FD]"
+                      : "bg-white text-slate-500 border-[#DCE3EC] hover:border-[#0284C7]/50"
+                  }`}
+                >
+                  <span
+                    className={`w-6 h-6 rounded-md text-[11px] font-extrabold flex items-center justify-center shrink-0 tabular-nums ${
+                      isCurrent
+                        ? "bg-[#0284C7] text-white"
+                        : isDone
+                        ? "bg-[#0284C7] text-white"
+                        : "bg-[#F0F4F8] text-slate-600"
+                    }`}
+                  >
+                    {isDone ? "✓" : st.num}
+                  </span>
+                  <span className="text-xs font-bold truncate hidden sm:inline">{st.title}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Form Container */}
+        {/* Form Container (Paginated: hanya 1 step tampil per layar) */}
         <form
           onSubmit={handleSubmit}
-          className="bg-white/90 backdrop-blur-2xl border border-white rounded-2xl sm:rounded-[2.5rem] p-4 sm:p-10 shadow-[0_20px_50px_rgba(15,23,42,0.06)] space-y-7 sm:space-y-10"
+          className="bg-white border border-[#DCE3EC] rounded-2xl p-5 sm:p-8 shadow-xs"
         >
           
           {/* ========================================================= */}
           {/* SECTION 1: PROFIL DASAR & FISIK                          */}
           {/* ========================================================= */}
-          <div>
+          <div className={step === 0 ? "block" : "hidden"}>
             <div className="flex items-center gap-3 mb-6 pb-3 border-b border-slate-100">
               <div className="w-10 h-10 rounded-xl bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center font-bold">
                 <User className="w-5 h-5" />
@@ -376,7 +426,7 @@ export default function QuestionnairePage() {
           {/* ========================================================= */}
           {/* SECTION 2: PARAMETER LABORATORIUM & GLUKOSA               */}
           {/* ========================================================= */}
-          <div>
+          <div className={step === 1 ? "block" : "hidden"}>
             <div className="flex items-center gap-3 mb-6 pb-3 border-b border-slate-100">
               <div className="w-10 h-10 rounded-xl bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center font-bold">
                 <Heart className="w-5 h-5" />
@@ -472,7 +522,7 @@ export default function QuestionnairePage() {
           {/* ========================================================= */}
           {/* SECTION 3: PANTANGAN MAKANAN (MULTI-SELECT + TAGS)        */}
           {/* ========================================================= */}
-          <div>
+          <div className={step === 2 ? "block" : "hidden"}>
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold">
@@ -564,7 +614,7 @@ export default function QuestionnairePage() {
           {/* ========================================================= */}
           {/* SECTION 4: RIWAYAT PENYAKIT & KOMORBIDITAS (MULTI-SELECT) */}
           {/* ========================================================= */}
-          <div>
+          <div className={step === 3 ? "block" : "hidden"}>
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
@@ -654,26 +704,50 @@ export default function QuestionnairePage() {
           </div>
 
           {/* ========================================================= */}
-          {/* TOMBOL SUBMIT & ANALISIS 3J                               */}
+          {/* NAVIGASI PAGINATION & TOMBOL SIMPAN                       */}
           {/* ========================================================= */}
-          <div className="pt-4">
+          <div className="pt-6 mt-6 border-t border-[#DCE3EC] flex items-center justify-between gap-3">
             <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-4 px-8 rounded-2xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-base shadow-xl shadow-slate-900/10 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
+              type="button"
+              disabled={step === 0}
+              onClick={() => setStep((s) => Math.max(0, s - 1))}
+              className="px-5 py-2.5 rounded-xl border border-[#DCE3EC] bg-white hover:bg-[#F0F4F8] text-[#102A43] font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
-              {loading ? (
-                <>
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                  <span>Menghitung Skor Risiko &amp; Menyusun Meal Plan 3J...</span>
-                </>
-              ) : (
-                <>
-                  <span>Simpan &amp; Buat Rekomendasi Nutrisi 3J Sekarang</span>
-                  <ArrowRight className="w-5 h-5" />
-                </>
-              )}
+              ← Sebelumnya
             </button>
+
+            <span className="text-xs font-bold text-slate-400 tabular-nums">
+              Langkah {step + 1} dari {STEPS.length}
+            </span>
+
+            {step < STEPS.length - 1 ? (
+              <button
+                type="button"
+                onClick={handleNextStep}
+                className="px-6 py-2.5 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <span>Selanjutnya</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={loading}
+                className="px-6 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-70"
+              >
+                {loading ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                    <span>Menyimpan...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Simpan Data &amp; Analisis 3J</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            )}
           </div>
 
         </form>

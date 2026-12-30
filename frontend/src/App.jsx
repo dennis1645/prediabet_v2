@@ -77,9 +77,10 @@ export default function App() {
       <Route path="/login" element={<PublicOnlyRoute><AuthPage /></PublicOnlyRoute>} />
       <Route path="/register" element={<PublicOnlyRoute><AuthPage /></PublicOnlyRoute>} />
 
-      {/* Halaman Kuesioner & Edit Profil Jurnal */}
+      {/* Halaman Kuesioner, Profil KTP & Pengaturan */}
       <Route path="/questionnaire" element={<RequireAuth><QuestionnairePage /></RequireAuth>} />
-      <Route path="/profile" element={<RequireAuth><ProfileJournalPage /></RequireAuth>} />
+      <Route path="/profile" element={<RequireAuth><ProfileJournalPage initialMode="profile" /></RequireAuth>} />
+      <Route path="/settings" element={<RequireAuth><ProfileJournalPage initialMode="settings" /></RequireAuth>} />
 
       {/* Halaman Chatbot (Bisa diakses untuk Onboarding Intake saat belum ada profil, maupun Konsultasi 3J reguler) */}
       <Route path="/chatbot" element={<RequireAuth><ChatbotPage /></RequireAuth>} />
