@@ -556,8 +556,8 @@ export default function ChatbotPage() {
     <div className="relative min-h-[calc(100dvh-72px)] flex flex-col justify-between py-2.5 sm:py-6 overflow-x-hidden">
       {/* Background Ambience */}
       <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
-        <div className="absolute top-1/2 right-[-100px] w-80 h-80 bg-teal-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#BAE6FD]/40 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+        <div className="absolute top-1/2 right-[-100px] w-80 h-80 bg-[#BAE6FD]/40 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 w-full flex-grow flex flex-col relative z-10 min-w-0">
@@ -791,7 +791,7 @@ export default function ChatbotPage() {
                                       e.currentTarget.src = "/food-images/sayur-bening.jpg";
                                     }}
                                   />
-                                  <div className="absolute top-1.5 left-1.5 bg-emerald-700/90 backdrop-blur-xs text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md shadow-xs">
+                                  <div className="absolute top-1.5 left-1.5 bg-[#102A43]/90 backdrop-blur-xs text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md shadow-xs">
                                     {msg.food_card.kategori || "Bahan Makanan"}
                                   </div>
                                 </div>
@@ -919,7 +919,7 @@ export default function ChatbotPage() {
                                 <div>
                                   <div className="text-xs font-black text-teal-950 flex items-center gap-1.5">
                                     <span>Aktivitas Fisik Berhasil Dicatat Otomatis!</span>
-                                    <span className="text-[10px] bg-teal-200/80 text-teal-900 font-bold px-1.5 py-0.5 rounded-md">
+                                    <span className="text-[10px] bg-[#BAE6FD]/40 text-[#0369A1] font-bold px-1.5 py-0.5 rounded-md">
                                       MET {msg.exercise_logged.met}
                                     </span>
                                   </div>
@@ -981,7 +981,7 @@ export default function ChatbotPage() {
                                   </div>
                                 </div>
                               </div>
-                              <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-emerald-200/70 px-2.5 py-1 rounded-full border border-[#0284C7] shrink-0">
+                              <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-[#BAE6FD]/40 px-2.5 py-1 rounded-full border border-[#0284C7] shrink-0">
                                 Tersimpan
                               </span>
                             </div>
@@ -1004,7 +1004,7 @@ export default function ChatbotPage() {
                                   </div>
                                 </div>
                               </div>
-                              <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-emerald-200/70 px-2.5 py-1 rounded-full border border-[#0284C7] shrink-0">
+                              <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-[#BAE6FD]/40 px-2.5 py-1 rounded-full border border-[#0284C7] shrink-0">
                                 Tersimpan
                               </span>
                             </div>

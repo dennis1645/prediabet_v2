@@ -5,8 +5,7 @@ import Footer from "./components/Footer";
 import { useAuth } from "./context/AuthContext";
 
 import LandingPage from "./pages/LandingPage";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
+import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
 import QuestionnairePage from "./pages/QuestionnairePage";
 import ChatbotPage from "./pages/ChatbotPage";
@@ -74,7 +73,7 @@ export default function App() {
   const showNavbar = !isLandingPage && !isAuthPage;
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-800 font-sans selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F6F8FB] text-slate-900 font-sans selection:bg-[#0284C7] selection:text-white">
       {/* Top Navbar: only shown for authenticated/in-app pages (Dashboard, Menu, Diet, Progress, Questionnaire, Chatbot) */}
       {showNavbar && <Navbar />}
 
@@ -82,8 +81,8 @@ export default function App() {
       <main className="flex-1 flex flex-col">
         <Routes>
           <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
-          <Route path="/register" element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
+          <Route path="/login" element={<PublicOnlyRoute><AuthPage /></PublicOnlyRoute>} />
+          <Route path="/register" element={<PublicOnlyRoute><AuthPage /></PublicOnlyRoute>} />
 
           {/* Halaman Kuesioner & Edit Profil Jurnal */}
           <Route path="/questionnaire" element={<RequireAuth><QuestionnairePage /></RequireAuth>} />

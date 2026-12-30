@@ -735,7 +735,7 @@ export default function ProfileJournalPage() {
                   <span className="text-[11px] font-bold text-stone-500">PrediaBeat Journal</span>
                 </div>
 
-                <div className="w-14 h-14 rounded-2xl bg-emerald-700 text-white flex items-center justify-center shadow-md mb-5">
+                <div className="w-14 h-14 rounded-2xl bg-[#102A43] text-white flex items-center justify-center shadow-md mb-5">
                   <ChapterIcon className="w-7 h-7" />
                 </div>
 
@@ -962,7 +962,7 @@ export default function ProfileJournalPage() {
                   <button
                     type="submit"
                     disabled={savingIdentity}
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-4 h-4" />
                     <span>{savingIdentity ? "Menyimpan..." : "Simpan Identitas"}</span>
@@ -1082,7 +1082,7 @@ export default function ProfileJournalPage() {
                   <button
                     type="submit"
                     disabled={savingPhysical}
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-4 h-4" />
                     <span>{savingPhysical ? "Menghitung Ulang..." : "Simpan & Hitung Ulang BMR/TDEE"}</span>
@@ -1177,7 +1177,7 @@ export default function ProfileJournalPage() {
                   <button
                     type="submit"
                     disabled={savingPassword}
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
                   >
                     <Lock className="w-4 h-4" />
                     <span>{savingPassword ? "Memperbarui..." : "Perbarui Password"}</span>
@@ -1264,7 +1264,7 @@ export default function ProfileJournalPage() {
                     type="button"
                     disabled={savingFreq}
                     onClick={handleSaveMealFreq}
-                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-4 h-4" />
                     <span>{savingFreq ? "Menyimpan..." : "Simpan Frekuensi Makan"}</span>
@@ -1362,7 +1362,7 @@ export default function ProfileJournalPage() {
                             onClick={() => toggleChip(item.value, selectedKomorbid, setSelectedKomorbid)}
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1 ${
                               active
-                                ? "bg-teal-700 text-white border-teal-700"
+                                ? "bg-[#0284C7] text-white border-[#0284C7]"
                                 : "bg-white text-slate-700 border-stone-300 hover:bg-[#F0F4F8]"
                             }`}
                           >
@@ -1397,7 +1397,7 @@ export default function ProfileJournalPage() {
                           .map((k) => (
                             <span
                               key={k}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-teal-900 text-xs font-bold"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-[#0369A1] text-xs font-bold"
                             >
                               {k}
                               <button
@@ -1419,7 +1419,7 @@ export default function ProfileJournalPage() {
                       type="button"
                       disabled={savingClinical}
                       onClick={handleSaveClinicalLists}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
                     >
                       <Save className="w-4 h-4" />
                       <span>{savingClinical ? "Menyimpan..." : "Simpan Alergi & Komorbid"}</span>
@@ -1735,7 +1735,7 @@ export default function ProfileJournalPage() {
                   <button
                     type="submit"
                     disabled={savingWa}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer disabled:opacity-60"
                   >
                     <Save className="w-4 h-4" />
                     <span>{savingWa ? "Menyimpan..." : "Simpan Pengaturan Pengingat WA"}</span>
@@ -1763,7 +1763,7 @@ export default function ProfileJournalPage() {
                       aria-label={`Ke halaman ${ch.id + 1}`}
                       onClick={() => goToPage(ch.id)}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
-                        ch.id === activePage ? "w-6 bg-emerald-700" : "w-2 bg-stone-300 hover:bg-stone-400"
+                        ch.id === activePage ? "w-6 bg-[#102A43]" : "w-2 bg-stone-300 hover:bg-stone-400"
                       }`}
                     />
                   ))}

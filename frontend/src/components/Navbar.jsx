@@ -181,10 +181,21 @@ export default function Navbar() {
               >
                 <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-[#102A43] flex items-center justify-center text-white font-extrabold uppercase overflow-hidden">
                   {user.avatar_url ? (
-                    <img src={user.avatar_url} alt={user.username} className="w-full h-full object-cover" />
-                  ) : (
-                    user.username ? user.username[0] : "U"
-                  )}
+                    <img
+                      src={user.avatar_url}
+                      alt={user.username}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                        if (e.currentTarget.nextElementSibling) {
+                          e.currentTarget.nextElementSibling.style.display = "inline";
+                        }
+                      }}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : null}
+                  <span style={{ display: user.avatar_url ? "none" : "inline" }}>
+                    {user.username ? user.username[0] : "U"}
+                  </span>
                 </div>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#0284C7] transition-colors" />
               </button>

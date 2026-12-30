@@ -521,8 +521,8 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
     <div className="relative min-h-[calc(100dvh-72px)] flex flex-col justify-between py-2.5 sm:py-6 overflow-x-hidden">
       {/* Background Ambience */}
       <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-emerald-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
-        <div className="absolute top-1/2 right-[-100px] w-80 h-80 bg-teal-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30" />
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#BAE6FD]/40 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse" />
+        <div className="absolute top-1/2 right-[-100px] w-80 h-80 bg-[#BAE6FD]/40 rounded-full mix-blend-multiply filter blur-3xl opacity-30" />
       </div>
 
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 w-full flex-grow flex flex-col relative z-10 min-w-0">

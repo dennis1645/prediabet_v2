@@ -268,7 +268,7 @@ export default function DashboardPage() {
         <section className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 p-6 md:p-8 lg:p-10 text-white shadow-2xl shadow-slate-900/10 mb-8 animate-fade-in">
           <div className="absolute inset-0 opacity-20 pointer-events-none">
             <div className="absolute -top-24 -right-16 w-72 h-72 bg-white rounded-full blur-3xl"></div>
-            <div className="absolute bottom-0 left-1/3 w-96 h-32 bg-emerald-200 rounded-full blur-3xl"></div>
+            <div className="absolute bottom-0 left-1/3 w-96 h-32 bg-[#BAE6FD]/40 rounded-full blur-3xl"></div>
           </div>
           
           <div className="relative grid grid-cols-1 lg:grid-cols-[1.25fr_.75fr] gap-8 items-center">
@@ -561,7 +561,7 @@ export default function DashboardPage() {
                 </p>
               </div>
               <div className="inline-flex items-center gap-2 bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-xs font-extrabold text-slate-600 shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-[#0284C7] animate-pulse"></span>
                 <span>Live Profile</span>
               </div>
             </div>
@@ -750,7 +750,7 @@ export default function DashboardPage() {
 
           {/* Kanan (1 Kolom): ASIDE MASCOT & CHAT (Sesuai aside dashboard.html) */}
           <aside className="bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-7 flex flex-col justify-between overflow-hidden relative shadow-[0_24px_70px_rgba(15,23,42,0.06)]">
-            <div className="absolute -top-20 -right-20 w-44 h-44 bg-emerald-200/60 rounded-full blur-3xl pointer-events-none"></div>
+            <div className="absolute -top-20 -right-20 w-44 h-44 bg-[#BAE6FD]/40 rounded-full blur-3xl pointer-events-none"></div>
             
             <div className="relative flex-1 flex flex-col">
               <div className="rounded-[1.75rem] bg-[#102A43] p-6 text-white text-center overflow-hidden relative mb-5 shadow-lg shadow-slate-900/10">
@@ -1139,7 +1139,7 @@ export default function DashboardPage() {
                                   Sudah Dikonsumsi (Sesuai Rencana)
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-black text-teal-900 bg-[#E0F2FE] border border-teal-300 px-3 py-1 rounded-full shadow-2xs animate-fade-in">
+                                <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#0369A1] bg-[#E0F2FE] border border-teal-300 px-3 py-1 rounded-full shadow-2xs animate-fade-in">
                                   <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
                                   Sudah Dikonsumsi (Menu Diperbarui Sesuai Log)
                                 </span>
@@ -1189,7 +1189,7 @@ export default function DashboardPage() {
                             </div>
                           </div>
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-teal-200/80 px-2.5 py-1 rounded-full border border-teal-300 shrink-0">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-[#BAE6FD]/40 px-2.5 py-1 rounded-full border border-teal-300 shrink-0">
                           Sinkron dengan Progress
                         </span>
                       </div>
