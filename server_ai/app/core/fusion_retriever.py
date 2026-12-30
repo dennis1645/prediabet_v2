@@ -1,3 +1,4 @@
+import re
 from typing import Tuple, List, Dict, Any, Optional
 from app.core.neo4j_manager import Neo4jClinicalGraphManager, neo4j_manager
 from app.core.vector_manager import ClinicalVectorStoreManager, vector_manager
@@ -222,7 +223,6 @@ class HybridGraphVectorFusion:
                     already_suggested.append(last_suggested_recipe["nama_makanan"])
 
             # JANGAN blacklist resep jika user sekarang justru secara spesifik meminta resep hidangan tersebut!
-            import re
             already_suggested = [
                 name for name in already_suggested
                 if not any(token in ql for token in re.findall(r'\w+', name.lower()) if len(token) >= 4 and token not in ["resep", "ayam", "sayur", "kuah", "masak", "goreng"])
