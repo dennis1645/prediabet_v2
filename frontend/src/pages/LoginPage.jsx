@@ -76,7 +76,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-slate-50/80 flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden font-sans">
       
       {/* Background Glow / Blur Ornaments */}
-      <div className="absolute top-[-12%] left-[-10%] w-[420px] h-[420px] bg-gradient-to-br from-emerald-300 to-teal-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-pulse pointer-events-none"></div>
+      <div className="absolute top-[-12%] left-[-10%] w-[420px] h-[420px] bg-[#102A43] rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-pulse pointer-events-none"></div>
       <div className="absolute bottom-[-12%] right-[-8%] w-[420px] h-[420px] bg-gradient-to-tr from-teal-300 to-cyan-300 rounded-full mix-blend-multiply filter blur-[100px] opacity-40 animate-pulse pointer-events-none [animation-delay:2s]"></div>
       <div className="absolute top-[40%] right-[15%] w-72 h-72 bg-emerald-200/40 rounded-full filter blur-[90px] pointer-events-none"></div>
 
@@ -112,9 +112,9 @@ export default function LoginPage() {
           {/* Tab Switcher Interaktif (Sign In Aktif) */}
           <div className="relative z-10 flex flex-col space-y-3 my-auto ml-2">
             {/* Tab Aktif: Sign In */}
-            <div className="bg-white text-emerald-700 px-6 py-3.5 rounded-l-2xl font-black text-sm shadow-xl shadow-black/10 w-full flex items-center justify-between transition-all transform translate-x-4 border-l-4 border-emerald-500">
+            <div className="bg-white text-[#0369A1] px-6 py-3.5 rounded-l-2xl font-black text-sm shadow-xl shadow-black/10 w-full flex items-center justify-between transition-all transform translate-x-4 border-l-4 border-emerald-500">
               <span className="tracking-wide">Sign In</span>
-              <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700">
+              <div className="w-6 h-6 rounded-full bg-[#E0F2FE] flex items-center justify-center text-[#0369A1]">
                 <ChevronRight className="w-4 h-4" />
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function LoginPage() {
             </div>
             
             <div className="grid grid-cols-2 p-1 bg-slate-100/90 rounded-2xl text-center text-xs font-bold">
-              <div className="py-2.5 bg-white text-emerald-700 rounded-xl shadow-xs font-extrabold">
+              <div className="py-2.5 bg-white text-[#0369A1] rounded-xl shadow-xs font-extrabold">
                 Sign In
               </div>
               <Link
@@ -196,8 +196,8 @@ export default function LoginPage() {
 
           {/* Form Header */}
           <div className="text-left mb-6">
-            <div className="hidden md:inline-flex items-center gap-2 mb-3 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-extrabold border border-emerald-200/70">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="hidden md:inline-flex items-center gap-2 mb-3 px-3 py-1 bg-[#F0F4F8] text-[#0369A1] rounded-full text-xs font-extrabold border border-[#BAE6FD]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
               <span>Portal Masuk Pengguna</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
@@ -232,7 +232,7 @@ export default function LoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Contoh: Budi Santoso atau budi@prediabeat.id"
-                  className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
+                  className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] transition-all shadow-2xs"
                 />
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function LoginPage() {
                     e.preventDefault();
                     alert("Fitur reset password: Gunakan akun demo atau masukkan password Anda.");
                   }}
-                  className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:underline"
+                  className="text-xs font-semibold text-[#0284C7] hover:text-[#0369A1] hover:underline"
                 >
                   Lupa Password?
                 </a>
@@ -262,7 +262,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Masukkan password Anda"
-                  className="w-full pl-11 pr-11 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
+                  className="w-full pl-11 pr-11 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] transition-all shadow-2xs"
                 />
                 <button
                   type="button"
@@ -286,7 +286,7 @@ export default function LoginPage() {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded-md border-slate-300 text-emerald-600 focus:ring-emerald-500 accent-emerald-600 cursor-pointer"
+                  className="w-4 h-4 rounded-md border-slate-300 text-[#0284C7] focus:ring-[#0284C7]/20 accent-emerald-600 cursor-pointer"
                 />
                 <span className="text-xs font-medium text-slate-600">
                   Ingat saya di perangkat ini
@@ -297,7 +297,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={handleQuickDemo}
-                className="text-xs font-bold text-teal-600 bg-teal-50 hover:bg-teal-100/80 px-2.5 py-1 rounded-lg border border-teal-200/70 transition-colors"
+                className="text-xs font-bold text-[#0284C7] bg-[#F0F4F8] hover:bg-[#E0F2FE] px-2.5 py-1 rounded-lg border border-[#BAE6FD] transition-colors"
                 title="Isi otomatis untuk pengujian cepat"
               >
                 Isi Akun Demo
@@ -308,7 +308,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold py-3.5 sm:py-4 px-6 rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/35 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:opacity-70 text-sm flex items-center justify-center gap-2 group"
+              className="w-full mt-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-teal-600 hover:bg-[#0B1F33] text-white font-extrabold py-3.5 sm:py-4 px-6 rounded-2xl shadow-lg shadow-slate-900/10 hover:shadow-slate-900/10 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:opacity-70 text-sm flex items-center justify-center gap-2 group"
             >
               {loading ? (
                 <>
@@ -331,7 +331,7 @@ export default function LoginPage() {
               Belum punya akun?{" "}
               <Link
                 to="/register"
-                className="text-emerald-600 font-extrabold hover:text-emerald-700 hover:underline"
+                className="text-[#0284C7] font-extrabold hover:text-[#0369A1] hover:underline"
               >
                 Daftar Sekarang
               </Link>

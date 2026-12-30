@@ -129,7 +129,7 @@ export default function AdminDashboardPage() {
       showCancelButton: true,
       confirmButtonText: "Ya, Ubah",
       cancelButtonText: "Batal",
-      confirmButtonColor: "#059669",
+      confirmButtonColor: "#102A43",
     });
     if (!result.isConfirmed) return;
 
@@ -151,7 +151,7 @@ export default function AdminDashboardPage() {
       showCancelButton: true,
       confirmButtonText: "Simpan Password",
       cancelButtonText: "Batal",
-      confirmButtonColor: "#059669",
+      confirmButtonColor: "#102A43",
       inputValidator: (value) => {
         if (!value || value.length < 6) {
           return "Password minimal 6 karakter!";
@@ -238,7 +238,7 @@ export default function AdminDashboardPage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0F4F8] text-[#0369A1] text-xs font-extrabold uppercase tracking-wider mb-2">
               <Shield className="w-3.5 h-3.5" />
               Panel Evaluasi & Admin
             </div>
@@ -254,7 +254,7 @@ export default function AdminDashboardPage() {
             <button
               onClick={() => handleDownload("csv", null)}
               disabled={downloading}
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold shadow-xs transition-all cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#102A43] hover:bg-[#0B1F33] text-white rounded-xl text-sm font-bold shadow-xs transition-all cursor-pointer disabled:opacity-50"
             >
               <FileSpreadsheet className="w-4 h-4" />
               Download Semua Chat (CSV)
@@ -282,14 +282,14 @@ export default function AdminDashboardPage() {
           <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
             <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
               <span>Total Pengguna</span>
-              <Users className="w-4 h-4 text-emerald-600" />
+              <Users className="w-4 h-4 text-[#0284C7]" />
             </div>
             <div className="text-3xl font-black text-slate-800">{stats.total_users}</div>
           </div>
           <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs">
             <div className="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
               <span>Profil Klinis Lengkap</span>
-              <UserCheck className="w-4 h-4 text-teal-600" />
+              <UserCheck className="w-4 h-4 text-[#0284C7]" />
             </div>
             <div className="text-3xl font-black text-slate-800">{stats.users_with_profile}</div>
           </div>
@@ -310,7 +310,7 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* Panel Manajemen Bot WhatsApp Baileys (Admin) */}
-        <div className="bg-white p-6 rounded-3xl border border-emerald-200/80 shadow-xs space-y-4">
+        <div className="bg-white p-6 rounded-3xl border border-[#BAE6FD] shadow-xs space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2.5">
@@ -318,7 +318,7 @@ export default function AdminDashboardPage() {
                 <span
                   className={`text-[11px] font-black px-2.5 py-0.5 rounded-full ${
                     botStatus.connected
-                      ? "bg-emerald-100 text-emerald-800"
+                      ? "bg-[#E0F2FE] text-[#102A43]"
                       : botStatus.status === "qr_ready"
                       ? "bg-blue-100 text-blue-800"
                       : "bg-amber-100 text-amber-800"
@@ -344,7 +344,7 @@ export default function AdminDashboardPage() {
                   type="button"
                   disabled={botLoading}
                   onClick={() => handleConnectBaileys(botStatus.status !== "qr_ready")}
-                  className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold transition cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2.5 bg-[#102A43] hover:bg-[#0B1F33] text-white rounded-xl text-xs font-extrabold transition cursor-pointer disabled:opacity-50"
                 >
                   {botLoading ? "Memuat..." : botStatus.qr_data_url ? "Refresh Barcode QR" : "Tampilkan Barcode QR"}
                 </button>
@@ -361,7 +361,7 @@ export default function AdminDashboardPage() {
                     type="button"
                     disabled={botLoading}
                     onClick={handleTestWaSend}
-                    className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-extrabold transition cursor-pointer disabled:opacity-50"
+                    className="px-3.5 py-2 bg-[#102A43] hover:bg-[#0B1F33] text-white rounded-xl text-xs font-extrabold transition cursor-pointer disabled:opacity-50"
                   >
                     Tes Kirim WA
                   </button>
@@ -379,7 +379,7 @@ export default function AdminDashboardPage() {
           </div>
 
           {!botStatus.connected && botStatus.qr_data_url && (
-            <div className="bg-emerald-50/50 rounded-2xl border border-emerald-200 p-4 flex flex-col sm:flex-row items-center gap-5">
+            <div className="bg-[#F0F4F8] rounded-2xl border border-[#BAE6FD] p-4 flex flex-col sm:flex-row items-center gap-5">
               <img
                 src={botStatus.qr_data_url}
                 alt="QR Barcode WhatsApp Baileys"
@@ -409,7 +409,7 @@ export default function AdminDashboardPage() {
                   setCurrentPage(1);
                 }}
                 placeholder="Cari username, nama, atau email..."
-                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20"
               />
             </div>
           </div>
@@ -447,7 +447,7 @@ export default function AdminDashboardPage() {
                           <div className="font-bold text-slate-800">
                             {u.profile?.nama || u.username}
                             {isSelf && (
-                              <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">
+                              <span className="ml-2 text-[10px] px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#0369A1] font-bold">
                                 Anda
                               </span>
                             )}
@@ -470,7 +470,7 @@ export default function AdminDashboardPage() {
                         <td className="py-4 px-4">
                           {u.has_profile ? (
                             <div>
-                              <div className="text-xs font-bold text-emerald-700">
+                              <div className="text-xs font-bold text-[#0369A1]">
                                 {u.analysis?.kategori_risiko || "Profil Terisi"}
                               </div>
                               <div className="text-[11px] text-slate-500">
@@ -496,7 +496,7 @@ export default function AdminDashboardPage() {
                             </button>
                             <button
                               onClick={() => handleDownload("csv", u.id)}
-                              className="p-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors cursor-pointer"
+                              className="p-2 rounded-lg bg-[#F0F4F8] text-[#0369A1] hover:bg-[#E0F2FE] transition-colors cursor-pointer"
                               title="Download Chat User (CSV)"
                             >
                               <Download className="w-4 h-4" />
@@ -559,7 +559,7 @@ export default function AdminDashboardPage() {
                     onClick={() => setCurrentPage(pageNum)}
                     className={`w-8 h-8 rounded-lg font-bold cursor-pointer ${
                       pageNum === safePage
-                        ? "bg-emerald-600 text-white"
+                        ? "bg-[#102A43] text-white"
                         : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
                     }`}
                   >
@@ -597,7 +597,7 @@ export default function AdminDashboardPage() {
                 {selectedUserChats.user && (
                   <button
                     onClick={() => handleDownload("csv", selectedUserChats.user.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#102A43] text-white rounded-xl text-xs font-bold hover:bg-[#0B1F33] cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Export CSV
@@ -623,7 +623,7 @@ export default function AdminDashboardPage() {
                     key={log.id}
                     className={`p-3.5 rounded-2xl text-sm ${
                       log.role === "user"
-                        ? "bg-emerald-600 text-white ml-8"
+                        ? "bg-[#102A43] text-white ml-8"
                         : "bg-white border border-slate-200 text-slate-800 mr-8"
                     }`}
                   >

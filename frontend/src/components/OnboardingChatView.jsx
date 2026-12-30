@@ -207,7 +207,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
               ? "Profil nutrisi dan hasil evaluasi klinis Anda telah berhasil disimpan."
               : "Profil nutrisi dan hasil evaluasi klinis kamu telah berhasil disimpan.",
             icon: "success",
-            confirmButtonColor: "#059669",
+            confirmButtonColor: "#102A43",
             confirmButtonText: "Lihat Hasil Evaluasi",
             customClass: {
               popup: "rounded-[2rem]",
@@ -272,7 +272,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
       text: "Seluruh jawaban wawancara sebelumnya akan direset dan dimulai kembali dari pertanyaan pertama.",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#059669",
+      confirmButtonColor: "#102A43",
       cancelButtonColor: "#94a3b8",
       confirmButtonText: "Ya, Ulangi dari Awal",
       cancelButtonText: "Batal",
@@ -311,7 +311,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[500px] text-center p-6">
-        <div className="w-16 h-16 rounded-3xl bg-emerald-100 flex items-center justify-center text-emerald-600 animate-bounce mb-4 shadow-lg shadow-emerald-500/20">
+        <div className="w-16 h-16 rounded-3xl bg-[#E0F2FE] flex items-center justify-center text-[#0284C7] animate-bounce mb-4 shadow-lg shadow-slate-900/10">
           <Sparkles className="w-8 h-8" />
         </div>
         <h3 className="text-base font-extrabold text-slate-800">
@@ -331,19 +331,19 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
 
     return (
       <div className="max-w-4xl mx-auto py-6 px-4 animate-in fade-in zoom-in-95 duration-300">
-        <div className="bg-white rounded-[2.5rem] border border-emerald-100 p-6 sm:p-10 shadow-[0_20px_60px_rgb(0,0,0,0.06)] relative overflow-hidden">
+        <div className="bg-white rounded-[2.5rem] border border-[#DCE3EC] p-6 sm:p-10 shadow-[0_20px_60px_rgb(0,0,0,0.06)] relative overflow-hidden">
           {/* Header Accent */}
-          <div className="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600" />
+          <div className="absolute top-0 left-0 right-0 h-3 bg-[#102A43]" />
 
           {/* Top Badge */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-md shadow-emerald-600/10 overflow-hidden">
+              <div className="w-14 h-14 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] flex items-center justify-center shadow-md shadow-slate-900/10 overflow-hidden">
                 <img src="/WajahMaskot2.png" alt="Sahabat Predi" className="w-full h-full object-contain p-1" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[#102A43] bg-[#E0F2FE] px-2.5 py-0.5 rounded-full border border-[#BAE6FD]">
                     Rekam Medis Terverifikasi
                   </span>
                   <span className="text-xs text-slate-400">PrediaBeat V2.0</span>
@@ -359,7 +359,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
 
             <button
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-emerald-700 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 px-3.5 py-2 rounded-xl transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#0369A1] bg-slate-50 hover:bg-[#F0F4F8] border border-slate-200 hover:border-[#BAE6FD] px-3.5 py-2 rounded-xl transition cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Perbarui Data Kuesioner</span>
@@ -369,18 +369,18 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
           {/* 4 Highlight Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
             {/* BMI Card */}
-            <div className="bg-gradient-to-br from-emerald-50/80 to-teal-50/40 border border-emerald-200 rounded-2xl p-4 shadow-2xs">
+            <div className="bg-gradient-to-br from-emerald-50/80 to-teal-50/40 border border-[#BAE6FD] rounded-2xl p-4 shadow-2xs">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800">
+                <span className="text-[11px] font-black uppercase tracking-wider text-[#102A43]">
                   Indeks Massa Tubuh
                 </span>
-                <Activity className="w-4 h-4 text-emerald-600" />
+                <Activity className="w-4 h-4 text-[#0284C7]" />
               </div>
               <div className="text-2xl font-black text-emerald-950 mt-2">
                 {analysis.bmi || "-"}
               </div>
               <div className="mt-1">
-                <span className="text-xs font-extrabold text-emerald-800 bg-emerald-100/90 px-2 py-0.5 rounded-md">
+                <span className="text-xs font-extrabold text-[#102A43] bg-[#E0F2FE] px-2 py-0.5 rounded-md">
                   {analysis.kategori_bmi || analysis.bmi_category || "Normal (Asia-Pasifik)"}
                 </span>
               </div>
@@ -456,7 +456,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
           {/* Clinical Insights & Explanation */}
           <div className="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 mb-6">
             <h4 className="text-sm font-black text-slate-900 flex items-center gap-2 mb-2">
-              <Sparkles className="w-4 h-4 text-emerald-600" />
+              <Sparkles className="w-4 h-4 text-[#0284C7]" />
               Catatan Evaluasi Klinis Sahabat Predi:
             </h4>
             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -471,10 +471,10 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
               )}
             </p>
             {profileData.phone_number && (
-              <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl">
+              <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-[#102A43] bg-[#F0F4F8] border border-[#BAE6FD] p-2.5 rounded-xl">
                 <span>📱 Nomor WhatsApp Terhubung:</span>
                 <strong className="font-mono">{profileData.phone_number}</strong>
-                <span className="text-[10px] text-emerald-600 font-normal">(Siap untuk fitur notifikasi & pengingat jadwal makan)</span>
+                <span className="text-[10px] text-[#0284C7] font-normal">(Siap untuk fitur notifikasi & pengingat jadwal makan)</span>
               </div>
             )}
           </div>
@@ -491,7 +491,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
             )}
             <button
               onClick={() => navigate("/dashboard")}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm px-7 py-3.5 rounded-2xl shadow-lg shadow-emerald-600/25 transition cursor-pointer active:scale-95"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm px-7 py-3.5 rounded-2xl shadow-lg shadow-slate-900/10 transition cursor-pointer active:scale-95"
             >
               <span>Buka Dashboard Utama Sekarang</span>
               <ArrowRight className="w-4 h-4" />
@@ -527,14 +527,14 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
 
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 w-full flex-grow flex flex-col relative z-10 min-w-0">
         {/* Onboarding Header Banner */}
-        <div className="mb-3 sm:mb-4 bg-white/90 backdrop-blur-xl border border-emerald-100 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+        <div className="mb-3 sm:mb-4 bg-white/90 backdrop-blur-xl border border-[#DCE3EC] rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shadow-xs flex-shrink-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] flex items-center justify-center shadow-xs flex-shrink-0">
               <img src="/WajahMaskot2.png" alt="Sahabat Predi" className="w-full h-full object-contain p-1" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-200 whitespace-nowrap">
+                <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-[#E0F2FE] px-2 py-0.5 rounded-full border border-[#BAE6FD] whitespace-nowrap">
                   Gerbang Onboarding Klinis
                 </span>
                 <span className="text-[11px] font-bold text-slate-400 whitespace-nowrap">
@@ -545,7 +545,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                 Wawancara Rekam Medis Bersama Sahabat Predi
               </h2>
               <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">
-                Tahap Aktif: <strong className="text-emerald-700">{currentSection}</strong>
+                Tahap Aktif: <strong className="text-[#0369A1]">{currentSection}</strong>
               </p>
             </div>
           </div>
@@ -558,17 +558,17 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                 {allowBack && onBackToChat && (
                   <button
                     onClick={onBackToChat}
-                    className="text-[11px] font-bold text-slate-500 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-2 py-0.5 rounded-lg transition"
+                    className="text-[11px] font-bold text-slate-500 hover:text-[#0369A1] bg-slate-100 hover:bg-[#F0F4F8] px-2 py-0.5 rounded-lg transition"
                   >
                     Batal / Chat Biasa
                   </button>
                 )}
-                <span className="text-emerald-700 font-mono font-black">{progressPercent}%</span>
+                <span className="text-[#0369A1] font-mono font-black">{progressPercent}%</span>
               </div>
             </div>
             <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
               <div
-                className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-[#102A43] rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -605,7 +605,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                     key={idx}
                     className={`flex items-center gap-2.5 p-2.5 rounded-xl text-xs transition ${
                       isCurrent
-                        ? "bg-emerald-50 text-emerald-950 font-black border border-emerald-200 shadow-2xs"
+                        ? "bg-[#F0F4F8] text-emerald-950 font-black border border-[#BAE6FD] shadow-2xs"
                         : isPast
                         ? "text-slate-600 font-semibold bg-slate-50/70"
                         : "text-slate-400 font-medium"
@@ -614,9 +614,9 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                     <div
                       className={`w-6 h-6 rounded-lg flex items-center justify-center text-xs flex-shrink-0 ${
                         isCurrent
-                          ? "bg-emerald-600 text-white"
+                          ? "bg-[#102A43] text-white"
                           : isPast
-                          ? "bg-emerald-100 text-emerald-700"
+                          ? "bg-[#E0F2FE] text-[#0369A1]"
                           : "bg-slate-100 text-slate-400"
                       }`}
                     >
@@ -638,13 +638,13 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
             {/* Top Bar of Active Conversation */}
             <div className="px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-slate-100/90 flex flex-wrap items-center justify-between gap-2 bg-white/60">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
+                <span className="w-2 h-2 rounded-full bg-[#0284C7] animate-pulse flex-shrink-0" />
                 <h3 className="text-xs sm:text-sm font-bold text-slate-800 truncate flex items-center gap-1.5">
-                  <CurrentSectionIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CurrentSectionIcon className="w-4 h-4 text-[#0284C7] shrink-0" />
                   <span className="truncate">Sesi Wawancara Intake Medis Awal</span>
                 </h3>
               </div>
-              <span className="text-[10px] sm:text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 sm:py-1 rounded-full border border-emerald-200 whitespace-nowrap shrink-0">
+              <span className="text-[10px] sm:text-[11px] font-bold text-[#0369A1] bg-[#F0F4F8] px-2.5 py-0.5 sm:py-1 rounded-full border border-[#BAE6FD] whitespace-nowrap shrink-0">
                 {isFormalMode ? "Formal Clinical Mode" : "Gen Z Conversational Mode"}
               </span>
             </div>
@@ -663,7 +663,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                     <img
                       src="/WajahMaskot.png"
                       alt="Sahabat Predi"
-                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-50 border border-emerald-100 object-contain drop-shadow-xs flex-shrink-0 mt-0.5"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#F0F4F8] border border-[#DCE3EC] object-contain drop-shadow-xs flex-shrink-0 mt-0.5"
                     />
                   ) : (
                     <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 shadow-xs">
@@ -686,7 +686,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
 
                     {msg.source && (
                       <div className="mt-2 pt-2 border-t border-slate-100 text-[10px] text-slate-400 flex items-center gap-1.5">
-                        <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                        <ShieldCheck className="w-3 h-3 text-[#0284C7]" />
                         <span>{msg.guardrail || msg.source}</span>
                       </div>
                     )}
@@ -699,12 +699,12 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                   <img
                     src="/WajahMaskot.png"
                     alt="Sahabat Predi"
-                    className="w-7 h-7 rounded-full bg-emerald-50 border border-emerald-100 object-contain"
+                    className="w-7 h-7 rounded-full bg-[#F0F4F8] border border-[#DCE3EC] object-contain"
                   />
                   <div className="bg-white border border-slate-100 px-4 py-2 rounded-2xl flex items-center gap-1.5 shadow-2xs">
-                    <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce" />
-                    <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce [animation-delay:0.2s]" />
-                    <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce [animation-delay:0.4s]" />
+                    <span className="w-1.5 h-1.5 bg-[#102A43] rounded-full animate-bounce" />
+                    <span className="w-1.5 h-1.5 bg-[#102A43] rounded-full animate-bounce [animation-delay:0.2s]" />
+                    <span className="w-1.5 h-1.5 bg-[#102A43] rounded-full animate-bounce [animation-delay:0.4s]" />
                     <span className="ml-1 text-slate-500 font-semibold text-[11px]">Sahabat Predi sedang mencatat...</span>
                   </div>
                 </div>
@@ -715,16 +715,16 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
 
             {/* CLICKABLE OPTION CHIPS AREA */}
             {options.length > 0 && !submitting && (
-              <div className="px-4 py-3 bg-emerald-50/40 border-t border-emerald-100/80">
+              <div className="px-4 py-3 bg-[#F0F4F8] border-t border-[#DCE3EC]">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-[11px] font-black uppercase tracking-wider text-[#102A43] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#0284C7]" />
                     {isMulti
                       ? "Rekomendasi Jawaban (Bisa pilih lebih dari satu):"
                       : "Rekomendasi Jawaban:"}
                   </span>
                   {isMulti && selectedMulti.length > 0 && (
-                    <span className="text-[11px] font-bold text-emerald-700 font-mono">
+                    <span className="text-[11px] font-bold text-[#0369A1] font-mono">
                       {selectedMulti.length} opsi terpilih
                     </span>
                   )}
@@ -755,15 +755,15 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                         className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-2xs cursor-pointer flex items-center gap-1.5 active:scale-95 ${
                           isMulti || isOtherOpt
                             ? isSelected
-                              ? "bg-emerald-600 text-white border border-emerald-600 shadow-xs"
-                              : "bg-white hover:bg-emerald-50 text-slate-700 border border-slate-200"
-                            : "bg-white hover:bg-emerald-600 hover:text-white text-slate-700 border border-slate-200 hover:border-emerald-600"
+                              ? "bg-[#102A43] text-white border border-emerald-600 shadow-xs"
+                              : "bg-white hover:bg-[#F0F4F8] text-slate-700 border border-slate-200"
+                            : "bg-white hover:bg-[#102A43] hover:text-white text-slate-700 border border-slate-200 hover:border-emerald-600"
                         }`}
                       >
                         {(isMulti || isOtherOpt) && (
                           <span
                             className={`w-3.5 h-3.5 rounded flex items-center justify-center text-[10px] ${
-                              isSelected ? "bg-white text-emerald-700" : "border border-slate-300"
+                              isSelected ? "bg-white text-[#0369A1]" : "border border-slate-300"
                             }`}
                           >
                             {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
@@ -777,7 +777,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
 
                 {/* Input Kustom ketika user memilih "Yang lain:" */}
                 {customOtherActive && (
-                  <div className="mt-2.5 flex items-center gap-2 bg-white border border-emerald-300 rounded-xl p-2 shadow-2xs">
+                  <div className="mt-2.5 flex items-center gap-2 bg-white border border-[#0284C7] rounded-xl p-2 shadow-2xs">
                     <input
                       ref={otherInputRef}
                       type="text"
@@ -793,7 +793,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                         }
                       }}
                       placeholder="Tuliskan jawaban spesifik Anda di sini..."
-                      className="flex-1 px-3 py-1.5 text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500"
+                      className="flex-1 px-3 py-1.5 text-xs font-medium text-slate-800 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#0284C7]"
                     />
                     {!isMulti && (
                       <button
@@ -806,7 +806,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                           setCustomOtherText("");
                           handleAnswer(val, val);
                         }}
-                        className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white disabled:opacity-40 cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-[#102A43] hover:bg-[#0B1F33] text-white disabled:opacity-40 cursor-pointer"
                       >
                         Kirim
                       </button>
@@ -815,7 +815,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                 )}
 
                 {/* Confirm Multi Choice, Skip, or Quick Form Button */}
-                <div className="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-emerald-100/60">
+                <div className="flex flex-wrap items-center justify-between gap-2 mt-2.5 pt-2 border-t border-[#DCE3EC]">
                   <div className="flex flex-wrap items-center gap-3">
                     {isOptional && (
                       <button
@@ -829,7 +829,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                     <button
                       type="button"
                       onClick={() => navigate("/questionnaire")}
-                      className="text-[11px] font-extrabold text-emerald-700 hover:text-emerald-900 transition cursor-pointer underline"
+                      className="text-[11px] font-extrabold text-[#0369A1] hover:text-emerald-900 transition cursor-pointer underline"
                     >
                       Mode Cepat (Form 1 Halaman) →
                     </button>
@@ -853,7 +853,7 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                         handleAnswer(combined, combined);
                       }}
                       disabled={selectedMulti.length === 0 && !(customOtherActive && customOtherText.trim())}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 transition shadow-sm cursor-pointer disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black text-white bg-[#102A43] hover:bg-[#0B1F33] transition shadow-sm cursor-pointer disabled:opacity-40"
                     >
                       <span>Kirim Pilihan ({selectedMulti.length + (customOtherActive && customOtherText.trim() ? 1 : 0)})</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -886,12 +886,12 @@ export default function OnboardingChatView({ onFinished, allowBack = false, onBa
                       ? "Ketik jawabanmu, atau ketik 'skip' jika belum tahu..."
                       : "Ketik jawabanmu di sini (contoh: 65, atau ketik bebas)..."
                   }
-                  className="w-full pl-4 sm:pl-5 pr-12 sm:pr-14 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 transition"
+                  className="w-full pl-4 sm:pl-5 pr-12 sm:pr-14 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 transition"
                 />
                 <button
                   type="submit"
                   disabled={!inputText.trim() || submitting}
-                  className="absolute right-2 sm:right-2.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white flex items-center justify-center shadow-md shadow-emerald-500/30 transition disabled:opacity-40 cursor-pointer"
+                  className="absolute right-2 sm:right-2.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white flex items-center justify-center shadow-md shadow-slate-900/10 transition disabled:opacity-40 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>

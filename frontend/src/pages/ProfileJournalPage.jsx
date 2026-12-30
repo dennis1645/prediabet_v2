@@ -699,7 +699,7 @@ export default function ProfileJournalPage() {
                 }`}
               >
                 <span className="text-[10px] font-black opacity-60">{ch.num}</span>
-                <Icon className="w-4 h-4 text-emerald-700" />
+                <Icon className="w-4 h-4 text-[#0369A1]" />
                 <span>{ch.tab}</span>
               </button>
             );
@@ -729,7 +729,7 @@ export default function ProfileJournalPage() {
 
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <span className="text-xs font-black tracking-widest uppercase text-emerald-800 bg-emerald-100/80 px-3 py-1 rounded-full border border-emerald-200/80">
+                  <span className="text-xs font-black tracking-widest uppercase text-[#102A43] bg-[#E0F2FE] px-3 py-1 rounded-full border border-[#BAE6FD]">
                     Bab {currentChapter.num}
                   </span>
                   <span className="text-[11px] font-bold text-stone-500">PrediaBeat Journal</span>
@@ -749,7 +749,7 @@ export default function ProfileJournalPage() {
                 <div className="rounded-2xl bg-white/85 border border-stone-200/90 p-4 space-y-2.5 shadow-2xs">
                   <div className="flex items-center gap-3">
                     <div className="relative group shrink-0">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-black flex items-center justify-center uppercase overflow-hidden border border-stone-200">
+                      <div className="w-12 h-12 rounded-xl bg-[#102A43] text-white font-black flex items-center justify-center uppercase overflow-hidden border border-stone-200">
                         {user?.avatar_url ? (
                           <img src={user.avatar_url} alt={user.username} className="w-full h-full object-cover" />
                         ) : (
@@ -761,7 +761,7 @@ export default function ProfileJournalPage() {
                         disabled={uploadingAvatar}
                         onClick={() => avatarInputRef.current?.click()}
                         title="Ganti foto profil (JPG/PNG/WEBP, maks 2MB)"
-                        className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-900 hover:bg-emerald-700 text-white flex items-center justify-center shadow-sm cursor-pointer disabled:opacity-50"
+                        className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-slate-900 hover:bg-[#0B1F33] text-white flex items-center justify-center shadow-sm cursor-pointer disabled:opacity-50"
                       >
                         <Camera className="w-3 h-3" />
                       </button>
@@ -782,7 +782,7 @@ export default function ProfileJournalPage() {
                         type="button"
                         disabled={uploadingAvatar}
                         onClick={() => avatarInputRef.current?.click()}
-                        className="mt-1 text-[10px] font-bold text-emerald-700 hover:underline cursor-pointer"
+                        className="mt-1 text-[10px] font-bold text-[#0369A1] hover:underline cursor-pointer"
                       >
                         {uploadingAvatar ? "Memverifikasi & mengunggah..." : "Ubah Foto Profil (JPG/PNG/WEBP, maks 2MB)"}
                       </button>
@@ -805,7 +805,7 @@ export default function ProfileJournalPage() {
                     </div>
                     <div className="col-span-2 pt-1 border-t border-stone-100">
                       <span className="text-stone-400 block text-[10px] font-bold uppercase">Komorbiditas Aktif</span>
-                      <span className="font-extrabold text-teal-800 truncate block">
+                      <span className="font-extrabold text-[#102A43] truncate block">
                         {selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada").length > 0
                           ? selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada").join(", ")
                           : "Tidak ada"}
@@ -816,7 +816,7 @@ export default function ProfileJournalPage() {
                   {/* Profil Dasar & Data Fisik */}
                   <div className="pt-2.5 border-t border-stone-100 space-y-2 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800">
+                      <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43]">
                         1. Profil Dasar &amp; Data Fisik
                       </span>
                       <button
@@ -827,7 +827,7 @@ export default function ProfileJournalPage() {
                             title: "Ubah Profil Dasar & Data Fisik",
                             text: "Silakan perbarui Usia, Jenis Kelamin, Tinggi/Berat Badan, Lingkar Pinggang, atau Aktivitas Fisik pada formulir di bawah, lalu tekan 'Simpan & Hitung Ulang BMR/TDEE'.",
                             icon: "info",
-                            confirmButtonColor: "#059669",
+                            confirmButtonColor: "#102A43",
                             confirmButtonText: "Mulai Ubah",
                             customClass: {
                               popup: "rounded-3xl shadow-2xl font-sans",
@@ -838,7 +838,7 @@ export default function ProfileJournalPage() {
                           if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
                           document.getElementById("journal-usia")?.focus({ preventScroll: true });
                         }}
-                        className="text-[10px] font-bold text-emerald-700 hover:underline cursor-pointer"
+                        className="text-[10px] font-bold text-[#0369A1] hover:underline cursor-pointer"
                       >
                         Ubah Data →
                       </button>
@@ -869,7 +869,7 @@ export default function ProfileJournalPage() {
                       </div>
                       <div>
                         <span className="text-stone-400 block text-[10px] font-bold uppercase">BMR / TDEE</span>
-                        <span className="font-extrabold text-emerald-800">
+                        <span className="font-extrabold text-[#102A43]">
                           {analysis?.bmr || "-"} / {analysis?.tdee || "-"} kkal
                         </span>
                       </div>
@@ -885,7 +885,7 @@ export default function ProfileJournalPage() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-stone-300/60 flex items-center gap-2 text-xs text-stone-500 font-semibold">
-                <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#0369A1] shrink-0" />
                 <span>Tersimpan aman &amp; langsung tersinkron ke Sahabat Predi</span>
               </div>
             </div>
@@ -915,7 +915,7 @@ export default function ProfileJournalPage() {
                         value={nama}
                         onChange={(e) => setNama(sanitizeNameInput(e.target.value))}
                         placeholder="Masukkan nama Anda (tanpa angka)"
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                     </div>
                   </div>
@@ -935,7 +935,7 @@ export default function ProfileJournalPage() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="nama@email.com"
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                     </div>
                   </div>
@@ -954,7 +954,7 @@ export default function ProfileJournalPage() {
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(sanitizePhoneInput(e.target.value))}
                         placeholder="08xxxxxxxxxx"
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                     </div>
                   </div>
@@ -992,7 +992,7 @@ export default function ProfileJournalPage() {
                         required
                         value={usia}
                         onChange={(e) => setUsia(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                     </div>
 
@@ -1004,7 +1004,7 @@ export default function ProfileJournalPage() {
                         id="journal-gender"
                         value={jenisKelamin}
                         onChange={(e) => setJenisKelamin(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600 cursor-pointer"
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] cursor-pointer"
                       >
                         <option value="Laki-laki">Laki-laki</option>
                         <option value="Perempuan">Perempuan</option>
@@ -1024,7 +1024,7 @@ export default function ProfileJournalPage() {
                         required
                         value={tinggiBadan}
                         onChange={(e) => setTinggiBadan(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                     </div>
 
@@ -1041,7 +1041,7 @@ export default function ProfileJournalPage() {
                         required
                         value={beratBadan}
                         onChange={(e) => setBeratBadan(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                     </div>
 
@@ -1057,7 +1057,7 @@ export default function ProfileJournalPage() {
                         step="0.1"
                         value={lingkarPinggang}
                         onChange={(e) => setLingkarPinggang(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                     </div>
 
@@ -1069,7 +1069,7 @@ export default function ProfileJournalPage() {
                         id="journal-aktivitas"
                         value={aktivitas}
                         onChange={(e) => setAktivitas(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600 cursor-pointer"
+                        className="w-full px-4 py-2.5 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] cursor-pointer"
                       >
                         <option value="sedentary">Sangat Sedikit Gerak (Banyak duduk)</option>
                         <option value="ringan">Ringan (Olahraga ringan 1–3 hari/minggu)</option>
@@ -1113,7 +1113,7 @@ export default function ProfileJournalPage() {
                         value={currentPassword}
                         onChange={(e) => setCurrentPassword(e.target.value)}
                         placeholder="Masukkan password saat ini"
-                        className="w-full pl-10 pr-10 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full pl-10 pr-10 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                       <button
                         type="button"
@@ -1141,7 +1141,7 @@ export default function ProfileJournalPage() {
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                         placeholder="Minimal 8 karakter"
-                        className="w-full pl-10 pr-10 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full pl-10 pr-10 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                       <button
                         type="button"
@@ -1169,7 +1169,7 @@ export default function ProfileJournalPage() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         placeholder="Ulangi password baru"
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-600"
+                        className="w-full pl-10 pr-4 py-3 bg-white border border-stone-300 rounded-xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7]"
                       />
                     </div>
                   </div>
@@ -1210,7 +1210,7 @@ export default function ProfileJournalPage() {
                           <Minus className="w-4 h-4" />
                         </button>
                         <div className="text-center">
-                          <div className="text-2xl font-black text-emerald-800">{mainMeals}x</div>
+                          <div className="text-2xl font-black text-[#102A43]">{mainMeals}x</div>
                           <div className="text-[11px] text-slate-500">Min 1 · Max 3</div>
                         </div>
                         <button
@@ -1240,7 +1240,7 @@ export default function ProfileJournalPage() {
                           <Minus className="w-4 h-4" />
                         </button>
                         <div className="text-center">
-                          <div className="text-2xl font-black text-teal-700">{snacks}x</div>
+                          <div className="text-2xl font-black text-[#0369A1]">{snacks}x</div>
                           <div className="text-[11px] text-slate-500">Min 0 · Max 3</div>
                         </div>
                         <button
@@ -1256,7 +1256,7 @@ export default function ProfileJournalPage() {
                     </div>
                   </div>
 
-                  <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-bold text-emerald-900">
+                  <div className="rounded-xl bg-[#F0F4F8] border border-[#BAE6FD] px-4 py-3 text-xs font-bold text-emerald-900">
                     Ringkasan Jadwal: {mainMeals}x Makan Utama + {snacks}x Selingan ({mainMeals + snacks} slot waktu makan di Dashboard)
                   </div>
 
@@ -1363,7 +1363,7 @@ export default function ProfileJournalPage() {
                             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer flex items-center gap-1 ${
                               active
                                 ? "bg-teal-700 text-white border-teal-700"
-                                : "bg-white text-slate-700 border-stone-300 hover:bg-teal-50"
+                                : "bg-white text-slate-700 border-stone-300 hover:bg-[#F0F4F8]"
                             }`}
                           >
                             {active && <Check className="w-3 h-3" />}
@@ -1397,7 +1397,7 @@ export default function ProfileJournalPage() {
                           .map((k) => (
                             <span
                               key={k}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-100 text-teal-900 text-xs font-bold"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-teal-900 text-xs font-bold"
                             >
                               {k}
                               <button
@@ -1439,10 +1439,10 @@ export default function ProfileJournalPage() {
               {/* BAB 06: PENGINGAT & BOT WHATSAPP */}
               {activePage === 5 && (
                 <form onSubmit={handleSaveWaReminders} className="space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD]">
                     <div>
                       <p className="text-xs font-black text-emerald-900 uppercase tracking-wider">Aktifkan Pengingat WhatsApp</p>
-                      <p className="text-[11px] text-emerald-800 mt-0.5">Kirim pengingat jam makan, obat, dan olahraga otomatis ke WA Anda.</p>
+                      <p className="text-[11px] text-[#102A43] mt-0.5">Kirim pengingat jam makan, obat, dan olahraga otomatis ke WA Anda.</p>
                     </div>
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
@@ -1524,7 +1524,7 @@ export default function ProfileJournalPage() {
                               onChange={(e) =>
                                 setWaSettings((p) => ({ ...p, [`${slot.key}_time`]: e.target.value }))
                               }
-                              className="w-full px-2.5 py-2 bg-white border border-stone-200 hover:border-emerald-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-lg text-xs font-bold text-slate-800 cursor-pointer disabled:cursor-not-allowed"
+                              className="w-full px-2.5 py-2 bg-white border border-stone-200 hover:border-emerald-400 focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 rounded-lg text-xs font-bold text-slate-800 cursor-pointer disabled:cursor-not-allowed"
                             />
                           </div>
                         );
@@ -1549,7 +1549,7 @@ export default function ProfileJournalPage() {
                         value={waSettings.medicine_time}
                         onClick={(e) => e.currentTarget.showPicker?.()}
                         onChange={(e) => setWaSettings((p) => ({ ...p, medicine_time: e.target.value }))}
-                        className="w-full px-3 py-1.5 bg-slate-50 border border-stone-200 hover:border-emerald-400 focus:border-emerald-500 rounded-xl text-xs font-bold cursor-pointer"
+                        className="w-full px-3 py-1.5 bg-slate-50 border border-stone-200 hover:border-emerald-400 focus:border-[#0284C7] rounded-xl text-xs font-bold cursor-pointer"
                       />
                       <input
                         type="text"
@@ -1575,7 +1575,7 @@ export default function ProfileJournalPage() {
                         value={waSettings.exercise_time}
                         onClick={(e) => e.currentTarget.showPicker?.()}
                         onChange={(e) => setWaSettings((p) => ({ ...p, exercise_time: e.target.value }))}
-                        className="w-full px-3 py-1.5 bg-slate-50 border border-stone-200 hover:border-emerald-400 focus:border-emerald-500 rounded-xl text-xs font-bold cursor-pointer"
+                        className="w-full px-3 py-1.5 bg-slate-50 border border-stone-200 hover:border-emerald-400 focus:border-[#0284C7] rounded-xl text-xs font-bold cursor-pointer"
                       />
                       <p className="text-[11px] text-slate-500">Pengingat harian jalan santai / olahraga ringan 20–30 menit.</p>
                     </div>
@@ -1647,7 +1647,7 @@ export default function ProfileJournalPage() {
                                 onChange={() => handleToggleCustomReminder(cr.id)}
                                 className="w-4 h-4 accent-emerald-600 cursor-pointer shrink-0"
                               />
-                              <span className="font-mono font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                              <span className="font-mono font-black text-[#102A43] bg-[#E0F2FE] px-2 py-0.5 rounded">
                                 {cr.time}
                               </span>
                               <div className="min-w-0">
@@ -1688,7 +1688,7 @@ export default function ProfileJournalPage() {
                           <span
                             className={`text-[10px] font-black px-2 py-0.5 rounded-full ${
                               botStatus.connected
-                                ? "bg-emerald-100 text-emerald-800"
+                                ? "bg-[#E0F2FE] text-[#102A43]"
                                 : "bg-amber-200 text-amber-900"
                             }`}
                           >
@@ -1705,7 +1705,7 @@ export default function ProfileJournalPage() {
                           type="button"
                           disabled={botLoading}
                           onClick={handleTestWaSend}
-                          className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer disabled:opacity-50 shrink-0"
+                          className="px-3.5 py-2 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white text-xs font-extrabold transition cursor-pointer disabled:opacity-50 shrink-0"
                         >
                           Kirim Tes Pengingat
                         </button>

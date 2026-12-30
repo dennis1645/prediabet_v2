@@ -86,7 +86,7 @@ export default function DietListPage() {
         text: `Anda saat ini sedang menjalankan ${analysis?.active_diet_label || activeDietId}. Yakin ingin mengganti ke "${diet.nama}"?`,
         icon: "question",
         showCancelButton: true,
-        confirmButtonColor: "#059669",
+        confirmButtonColor: "#102A43",
         cancelButtonColor: "#64748b",
         confirmButtonText: "Ya, Ganti Diet",
         cancelButtonText: "Batal",
@@ -197,10 +197,7 @@ export default function DietListPage() {
   return (
     <div className="relative min-h-screen py-10">
       {/* Background Orbs */}
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-emerald-200/40 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-0 right-[-100px] w-96 h-96 bg-teal-200/30 rounded-full blur-3xl"></div>
-      </div>
+      
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Navigation */}
@@ -218,7 +215,7 @@ export default function DietListPage() {
             {activeDietId === "intermittent_fasting" && (
               <button
                 onClick={openIfModal}
-                className="bg-emerald-600 text-white px-4 py-2.5 rounded-xl font-bold hover:bg-emerald-700 transition-all shadow-xs cursor-pointer text-sm flex items-center gap-2"
+                className="bg-[#102A43] text-white px-4 py-2.5 rounded-xl font-bold hover:bg-[#0B1F33] transition-all shadow-xs cursor-pointer text-sm flex items-center gap-2"
               >
                 <SlidersHorizontal className="w-4 h-4" />
                 Edit Pola & Jam IF
@@ -244,14 +241,14 @@ export default function DietListPage() {
               <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">
                 Target Kalori Harian
               </div>
-              <div className="text-4xl font-black text-emerald-700">
+              <div className="text-4xl font-black text-[#0369A1]">
                 {analysis?.target_kalori || 1850} <span className="text-base font-semibold text-slate-500">kkal</span>
               </div>
               <div className="flex flex-wrap gap-2 mt-3">
-                <span className="text-[11px] font-bold bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-lg border border-emerald-100">
+                <span className="text-[11px] font-bold bg-[#F0F4F8] text-[#102A43] px-2.5 py-1 rounded-lg border border-[#DCE3EC]">
                   Karbo: {analysis?.target_karbo || 200}g
                 </span>
-                <span className="text-[11px] font-bold bg-teal-50 text-teal-800 px-2.5 py-1 rounded-lg border border-teal-100">
+                <span className="text-[11px] font-bold bg-[#F0F4F8] text-[#102A43] px-2.5 py-1 rounded-lg border border-[#DCE3EC]">
                   Protein: {analysis?.target_protein || 90}g
                 </span>
                 <span className="text-[11px] font-bold bg-amber-50 text-amber-800 px-2.5 py-1 rounded-lg border border-amber-100">
@@ -264,14 +261,14 @@ export default function DietListPage() {
             </div>
             <div className="mt-4 pt-4 border-t border-slate-100 text-xs font-bold text-slate-600">
               Diet Aktif:{" "}
-              <span className="text-emerald-700 font-extrabold">
+              <span className="text-[#0369A1] font-extrabold">
                 {activeDietId ? (analysis?.active_diet_label || "Diet Aktif") : "Belum Dipilih (Pola Seimbang 3J)"}
               </span>
             </div>
           </div>
 
           {/* Banner Rekomendasi Utama */}
-          <div className="lg:col-span-2 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl shadow-xl shadow-emerald-900/10 p-6 md:p-8 text-white relative overflow-hidden">
+          <div className="lg:col-span-2 bg-[#102A43] rounded-3xl shadow-xl shadow-slate-900/10 p-6 md:p-8 text-white relative overflow-hidden">
             <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <div className="inline-flex items-center gap-1.5 bg-white/20 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-emerald-100 mb-3 border border-white/20">
@@ -296,7 +293,7 @@ export default function DietListPage() {
                 <button
                   onClick={() => handleActivateDiet(availableDiet)}
                   disabled={loadingId === availableDiet.id}
-                  className="bg-white text-emerald-700 px-6 py-3 rounded-2xl font-black hover:bg-emerald-50 transition-all shadow-md text-sm shrink-0 cursor-pointer disabled:opacity-70"
+                  className="bg-white text-[#0369A1] px-6 py-3 rounded-2xl font-black hover:bg-[#F0F4F8] transition-all shadow-md text-sm shrink-0 cursor-pointer disabled:opacity-70"
                 >
                   {loadingId === availableDiet.id ? "Mengaktifkan..." : "Gunakan Diet Ini"}
                 </button>
@@ -318,7 +315,7 @@ export default function DietListPage() {
                   isComingSoon
                     ? "border-slate-200/80 opacity-85"
                     : isActive
-                    ? "border-emerald-500 ring-2 ring-emerald-500/20 shadow-xl"
+                    ? "border-emerald-500 ring-2 ring-[#0284C7]/30 shadow-xl"
                     : "border-slate-100 hover:shadow-xl hover:-translate-y-1"
                 }`}
               >
@@ -340,7 +337,7 @@ export default function DietListPage() {
                     </div>
                   ) : (
                     isActive && (
-                      <div className="absolute top-4 right-4 bg-emerald-600 text-white px-3.5 py-1.5 rounded-full text-xs font-black shadow-md flex items-center gap-1.5">
+                      <div className="absolute top-4 right-4 bg-[#102A43] text-white px-3.5 py-1.5 rounded-full text-xs font-black shadow-md flex items-center gap-1.5">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                         Sedang Aktif
                       </div>
@@ -361,7 +358,7 @@ export default function DietListPage() {
                       className={`rounded-2xl p-3.5 border mb-4 text-xs font-semibold ${
                         isComingSoon
                           ? "bg-amber-50/80 border-amber-200/80 text-amber-800"
-                          : "bg-emerald-50/70 border-emerald-100 text-emerald-900"
+                          : "bg-[#F0F4F8] border-[#DCE3EC] text-emerald-900"
                       }`}
                     >
                       {diet.aturan_harian}
@@ -376,7 +373,7 @@ export default function DietListPage() {
                           <li key={pIdx} className="flex items-center gap-2">
                             <span
                               className={`w-1.5 h-1.5 rounded-full ${
-                                isComingSoon ? "bg-slate-400" : "bg-emerald-500"
+                                isComingSoon ? "bg-slate-400" : "bg-[#0284C7]"
                               }`}
                             ></span>
                             {point}
@@ -400,14 +397,14 @@ export default function DietListPage() {
                       diet.id === "intermittent_fasting" ? (
                         <button
                           onClick={openIfModal}
-                          className="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm text-center flex items-center justify-center gap-2 cursor-pointer transition-all"
+                          className="w-full py-3.5 rounded-2xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm text-center flex items-center justify-center gap-2 cursor-pointer transition-all"
                         >
                           <SlidersHorizontal className="w-4 h-4" />
                           Aktif ({analysis?.if_pattern || "16:8"} • {analysis?.if_window_label || "12:00–20:00"}) — Edit Jadwal
                         </button>
                       ) : (
-                        <div className="w-full py-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-extrabold text-sm text-center flex items-center justify-center gap-2">
-                          <Check className="w-4 h-4 text-emerald-600 stroke-[3]" />
+                        <div className="w-full py-3.5 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] text-[#102A43] font-extrabold text-sm text-center flex items-center justify-center gap-2">
+                          <Check className="w-4 h-4 text-[#0284C7] stroke-[3]" />
                           Program Pola Makan Aktif
                         </div>
                       )
@@ -415,7 +412,7 @@ export default function DietListPage() {
                       <button
                         onClick={() => handleActivateDiet(diet)}
                         disabled={loadingId === diet.id}
-                        className="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-emerald-600 text-white font-extrabold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer disabled:opacity-60"
+                        className="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-[#102A43] text-white font-extrabold text-sm transition-all shadow-md hover:shadow-lg cursor-pointer disabled:opacity-60"
                       >
                         {loadingId === diet.id ? "Mengaktifkan..." : "Pilih & Aktifkan Program Ini"}
                       </button>
@@ -432,7 +429,7 @@ export default function DietListPage() {
       {showIfModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-100 overflow-hidden my-8">
-            <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-6 py-5 flex items-center justify-between">
+            <div className="bg-[#102A43] text-white px-6 py-5 flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-black">Pengaturan & Skrining Intermittent Fasting</h3>
                 <p className="text-xs text-emerald-100 mt-1">
@@ -461,8 +458,8 @@ export default function DietListPage() {
                       onClick={() => handleSelectPattern(pat.label)}
                       className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                         ifPattern === pat.label
-                          ? "border-emerald-600 bg-emerald-50 ring-2 ring-emerald-500/20"
-                          : "border-slate-200 hover:border-emerald-300"
+                          ? "border-emerald-600 bg-[#F0F4F8] ring-2 ring-[#0284C7]/30"
+                          : "border-slate-200 hover:border-[#0284C7]"
                       }`}
                     >
                       <div className="text-lg font-black text-slate-900">{pat.label}</div>
@@ -481,7 +478,7 @@ export default function DietListPage() {
                     </div>
                     <div className="text-xs text-slate-600 mt-0.5">
                       Jendela makan aktif:{" "}
-                      <strong className="text-emerald-700">
+                      <strong className="text-[#0369A1]">
                         {fmtHour(ifStartHour)} – {endHourStr}
                       </strong>{" "}
                       ({patCfg.eatHours} jam makan, {patCfg.fastHours} jam puasa)
@@ -502,17 +499,17 @@ export default function DietListPage() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                   <div className="bg-white p-2.5 rounded-xl border border-slate-100">
-                    <div className="font-bold text-emerald-700">{fmtHour(ifStartHour)}</div>
+                    <div className="font-bold text-[#0369A1]">{fmtHour(ifStartHour)}</div>
                     <div className="text-slate-600">Mulai makan</div>
                   </div>
                   <div className="bg-white p-2.5 rounded-xl border border-slate-100">
-                    <div className="font-bold text-emerald-700">
+                    <div className="font-bold text-[#0369A1]">
                       {fmtHour(ifStartHour + (ifPattern === "12:12" ? 5 : ifPattern === "14:10" ? 5 : 4))}
                     </div>
                     <div className="text-slate-600">Makan / camilan</div>
                   </div>
                   <div className="bg-white p-2.5 rounded-xl border border-slate-100">
-                    <div className="font-bold text-emerald-700">{fmtHour(ifStartHour + patCfg.eatHours - 0.5)}</div>
+                    <div className="font-bold text-[#0369A1]">{fmtHour(ifStartHour + patCfg.eatHours - 0.5)}</div>
                     <div className="text-slate-600">Makan terakhir</div>
                   </div>
                   <div className="bg-white p-2.5 rounded-xl border border-slate-100">
@@ -636,7 +633,7 @@ export default function DietListPage() {
                 type="button"
                 onClick={handleConfirmIf}
                 disabled={!canSubmitIf || loadingId === "intermittent_fasting"}
-                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm cursor-pointer disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed"
+                className="px-6 py-2.5 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white font-extrabold text-sm cursor-pointer disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed"
               >
                 {loadingId === "intermittent_fasting"
                   ? "Menyimpan..."

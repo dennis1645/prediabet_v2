@@ -227,11 +227,7 @@ export default function DashboardPage() {
     <div className="relative min-h-screen pb-20 font-sans">
       
       {/* Background Floating Orbs Sesuai dashboard.html */}
-      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute -top-28 -left-24 w-[28rem] h-[28rem] rounded-full bg-emerald-200/40 blur-3xl"></div>
-        <div className="absolute top-24 -right-28 w-[24rem] h-[24rem] rounded-full bg-teal-200/45 blur-3xl"></div>
-        <div className="absolute bottom-0 left-1/3 w-[32rem] h-[18rem] rounded-full bg-cyan-100/40 blur-3xl"></div>
-      </div>
+      
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 w-full relative z-10">
         
@@ -269,7 +265,7 @@ export default function DashboardPage() {
         {/* ========================================================= */}
         {/* 2. HERO GREETING (Sesuai dashboard.html)                  */}
         {/* ========================================================= */}
-        <section className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 p-6 md:p-8 lg:p-10 text-white shadow-2xl shadow-emerald-900/10 mb-8 animate-fade-in">
+        <section className="relative overflow-hidden rounded-[2.25rem] bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 p-6 md:p-8 lg:p-10 text-white shadow-2xl shadow-slate-900/10 mb-8 animate-fade-in">
           <div className="absolute inset-0 opacity-20 pointer-events-none">
             <div className="absolute -top-24 -right-16 w-72 h-72 bg-white rounded-full blur-3xl"></div>
             <div className="absolute bottom-0 left-1/3 w-96 h-32 bg-emerald-200 rounded-full blur-3xl"></div>
@@ -318,17 +314,17 @@ export default function DashboardPage() {
         {/* ========================================================= */}
         {/* 3. HEALTH SCORE MINGGU INI & RINGKASAN PROGRESS           */}
         {/* ========================================================= */}
-        <section className="rounded-[2rem] p-5 md:p-7 mb-8 border border-emerald-100 bg-white/95 backdrop-blur-xl relative overflow-hidden shadow-sm animate-fade-in">
-          <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-100/70 blur-3xl pointer-events-none"></div>
-          <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-teal-100/60 blur-3xl pointer-events-none"></div>
+        <section className="rounded-[2rem] p-5 md:p-7 mb-8 border border-[#DCE3EC] bg-white/95 backdrop-blur-xl relative overflow-hidden shadow-sm animate-fade-in">
+          <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#E0F2FE] blur-3xl pointer-events-none"></div>
+          <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#E0F2FE] blur-3xl pointer-events-none"></div>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-8 items-stretch">
             
             {/* Kiri: Health Score Widget */}
             <div className="flex flex-col justify-between">
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-100 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-wider text-emerald-700 mb-4">
-                  <HeartPulse className="w-4 h-4 text-emerald-600" />
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#F0F4F8] border border-[#DCE3EC] px-3.5 py-1.5 text-[11px] font-black uppercase tracking-wider text-[#0369A1] mb-4">
+                  <HeartPulse className="w-4 h-4 text-[#0284C7]" />
                   <span>Health Score Minggu Ini</span>
                 </div>
 
@@ -341,8 +337,8 @@ export default function DashboardPage() {
                   </div>
 
                   <div className="sm:mb-2">
-                    <span className="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-100 px-4 py-2 rounded-2xl text-sm font-black">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    <span className="inline-flex items-center gap-2 bg-[#F0F4F8] text-[#0369A1] border border-[#DCE3EC] px-4 py-2 rounded-2xl text-sm font-black">
+                      <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />
                       <span>{healthScore.status}</span>
                     </span>
                   </div>
@@ -351,7 +347,7 @@ export default function DashboardPage() {
                 {/* Score Bar */}
                 <div className="mt-5 h-4 rounded-full bg-slate-100 overflow-hidden border border-slate-200/60">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-700"
+                    className="h-full rounded-full bg-[#102A43] transition-all duration-700"
                     style={{ width: `${Math.min(100, healthScore.score)}%` }}
                   ></div>
                 </div>
@@ -375,7 +371,7 @@ export default function DashboardPage() {
                 </Link>
                 <Link
                   to="/chatbot"
-                  className="inline-flex justify-center items-center gap-2 bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-700 font-black px-5 py-3 rounded-2xl transition-all hover:-translate-y-0.5 text-sm"
+                  className="inline-flex justify-center items-center gap-2 bg-white hover:bg-[#F0F4F8] border border-[#BAE6FD] text-[#0369A1] font-black px-5 py-3 rounded-2xl transition-all hover:-translate-y-0.5 text-sm"
                 >
                   <span>Tanya Sahabat Predi</span>
                 </Link>
@@ -388,7 +384,7 @@ export default function DashboardPage() {
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <div>
                     <p className="text-sm font-black text-slate-900 flex items-center gap-2">
-                      <ListCheck className="w-4 h-4 text-emerald-600" />
+                      <ListCheck className="w-4 h-4 text-[#0284C7]" />
                       <span>Ringkasan Progress Mingguan</span>
                     </p>
                     <p className="text-xs font-bold text-slate-400 mt-0.5">Detail log harian ada di halaman Progress.</p>
@@ -409,7 +405,7 @@ export default function DashboardPage() {
                   
                   <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-2xs">
                     <p className="text-[10px] font-black text-slate-400 uppercase tracking-wide">Meal Plan</p>
-                    <p className="text-2xl font-black text-emerald-700 mt-1">
+                    <p className="text-2xl font-black text-[#0369A1] mt-1">
                       {healthScore.metrics.avg_adherence}%
                     </p>
                   </div>
@@ -465,14 +461,14 @@ export default function DashboardPage() {
           
           {/* Card 1: BMI */}
           <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-[1.75rem] p-6 relative overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
-            <div className="absolute -right-8 -top-8 w-28 h-28 bg-emerald-100 rounded-full blur-2xl pointer-events-none"></div>
+            <div className="absolute -right-8 -top-8 w-28 h-28 bg-[#E0F2FE] rounded-full blur-2xl pointer-events-none"></div>
             <div className="relative">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">
-                <Scale className="w-6 h-6 text-emerald-600" />
+              <div className="w-12 h-12 rounded-2xl bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center text-xl mb-4">
+                <Scale className="w-6 h-6 text-[#0284C7]" />
               </div>
               <p className="text-xs font-black text-slate-400 uppercase tracking-wider">BMI Anda</p>
               <div className="text-4xl font-black text-slate-800 mt-1">{currentAnalysis.bmi || 0}</div>
-              <span className="inline-flex mt-3 bg-emerald-50 text-emerald-700 border border-emerald-100 text-xs font-extrabold px-3 py-1 rounded-full">
+              <span className="inline-flex mt-3 bg-[#F0F4F8] text-[#0369A1] border border-[#DCE3EC] text-xs font-extrabold px-3 py-1 rounded-full">
                 {currentAnalysis.status_bmi || currentAnalysis.kategori_bmi || "Normal"}
               </span>
               {(() => {
@@ -514,15 +510,15 @@ export default function DashboardPage() {
 
           {/* Card 3: Target Kalori */}
           <div className="bg-white/90 backdrop-blur-md border border-slate-200/80 rounded-[1.75rem] p-6 relative overflow-hidden shadow-sm hover:-translate-y-1 transition-all">
-            <div className="absolute -right-8 -top-8 w-28 h-28 bg-teal-100 rounded-full blur-2xl pointer-events-none"></div>
+            <div className="absolute -right-8 -top-8 w-28 h-28 bg-[#E0F2FE] rounded-full blur-2xl pointer-events-none"></div>
             <div className="relative">
-              <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl mb-4">
-                <Flame className="w-6 h-6 text-teal-600" />
+              <div className="w-12 h-12 rounded-2xl bg-[#F0F4F8] text-[#0284C7] flex items-center justify-center text-xl mb-4">
+                <Flame className="w-6 h-6 text-[#0284C7]" />
               </div>
               <p className="text-xs font-black text-slate-400 uppercase tracking-wider">Target Kalori</p>
               <div className="text-4xl font-black text-slate-800 mt-1">{currentAnalysis.target_kalori || 1850}</div>
               <div className="flex flex-wrap gap-2 mt-3">
-                <span className="bg-teal-50 text-teal-700 border border-teal-100 text-xs font-extrabold px-3 py-1 rounded-full">
+                <span className="bg-[#F0F4F8] text-[#0369A1] border border-[#DCE3EC] text-xs font-extrabold px-3 py-1 rounded-full">
                   kkal / hari
                 </span>
                 <span className="bg-amber-50 text-amber-700 border border-amber-100 text-xs font-extrabold px-3 py-1 rounded-full">
@@ -556,7 +552,7 @@ export default function DashboardPage() {
           <div className="lg:col-span-2 bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-8 shadow-[0_24px_70px_rgba(15,23,42,0.06)]">
             <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-7">
               <div>
-                <p className="text-xs font-black text-emerald-600 uppercase tracking-widest mb-1">
+                <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
                   Nutrition Control Center
                 </p>
                 <h2 className="text-2xl font-black text-slate-800">Target Makro & Pola Makan</h2>
@@ -574,8 +570,8 @@ export default function DashboardPage() {
               {/* Pola Waktu Makan */}
               <div className="rounded-3xl bg-slate-50/80 border border-slate-200/70 p-5">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white text-teal-600 flex items-center justify-center text-xl shadow-xs shrink-0">
-                    <Clock className="w-6 h-6 text-teal-600" />
+                  <div className="w-12 h-12 rounded-2xl bg-white text-[#0284C7] flex items-center justify-center text-xl shadow-xs shrink-0">
+                    <Clock className="w-6 h-6 text-[#0284C7]" />
                   </div>
                   <div className="flex-1">
                     <p className="text-xs font-black text-slate-400 uppercase tracking-wider mb-1">
@@ -613,8 +609,8 @@ export default function DashboardPage() {
                             onClick={() => handleUpdateFrequency(opt.id)}
                             className={`text-left px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
                               (analysis.meal_frequency || "normal_3j") === opt.id
-                                ? "bg-teal-600 text-white border-teal-600"
-                                : "bg-white text-slate-700 border-slate-200 hover:bg-teal-50"
+                                ? "bg-[#0284C7] text-white border-teal-600"
+                                : "bg-white text-slate-700 border-slate-200 hover:bg-[#F0F4F8]"
                             }`}
                           >
                             {opt.label}
@@ -627,13 +623,13 @@ export default function DashboardPage() {
               </div>
 
               {/* Diet Aktif */}
-              <div className="rounded-3xl bg-emerald-50/80 border border-emerald-100 p-5">
+              <div className="rounded-3xl bg-[#F0F4F8] border border-[#DCE3EC] p-5">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white text-emerald-600 flex items-center justify-center text-xl shadow-xs">
-                    <Utensils className="w-6 h-6 text-emerald-600" />
+                  <div className="w-12 h-12 rounded-2xl bg-white text-[#0284C7] flex items-center justify-center text-xl shadow-xs">
+                    <Utensils className="w-6 h-6 text-[#0284C7]" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-xs font-black text-emerald-600 uppercase tracking-wider mb-1">
+                    <p className="text-xs font-black text-[#0284C7] uppercase tracking-wider mb-1">
                       Diet Aktif
                     </p>
                     <h3 className="font-black text-slate-800 text-lg">{analysis.active_diet_label || "Diet Mediterania"}</h3>
@@ -643,7 +639,7 @@ export default function DashboardPage() {
                     <div className="flex flex-wrap gap-2 mt-4">
                       <Link
                         to="/diet"
-                        className="text-[11px] bg-white border border-emerald-200 text-emerald-700 font-black px-3.5 py-1.5 rounded-xl hover:bg-emerald-50 transition shadow-2xs"
+                        className="text-[11px] bg-white border border-[#BAE6FD] text-[#0369A1] font-black px-3.5 py-1.5 rounded-xl hover:bg-[#F0F4F8] transition shadow-2xs"
                       >
                         Ganti Program Diet
                       </Link>
@@ -703,10 +699,10 @@ export default function DashboardPage() {
                           {actualKarbo}g <span className="text-sm font-bold text-slate-400">/ {targetKarbo}g</span>
                         </h4>
                       </div>
-                      <span className="text-xs font-black text-emerald-600">{karboProgress}%</span>
+                      <span className="text-xs font-black text-[#0284C7]">{karboProgress}%</span>
                     </div>
                     <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-1.5">
-                      <div className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all" style={{ width: `${karboProgress}%` }}></div>
+                      <div className="h-full rounded-full bg-[#102A43] transition-all" style={{ width: `${karboProgress}%` }}></div>
                     </div>
                     <p className="text-[11px] text-slate-400 font-medium">Porsi target: {karboPct}% energi harian</p>
                   </div>
@@ -719,7 +715,7 @@ export default function DashboardPage() {
                           {actualProtein}g <span className="text-sm font-bold text-slate-400">/ {targetProtein}g</span>
                         </h4>
                       </div>
-                      <span className="text-xs font-black text-emerald-600">{proteinProgress}%</span>
+                      <span className="text-xs font-black text-[#0284C7]">{proteinProgress}%</span>
                     </div>
                     <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-1.5">
                       <div className="h-full rounded-full bg-gradient-to-r from-teal-400 to-cyan-500 transition-all" style={{ width: `${proteinProgress}%` }}></div>
@@ -735,7 +731,7 @@ export default function DashboardPage() {
                           {actualLemak}g <span className="text-sm font-bold text-slate-400">/ {targetLemak}g</span>
                         </h4>
                       </div>
-                      <span className="text-xs font-black text-emerald-600">{lemakProgress}%</span>
+                      <span className="text-xs font-black text-[#0284C7]">{lemakProgress}%</span>
                     </div>
                     <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-1.5">
                       <div className="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-500 transition-all" style={{ width: `${lemakProgress}%` }}></div>
@@ -746,7 +742,7 @@ export default function DashboardPage() {
               );
             })()}
             {analysis.active_diet === "rendah_karbo" && (
-              <div className="mt-4 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-900 font-medium">
+              <div className="mt-4 p-3.5 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] text-xs text-emerald-900 font-medium">
                 <strong>Info Makro Diet Rendah Karbohidrat:</strong> Karbohidrat dibatasi ≤130g/hari (&lt;26% energi), protein ditingkatkan ke ~30%, dan lemak sehat mengisi sisa target kalori. Komposisi ini <strong>normal secara klinis</strong> agar kebutuhan energi tetap terpenuhi tanpa lonjakan glukosa darah.
               </div>
             )}
@@ -757,7 +753,7 @@ export default function DashboardPage() {
             <div className="absolute -top-20 -right-20 w-44 h-44 bg-emerald-200/60 rounded-full blur-3xl pointer-events-none"></div>
             
             <div className="relative flex-1 flex flex-col">
-              <div className="rounded-[1.75rem] bg-gradient-to-br from-emerald-500 to-teal-600 p-6 text-white text-center overflow-hidden relative mb-5 shadow-lg shadow-emerald-900/10">
+              <div className="rounded-[1.75rem] bg-[#102A43] p-6 text-white text-center overflow-hidden relative mb-5 shadow-lg shadow-slate-900/10">
                 <div className="relative">
                   <img
                     src="/WajahMaskot2.png"
@@ -817,7 +813,7 @@ export default function DashboardPage() {
               {/* Kiri: Grafik Kalori, Makro & Pengingat Olahraga 150 mnt/minggu */}
               <div className="lg:col-span-7 bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-7 shadow-[0_20px_60px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-5">
                 <div>
-                  <p className="text-xs font-black text-emerald-600 uppercase tracking-widest mb-1">
+                  <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
                     Grafik Nutrisi &amp; Aktivitas
                   </p>
                   <h3 className="text-xl font-black text-slate-800">
@@ -832,13 +828,13 @@ export default function DashboardPage() {
                 <div className="space-y-3 bg-slate-50/90 border border-slate-200/70 rounded-2xl p-4">
                   <div className="flex items-center justify-between text-xs font-bold">
                     <span className="text-slate-700">Kalori Hari Ini</span>
-                    <span className={surplusCal > 0 ? "text-amber-700 font-black" : "text-emerald-700 font-black"}>
+                    <span className={surplusCal > 0 ? "text-amber-700 font-black" : "text-[#0369A1] font-black"}>
                       {actualCal} / {targetCal} kkal ({calPct}%)
                     </span>
                   </div>
                   <div className="h-3 rounded-full bg-slate-200 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${surplusCal > 0 ? "bg-amber-500" : "bg-emerald-600"}`}
+                      className={`h-full rounded-full transition-all ${surplusCal > 0 ? "bg-amber-500" : "bg-[#102A43]"}`}
                       style={{ width: `${calPct}%` }}
                     />
                   </div>
@@ -872,7 +868,7 @@ export default function DashboardPage() {
                           <span className="text-[11px] font-black text-slate-700">
                             Grafik Naik-Turun Kalori (7 Hari Terakhir)
                           </span>
-                          <span className="text-[10px] font-bold text-emerald-700">
+                          <span className="text-[10px] font-bold text-[#0369A1]">
                             Garis putus-putus = Target {targetCal} kkal
                           </span>
                         </div>
@@ -883,20 +879,20 @@ export default function DashboardPage() {
                             y1={targetY}
                             x2={w - padX}
                             y2={targetY}
-                            stroke="#10b981"
+                            stroke="#0284C7"
                             strokeWidth="1.2"
                             strokeDasharray="4 3"
                             opacity="0.7"
                           />
                           {/* Area di bawah kurva */}
                           {areaPts && (
-                            <polygon points={areaPts} fill="#10b981" opacity="0.12" />
+                            <polygon points={areaPts} fill="#0284C7" opacity="0.12" />
                           )}
                           {/* Garis Tren Naik-Turun */}
                           {pts.length > 1 && (
                             <polyline
                               fill="none"
-                              stroke="#059669"
+                              stroke="#102A43"
                               strokeWidth="2.4"
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -906,7 +902,7 @@ export default function DashboardPage() {
                           {/* Titik Data + Label Tanggal & Kalori */}
                           {pts.map((p, i) => (
                             <g key={i}>
-                              <circle cx={p.x} cy={p.y} r="3.8" fill="#ffffff" stroke="#059669" strokeWidth="2" />
+                              <circle cx={p.x} cy={p.y} r="3.8" fill="#ffffff" stroke="#102A43" strokeWidth="2" />
                               <text x={p.x} y={p.y - 7} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#0f172a">
                                 {p.kalori}
                               </text>
@@ -923,8 +919,8 @@ export default function DashboardPage() {
                   {/* Mini Bar Chart 3 Makro */}
                   <div className="grid grid-cols-3 gap-3 pt-2">
                     {[
-                      { label: "Karbo", val: actualK, tgt: targetK, color: "bg-emerald-500" },
-                      { label: "Protein", val: actualP, tgt: targetP, color: "bg-teal-500" },
+                      { label: "Karbo", val: actualK, tgt: targetK, color: "bg-[#0284C7]" },
+                      { label: "Protein", val: actualP, tgt: targetP, color: "bg-[#0284C7]" },
                       { label: "Lemak", val: actualL, tgt: targetL, color: "bg-amber-500" },
                     ].map((m) => {
                       const pct = Math.min(100, Math.round((m.val / m.tgt) * 100));
@@ -946,15 +942,15 @@ export default function DashboardPage() {
 
                 {/* Olahraga Mingguan & Saran Jika Kalori Berlebih */}
                 <div className="space-y-3">
-                  <div className="rounded-2xl bg-emerald-50/70 border border-emerald-200/80 p-4">
+                  <div className="rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] p-4">
                     <div className="flex items-center justify-between text-xs font-black text-emerald-900 mb-1.5">
                       <span>Target Olahraga Mingguan (Bebas Atur Jadwal)</span>
                       <span>{weeklyExMin} / 150 menit</span>
                     </div>
-                    <div className="h-2.5 rounded-full bg-emerald-100 overflow-hidden mb-2">
-                      <div className="h-full rounded-full bg-emerald-600 transition-all" style={{ width: `${weeklyExPct}%` }} />
+                    <div className="h-2.5 rounded-full bg-[#E0F2FE] overflow-hidden mb-2">
+                      <div className="h-full rounded-full bg-[#102A43] transition-all" style={{ width: `${weeklyExPct}%` }} />
                     </div>
-                    <p className="text-[11px] text-emerald-800 leading-relaxed">
+                    <p className="text-[11px] text-[#102A43] leading-relaxed">
                       {weeklyExMin < 150
                         ? `Tersisa ${150 - weeklyExMin} menit lagi untuk mencapai anjuran minimal 150 menit/minggu (misal 30 menit × 5 hari atau sesuai jadwalmu).`
                         : "Target minimal 150 menit/minggu sudah tercapai! Pertahankan ritme yang nyaman untuk tubuh."}
@@ -983,7 +979,7 @@ export default function DashboardPage() {
               {/* Kanan: Isi Piringku (Kemenkes RI) & Referensi Porsi Harian */}
               <div className="lg:col-span-5 bg-white/85 backdrop-blur-xl border border-white rounded-[2rem] p-6 md:p-7 shadow-[0_20px_60px_rgba(15,23,42,0.05)] flex flex-col justify-between gap-4">
                 <div>
-                  <p className="text-xs font-black text-emerald-600 uppercase tracking-widest mb-1">
+                  <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
                     Panduan Kemenkes RI
                   </p>
                   <h3 className="text-xl font-black text-slate-800">
@@ -999,7 +995,7 @@ export default function DashboardPage() {
                   <svg viewBox="0 0 160 160" className="w-36 h-36 shrink-0" role="img" aria-label="Diagram Isi Piringku Kemenkes RI">
                     <circle cx="80" cy="80" r="76" fill="#ffffff" stroke="#cbd5e1" strokeWidth="3" />
                     {/* Kiri Atas: Sayuran (1/3 piring = 120 deg: 150..270) */}
-                    <path d="M80,80 L80,10 A70,70 0 0,0 19.4,115 Z" fill="#10b981" opacity="0.88" />
+                    <path d="M80,80 L80,10 A70,70 0 0,0 19.4,115 Z" fill="#0284C7" opacity="0.88" />
                     {/* Kiri Bawah: Buah (1/6 piring = 60 deg: 90..150) */}
                     <path d="M80,80 L19.4,115 A70,70 0 0,0 80,150 Z" fill="#f59e0b" opacity="0.88" />
                     {/* Kanan Atas: Makanan Pokok (1/3 piring = 120 deg) */}
@@ -1013,7 +1009,7 @@ export default function DashboardPage() {
                   </svg>
                   <div className="space-y-2 text-xs w-full">
                     <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-emerald-500 shrink-0" />
+                      <span className="w-3 h-3 rounded-full bg-[#0284C7] shrink-0" />
                       <span className="font-bold text-slate-700">Sayuran &amp; Lalapan (⅓ piring)</span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -1045,7 +1041,7 @@ export default function DashboardPage() {
                     ].map((ref) => (
                       <div key={ref.name} className="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 flex items-center justify-between">
                         <span className="font-bold text-slate-700">{ref.name}</span>
-                        <span className="font-black text-emerald-700">{ref.kal} kkal</span>
+                        <span className="font-black text-[#0369A1]">{ref.kal} kkal</span>
                       </div>
                     ))}
                   </div>
@@ -1062,7 +1058,7 @@ export default function DashboardPage() {
           <section className="animate-fade-in">
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-7">
               <div>
-                <p className="text-xs font-black text-emerald-600 uppercase tracking-widest mb-1">
+                <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
                   Today's Meal Plan
                 </p>
                 <h2 className="text-3xl font-black text-slate-800 flex items-center gap-3">
@@ -1071,7 +1067,7 @@ export default function DashboardPage() {
                 </h2>
                 <p className="text-slate-500 text-sm mt-2 max-w-3xl leading-relaxed">
                   Rekomendasi disesuaikan dengan target{" "}
-                  <b className="text-emerald-700">{analysis.target_kalori} kkal</b>, risiko klinis, pantangan, dan preferensi diet aktif Anda.
+                  <b className="text-[#0369A1]">{analysis.target_kalori} kkal</b>, risiko klinis, pantangan, dan preferensi diet aktif Anda.
                 </p>
               </div>
 
@@ -1079,7 +1075,7 @@ export default function DashboardPage() {
                 type="button"
                 onClick={handleRegenerateMenu}
                 disabled={shuffling}
-                className="group inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-emerald-600 text-white px-5 py-3 rounded-2xl font-black shadow-xl shadow-slate-900/10 transition-all hover:-translate-y-0.5 cursor-pointer disabled:opacity-75 text-sm"
+                className="group inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-[#102A43] text-white px-5 py-3 rounded-2xl font-black shadow-xl shadow-slate-900/10 transition-all hover:-translate-y-0.5 cursor-pointer disabled:opacity-75 text-sm"
               >
                 <RotateCw className={`w-4 h-4 ${shuffling ? "animate-spin" : "group-hover:rotate-180 transition-transform duration-500"}`} />
                 <span>{shuffling ? "Mengacak Menu..." : "Ganti Menu"}</span>
@@ -1088,8 +1084,8 @@ export default function DashboardPage() {
 
             {/* Toast feedback jika berhasil mengacak */}
             {shuffleToast && (
-              <div className="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-2 animate-fade-in">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <div className="mb-6 p-4 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] text-[#102A43] text-sm font-bold flex items-center gap-2 animate-fade-in">
+                <CheckCircle2 className="w-5 h-5 text-[#0284C7] shrink-0" />
                 <span>{shuffleToast}</span>
               </div>
             )}
@@ -1114,14 +1110,14 @@ export default function DashboardPage() {
                     className={`bg-white/85 backdrop-blur-xl border rounded-[2rem] p-5 md:p-6 shadow-[0_14px_40px_rgba(15,23,42,0.055)] hover:-translate-y-0.5 transition-all ${
                       isConsumed
                         ? matchesPlanned
-                          ? "border-emerald-300 ring-1 ring-emerald-400/30"
+                          ? "border-[#0284C7] ring-1 ring-[#0284C7]/30"
                           : "border-teal-300 ring-1 ring-teal-400/30"
                         : "border-white"
                     }`}
                   >
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
                       <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 flex items-center justify-center text-2xl shadow-xs shrink-0">
+                        <div className="w-14 h-14 rounded-2xl bg-[#102A43] border border-[#DCE3EC] flex items-center justify-center text-2xl shadow-xs shrink-0">
                           {waktuIcons[slot.waktu] || "🍽️"}
                         </div>
                         <div>
@@ -1129,7 +1125,7 @@ export default function DashboardPage() {
                             <h3 className="text-xl md:text-2xl font-black text-slate-800 flex items-center gap-2">
                               <span>{slot.waktu}</span>
                               {slot.jam && (
-                                <span className="text-xs bg-teal-50 text-teal-700 border border-teal-200/80 px-3 py-1 rounded-full font-black">
+                                <span className="text-xs bg-[#F0F4F8] text-[#0369A1] border border-[#BAE6FD] px-3 py-1 rounded-full font-black">
                                   {slot.jam}
                                 </span>
                               )}
@@ -1138,13 +1134,13 @@ export default function DashboardPage() {
                             {/* Badge Status Konsumsi Realtime */}
                             {isConsumed ? (
                               matchesPlanned ? (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-full shadow-2xs animate-fade-in">
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                                <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#102A43] bg-[#E0F2FE] border border-[#0284C7] px-3 py-1 rounded-full shadow-2xs animate-fade-in">
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
                                   Sudah Dikonsumsi (Sesuai Rencana)
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-black text-teal-900 bg-teal-100 border border-teal-300 px-3 py-1 rounded-full shadow-2xs animate-fade-in">
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-teal-600" />
+                                <span className="inline-flex items-center gap-1.5 text-xs font-black text-teal-900 bg-[#E0F2FE] border border-teal-300 px-3 py-1 rounded-full shadow-2xs animate-fade-in">
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
                                   Sudah Dikonsumsi (Menu Diperbarui Sesuai Log)
                                 </span>
                               )
@@ -1164,13 +1160,13 @@ export default function DashboardPage() {
                       <div className="min-w-[210px]">
                         <div className="flex justify-between text-xs font-black text-slate-500 mb-2">
                           <span>{isConsumed ? "Kalori Terkonsumsi" : "Target Slot"}</span>
-                          <span className="text-emerald-700 font-black">
+                          <span className="text-[#0369A1] font-black">
                             {isConsumed ? loggedForThisSlot.reduce((s, x) => s + (x.kalori || 0), 0) : totalSlotKal} kkal
                           </span>
                         </div>
                         <div className="h-2.5 rounded-full bg-slate-200/70 overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-500"
+                            className="h-full rounded-full bg-[#102A43] transition-all duration-500"
                             style={{ width: `${slotPct}%` }}
                           ></div>
                         </div>
@@ -1179,21 +1175,21 @@ export default function DashboardPage() {
 
                     {/* Jika pengguna mengonsumsi menu lain, tampilkan banner menu aktual yang dicatat */}
                     {isConsumed && !matchesPlanned && (
-                      <div className="mb-5 p-4 rounded-2xl bg-teal-50/90 border border-teal-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
+                      <div className="mb-5 p-4 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
+                          <div className="w-9 h-9 rounded-xl bg-[#0284C7] text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
                             ✓
                           </div>
                           <div>
                             <div className="text-xs font-black text-teal-950">
                               Menu Aktual yang Anda Konsumsi & Tercatat di Progres Hari Ini:
                             </div>
-                            <div className="text-sm font-black text-teal-800 mt-0.5">
+                            <div className="text-sm font-black text-[#102A43] mt-0.5">
                               {loggedForThisSlot.map((l) => `${l.nama} (${l.kalori} kkal)`).join(" • ")}
                             </div>
                           </div>
                         </div>
-                        <span className="text-[10px] font-black uppercase tracking-wider text-teal-800 bg-teal-200/80 px-2.5 py-1 rounded-full border border-teal-300 shrink-0">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-teal-200/80 px-2.5 py-1 rounded-full border border-teal-300 shrink-0">
                           Sinkron dengan Progress
                         </span>
                       </div>
@@ -1218,7 +1214,7 @@ export default function DashboardPage() {
                           <div
                             key={itemIdx}
                             className={`rounded-[1.65rem] bg-white border overflow-hidden shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all flex flex-col relative ${
-                              itemConsumed ? "border-emerald-300 ring-2 ring-emerald-400/20" : "border-slate-200/80"
+                              itemConsumed ? "border-[#0284C7] ring-2 ring-[#0284C7]/30" : "border-slate-200/80"
                             }`}
                           >
                             {/* Image Box */}
@@ -1242,7 +1238,7 @@ export default function DashboardPage() {
                               </span>
 
                               {itemConsumed ? (
-                                <span className="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1">
+                                <span className="absolute top-3 right-3 bg-[#102A43] text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1">
                                   <Check className="w-3 h-3" />
                                   <span>Sudah Dimakan</span>
                                 </span>
@@ -1268,9 +1264,9 @@ export default function DashboardPage() {
                                   <p className="text-[9px] font-black text-sky-500 uppercase">Karbo</p>
                                   <p className="text-xs font-black text-sky-700">{item.karbo || 15}g</p>
                                 </div>
-                                <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-1.5 text-center">
-                                  <p className="text-[9px] font-black text-emerald-500 uppercase">Protein</p>
-                                  <p className="text-xs font-black text-emerald-700">{item.protein || 8}g</p>
+                                <div className="rounded-xl bg-[#F0F4F8] border border-[#DCE3EC] p-1.5 text-center">
+                                  <p className="text-[9px] font-black text-[#0284C7] uppercase">Protein</p>
+                                  <p className="text-xs font-black text-[#0369A1]">{item.protein || 8}g</p>
                                 </div>
                                 <div className="rounded-xl bg-pink-50 border border-pink-100 p-1.5 text-center">
                                   <p className="text-[9px] font-black text-pink-500 uppercase">Lemak</p>
@@ -1283,7 +1279,7 @@ export default function DashboardPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleMarkMealConsumed(slot, item)}
-                                  className="w-full mt-3 inline-flex items-center justify-center gap-1.5 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 rounded-xl py-2 px-3 text-xs font-bold transition shadow-2xs cursor-pointer active:scale-95"
+                                  className="w-full mt-3 inline-flex items-center justify-center gap-1.5 bg-[#F0F4F8] hover:bg-[#102A43] text-[#0369A1] hover:text-white border border-[#BAE6FD] hover:border-emerald-600 rounded-xl py-2 px-3 text-xs font-bold transition shadow-2xs cursor-pointer active:scale-95"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                   <span>Tandai Sudah Makan</span>

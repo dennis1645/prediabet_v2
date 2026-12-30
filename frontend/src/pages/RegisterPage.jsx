@@ -160,9 +160,9 @@ export default function RegisterPage() {
             </Link>
 
             {/* Tab Aktif: Sign Up */}
-            <div className="bg-white text-emerald-700 px-6 py-3.5 rounded-l-2xl font-black text-sm shadow-xl shadow-black/10 w-full flex items-center justify-between transition-all transform translate-x-4 border-l-4 border-emerald-500">
+            <div className="bg-white text-[#0369A1] px-6 py-3.5 rounded-l-2xl font-black text-sm shadow-xl shadow-black/10 w-full flex items-center justify-between transition-all transform translate-x-4 border-l-4 border-emerald-500">
               <span className="tracking-wide">Sign Up</span>
-              <div className="w-6 h-6 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700">
+              <div className="w-6 h-6 rounded-full bg-[#E0F2FE] flex items-center justify-center text-[#0369A1]">
                 <ChevronRight className="w-4 h-4" />
               </div>
             </div>
@@ -227,7 +227,7 @@ export default function RegisterPage() {
               >
                 Sign In
               </Link>
-              <div className="py-2.5 bg-white text-emerald-700 rounded-xl shadow-xs font-extrabold">
+              <div className="py-2.5 bg-white text-[#0369A1] rounded-xl shadow-xs font-extrabold">
                 Sign Up
               </div>
             </div>
@@ -235,8 +235,8 @@ export default function RegisterPage() {
 
           {/* Form Header */}
           <div className="text-left mb-5">
-            <div className="hidden md:inline-flex items-center gap-2 mb-3 px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-extrabold border border-emerald-200/70">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+            <div className="hidden md:inline-flex items-center gap-2 mb-3 px-3 py-1 bg-[#F0F4F8] text-[#0369A1] rounded-full text-xs font-extrabold border border-[#BAE6FD]">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
               <span>Registrasi Pengguna Baru</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight">
@@ -272,7 +272,7 @@ export default function RegisterPage() {
                     value={username}
                     onChange={(e) => setUsername(sanitizeNameInput(e.target.value))}
                     placeholder="Masukkan nama Anda (min. 3 huruf, tanpa angka)"
-                    className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
+                    className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] transition-all shadow-2xs"
                   />
                 </div>
               </div>
@@ -289,7 +289,7 @@ export default function RegisterPage() {
                   value={usia}
                   onChange={(e) => setUsia(e.target.value)}
                   placeholder="Misal: 24"
-                  className="w-full px-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
+                  className="w-full px-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] transition-all shadow-2xs"
                 />
               </div>
             </div>
@@ -307,7 +307,7 @@ export default function RegisterPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nama@email.com"
-                  className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
+                  className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] transition-all shadow-2xs"
                 />
               </div>
             </div>
@@ -326,7 +326,7 @@ export default function RegisterPage() {
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(sanitizePhoneInput(e.target.value))}
                   placeholder="08xxxxxxxxxx (untuk pengingat WA harian)"
-                  className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
+                  className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] transition-all shadow-2xs"
                 />
               </div>
             </div>
@@ -344,7 +344,7 @@ export default function RegisterPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimal 8 karakter..."
-                  className="w-full pl-11 pr-11 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all shadow-2xs"
+                  className="w-full pl-11 pr-11 py-3 sm:py-3.5 bg-slate-50/90 border border-slate-200 rounded-2xl text-slate-800 text-sm font-medium placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] transition-all shadow-2xs"
                 />
                 <button
                   type="button"
@@ -368,10 +368,10 @@ export default function RegisterPage() {
                   type="checkbox"
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
-                  className="w-4 h-4 rounded-md border-slate-300 text-emerald-600 focus:ring-emerald-500 accent-emerald-600 cursor-pointer"
+                  className="w-4 h-4 rounded-md border-slate-300 text-[#0284C7] focus:ring-[#0284C7]/20 accent-emerald-600 cursor-pointer"
                 />
                 <span className="text-xs font-medium text-slate-600">
-                  Saya setuju dengan <a href="#" onClick={(e) => e.preventDefault()} className="text-emerald-600 font-bold hover:underline">Ketentuan & Privasi</a>
+                  Saya setuju dengan <a href="#" onClick={(e) => e.preventDefault()} className="text-[#0284C7] font-bold hover:underline">Ketentuan & Privasi</a>
                 </span>
               </label>
 
@@ -379,7 +379,7 @@ export default function RegisterPage() {
               <button
                 type="button"
                 onClick={handleQuickDemo}
-                className="text-xs font-bold text-teal-600 bg-teal-50 hover:bg-teal-100/80 px-2.5 py-1 rounded-lg border border-teal-200/70 transition-colors"
+                className="text-xs font-bold text-[#0284C7] bg-[#F0F4F8] hover:bg-[#E0F2FE] px-2.5 py-1 rounded-lg border border-[#BAE6FD] transition-colors"
                 title="Isi otomatis untuk pengujian cepat"
               >
                 Isi Data Contoh
@@ -390,7 +390,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold py-3.5 sm:py-4 px-6 rounded-2xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/35 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:opacity-70 text-sm flex items-center justify-center gap-2 group"
+              className="w-full mt-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-teal-600 hover:bg-[#0B1F33] text-white font-extrabold py-3.5 sm:py-4 px-6 rounded-2xl shadow-lg shadow-slate-900/10 hover:shadow-slate-900/10 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer disabled:opacity-70 text-sm flex items-center justify-center gap-2 group"
             >
               {loading ? (
                 <>
@@ -413,7 +413,7 @@ export default function RegisterPage() {
               Sudah punya akun?{" "}
               <Link
                 to="/login"
-                className="text-emerald-600 font-extrabold hover:text-emerald-700 hover:underline"
+                className="text-[#0284C7] font-extrabold hover:text-[#0369A1] hover:underline"
               >
                 Masuk di sini
               </Link>

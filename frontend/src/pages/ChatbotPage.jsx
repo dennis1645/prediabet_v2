@@ -570,16 +570,16 @@ export default function ChatbotPage() {
               className="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer shadow-2xs shrink-0"
               title="Buka Riwayat Percakapan"
             >
-              <Menu className="w-5 h-5 text-emerald-700" />
+              <Menu className="w-5 h-5 text-[#0369A1]" />
             </button>
 
-            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 border border-emerald-100 flex items-center justify-center shadow-md shadow-emerald-500/10 overflow-hidden shrink-0">
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#F0F4F8] border border-[#DCE3EC] flex items-center justify-center shadow-md shadow-slate-900/10 overflow-hidden shrink-0">
               <img src="/WajahMaskot2.png" alt="Predi" className="w-full h-full object-contain p-0.5" />
             </div>
             <div className="min-w-0">
               <h2 className="text-base sm:text-2xl font-extrabold text-slate-800 tracking-tight flex items-center gap-1.5 sm:gap-2 truncate">
                 Konsultasi Predi AI
-                <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-1.5 sm:px-2 py-0.5 rounded-full border border-emerald-200 shrink-0">
+                <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#0369A1] bg-[#E0F2FE] px-1.5 sm:px-2 py-0.5 rounded-full border border-[#BAE6FD] shrink-0">
                   Online
                 </span>
               </h2>
@@ -596,13 +596,13 @@ export default function ChatbotPage() {
               className="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs sm:text-sm font-bold px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-xl transition shadow-2xs cursor-pointer"
               title="Buka status rekam medis intake klinis"
             >
-              <Activity className="w-4 h-4 text-emerald-600" />
+              <Activity className="w-4 h-4 text-[#0284C7]" />
               <span className="hidden sm:inline">Rekam Medis &amp; Profil</span>
               <span className="sm:hidden">Profil</span>
             </button>
             <button
               onClick={handleNewChat}
-              className="inline-flex items-center gap-1.5 sm:gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl transition shadow-md shadow-emerald-600/20 cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#102A43] hover:bg-[#0B1F33] text-white text-xs sm:text-sm font-bold px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl transition shadow-md shadow-slate-900/10 cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Chat Baru</span>
@@ -634,7 +634,7 @@ export default function ChatbotPage() {
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <button
                 onClick={handleNewChat}
-                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-sm font-bold py-2.5 px-4 rounded-xl shadow-sm transition cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 bg-[#102A43] hover:bg-[#0B1F33] text-white text-sm font-bold py-2.5 px-4 rounded-xl shadow-sm transition cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>+ Buat Chat Baru</span>
@@ -684,7 +684,7 @@ export default function ChatbotPage() {
                         group relative flex items-center justify-between p-3 rounded-xl text-xs transition cursor-pointer
                         ${
                           isActive
-                            ? "bg-emerald-50/90 text-emerald-950 font-bold border border-emerald-200/90 shadow-2xs"
+                            ? "bg-[#F0F4F8] text-emerald-950 font-bold border border-[#BAE6FD] shadow-2xs"
                             : "hover:bg-slate-100/80 text-slate-700 font-medium border border-transparent"
                         }
                       `}
@@ -692,7 +692,7 @@ export default function ChatbotPage() {
                       <div className="flex items-center gap-2.5 overflow-hidden pr-2">
                         <MessageSquare
                           className={`w-4 h-4 flex-shrink-0 ${
-                            isActive ? "text-emerald-600" : "text-slate-400 group-hover:text-slate-600"
+                            isActive ? "text-[#0284C7]" : "text-slate-400 group-hover:text-slate-600"
                           }`}
                         />
                         <span className="truncate">{sess.title || "Konsultasi"}</span>
@@ -722,7 +722,7 @@ export default function ChatbotPage() {
             {/* Top Bar of Active Conversation */}
             <div className="px-5 py-3.5 border-b border-slate-100/90 flex items-center justify-between bg-white/60">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0"></span>
+                <span className="w-2 h-2 rounded-full bg-[#0284C7] animate-pulse flex-shrink-0"></span>
                 <h3 className="text-xs sm:text-sm font-bold text-slate-800 truncate">
                   {activeSessionTitle}
                 </h3>
@@ -748,7 +748,7 @@ export default function ChatbotPage() {
                       <img
                         src="/WajahMaskot.png"
                         alt="Predi"
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-emerald-50 border border-emerald-100 object-contain drop-shadow-xs flex-shrink-0 mt-0.5"
+                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#F0F4F8] border border-[#DCE3EC] object-contain drop-shadow-xs flex-shrink-0 mt-0.5"
                       />
                     ) : (
                       <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5 shadow-xs">
@@ -772,15 +772,15 @@ export default function ChatbotPage() {
                             dangerouslySetInnerHTML={{ __html: marked.parse(msg.content || "") }}
                           />
                           {msg.isTypingStream && (
-                            <span className="inline-block w-2 h-4 ml-1 bg-emerald-600 animate-pulse align-middle rounded-xs"></span>
+                            <span className="inline-block w-2 h-4 ml-1 bg-[#102A43] animate-pulse align-middle rounded-xs"></span>
                           )}
 
                           {/* Visual Nutrition Card with HD Image & Macro Pills */}
                           {msg.food_card && !msg.isTypingStream && (
-                            <div className="mt-3.5 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/40 border border-emerald-200/90 rounded-2xl p-3.5 sm:p-4 shadow-2xs">
+                            <div className="mt-3.5 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/40 border border-[#BAE6FD] rounded-2xl p-3.5 sm:p-4 shadow-2xs">
                               <div className="flex flex-col sm:flex-row gap-3.5 items-center sm:items-start">
                                 {/* Food Image with Fallback */}
-                                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-white border border-emerald-200 flex-shrink-0 shadow-xs relative group">
+                                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-white border border-[#BAE6FD] flex-shrink-0 shadow-xs relative group">
                                   <img
                                     src={msg.food_card.gambar || "/food-images/sayur-bening.jpg"}
                                     alt={msg.food_card.nama_makanan}
@@ -813,7 +813,7 @@ export default function ChatbotPage() {
                                       <span
                                         className={`text-[10px] font-black px-2.5 py-1 rounded-full border whitespace-nowrap shadow-2xs ${
                                           msg.food_card.gi_category.toLowerCase().includes("rendah") || msg.food_card.gi_category.toLowerCase().includes("aman")
-                                            ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+                                            ? "bg-[#E0F2FE] text-[#102A43] border-[#BAE6FD]"
                                             : msg.food_card.gi_category.toLowerCase().includes("sedang")
                                             ? "bg-amber-100 text-amber-800 border-amber-200"
                                             : "bg-rose-100 text-rose-800 border-rose-200"
@@ -834,12 +834,12 @@ export default function ChatbotPage() {
                                       <span className="text-[9px] text-slate-400 block -mt-0.5 font-medium">kkal</span>
                                     </div>
 
-                                    <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-2 text-center shadow-2xs">
-                                      <span className="block text-[10px] font-bold text-emerald-700 uppercase tracking-wide">Protein</span>
+                                    <div className="bg-[#F0F4F8] border border-[#BAE6FD] rounded-xl p-2 text-center shadow-2xs">
+                                      <span className="block text-[10px] font-bold text-[#0369A1] uppercase tracking-wide">Protein</span>
                                       <span className="text-xs sm:text-sm font-black text-emerald-900">
                                         {msg.food_card.protein ?? "-"}g
                                       </span>
-                                      <span className="text-[9px] text-emerald-600 block -mt-0.5 font-medium">otot</span>
+                                      <span className="text-[9px] text-[#0284C7] block -mt-0.5 font-medium">otot</span>
                                     </div>
 
                                     <div className="bg-amber-50/60 border border-amber-200/80 rounded-xl p-2 text-center shadow-2xs">
@@ -860,14 +860,14 @@ export default function ChatbotPage() {
                                   </div>
 
                                   {/* Action Button: Catat ke Menu Saya Hari Ini */}
-                                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-emerald-100">
-                                    <span className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+                                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#DCE3EC]">
+                                    <span className="text-[11px] text-[#0369A1] font-semibold flex items-center gap-1">
                                       <ShieldCheck className="w-3.5 h-3.5" />
                                       Teruji ramah pola 3J & bebas alergen
                                     </span>
                                     <button
                                       onClick={() => handleOpenMealModal(msg.food_card)}
-                                      className="inline-flex items-center gap-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl transition shadow-xs cursor-pointer active:scale-95"
+                                      className="inline-flex items-center gap-1.5 bg-[#102A43] hover:bg-[#0B1F33] text-white font-bold text-xs px-3.5 py-1.5 rounded-xl transition shadow-xs cursor-pointer active:scale-95"
                                     >
                                       <Plus className="w-3.5 h-3.5" />
                                       <span>+ Catat ke Menu Saya</span>
@@ -892,7 +892,7 @@ export default function ChatbotPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleConfirmFood(msg.confirmation.target_food)}
-                                  className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition shadow-xs cursor-pointer active:scale-95"
+                                  className="inline-flex items-center gap-1.5 bg-[#102A43] hover:bg-[#0B1F33] text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition shadow-xs cursor-pointer active:scale-95"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                   <span>Ya, Benar ({msg.confirmation.target_food})</span>
@@ -911,9 +911,9 @@ export default function ChatbotPage() {
 
                           {/* Exercise Logged Badge (Scientific MET Calculation) */}
                           {msg.exercise_logged && !msg.isTypingStream && (
-                            <div className="mt-3.5 p-3 bg-gradient-to-r from-teal-50 to-emerald-50 border border-teal-200 rounded-2xl shadow-2xs flex items-center justify-between gap-3">
+                            <div className="mt-3.5 p-3 bg-[#0284C7] border border-[#BAE6FD] rounded-2xl shadow-2xs flex items-center justify-between gap-3">
                               <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
+                                <div className="w-9 h-9 rounded-xl bg-[#0284C7] text-white flex items-center justify-center font-bold text-base shadow-xs flex-shrink-0">
                                   🏃‍♂️
                                 </div>
                                 <div>
@@ -923,17 +923,17 @@ export default function ChatbotPage() {
                                       MET {msg.exercise_logged.met}
                                     </span>
                                   </div>
-                                  <div className="text-[11px] text-teal-700 font-medium mt-0.5">
+                                  <div className="text-[11px] text-[#0369A1] font-medium mt-0.5">
                                     {msg.exercise_logged.activity_name} ({msg.exercise_logged.duration_minutes} menit) • Terbakar ~{msg.exercise_logged.activity_calories} kkal
                                   </div>
                                   {msg.exercise_logged.glucose_clinical_note && (
-                                    <div className="text-[10px] text-teal-600/90 italic mt-0.5">
+                                    <div className="text-[10px] text-[#0284C7]/90 italic mt-0.5">
                                       💡 {msg.exercise_logged.glucose_clinical_note}
                                     </div>
                                   )}
                                 </div>
                               </div>
-                              <span className="text-[10px] font-black text-emerald-800 bg-white border border-emerald-200 px-2 py-1 rounded-lg uppercase shadow-2xs flex-shrink-0">
+                              <span className="text-[10px] font-black text-[#102A43] bg-white border border-[#BAE6FD] px-2 py-1 rounded-lg uppercase shadow-2xs flex-shrink-0">
                                 Tersimpan di Progres
                               </span>
                             </div>
@@ -955,7 +955,7 @@ export default function ChatbotPage() {
                                     key={oIdx}
                                     type="button"
                                     onClick={() => sendMessage(`Untuk ${msg.sugar_verification.item_name}, takaran gulanya: ${opt.label}`)}
-                                    className="inline-flex items-center gap-1.5 bg-white hover:bg-emerald-50 hover:text-emerald-800 hover:border-emerald-300 text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition shadow-2xs cursor-pointer active:scale-95"
+                                    className="inline-flex items-center gap-1.5 bg-white hover:bg-[#F0F4F8] hover:text-[#102A43] hover:border-[#0284C7] text-slate-700 border border-slate-200 text-xs font-semibold px-3 py-1.5 rounded-xl transition shadow-2xs cursor-pointer active:scale-95"
                                   >
                                     <span>{opt.label}</span>
                                   </button>
@@ -966,22 +966,22 @@ export default function ChatbotPage() {
 
                           {/* Contextual Recipe Logged Badge */}
                           {msg.meal_logged && !msg.isTypingStream && (
-                            <div className="mt-3.5 p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-300 rounded-2xl shadow-2xs flex items-center justify-between gap-3 animate-fade-in">
+                            <div className="mt-3.5 p-3.5 bg-[#102A43] border border-[#0284C7] rounded-2xl shadow-2xs flex items-center justify-between gap-3 animate-fade-in">
                               <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
+                                <div className="w-9 h-9 rounded-xl bg-[#102A43] text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
                                   🍽️
                                 </div>
                                 <div>
                                   <div className="text-xs font-black text-emerald-950 flex items-center gap-1.5">
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                                    <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />
                                     <span>Resep Berhasil Terjadwal & Tercatat di Progres!</span>
                                   </div>
-                                  <div className="text-xs text-emerald-800 font-semibold mt-0.5">
+                                  <div className="text-xs text-[#102A43] font-semibold mt-0.5">
                                     {msg.meal_logged.nama_makanan || "Menu Sehat 3J"} ({msg.meal_logged.kalori || 250} kkal) • Langsung tersinkron ke Dashboard
                                   </div>
                                 </div>
                               </div>
-                              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-200/70 px-2.5 py-1 rounded-full border border-emerald-300 shrink-0">
+                              <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-emerald-200/70 px-2.5 py-1 rounded-full border border-[#0284C7] shrink-0">
                                 Tersimpan
                               </span>
                             </div>
@@ -989,22 +989,22 @@ export default function ChatbotPage() {
 
                           {/* Story Food Log Detected */}
                           {msg.story_log?.items?.length > 0 && !msg.isTypingStream && (
-                            <div className="mt-3.5 p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-300 rounded-2xl shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
+                            <div className="mt-3.5 p-3.5 bg-[#102A43] border border-[#0284C7] rounded-2xl shadow-2xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
                               <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
+                                <div className="w-9 h-9 rounded-xl bg-[#102A43] text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
                                   🍱
                                 </div>
                                 <div>
                                   <div className="text-xs font-black text-emerald-950 flex items-center gap-1.5">
-                                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                                    <CheckCircle2 className="w-4 h-4 text-[#0284C7]" />
                                     <span>Makanan Konsumsi Otomatis Dicatat ke Progres:</span>
                                   </div>
-                                  <div className="text-xs text-emerald-800 font-semibold mt-0.5">
+                                  <div className="text-xs text-[#102A43] font-semibold mt-0.5">
                                     {msg.story_log.items.map((it) => `${it.nama} (${it.kalori} kkal)`).join(" • ")} • Total ~{msg.story_log.total_kalori_known} kkal
                                   </div>
                                 </div>
                               </div>
-                              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 bg-emerald-200/70 px-2.5 py-1 rounded-full border border-emerald-300 shrink-0">
+                              <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-emerald-200/70 px-2.5 py-1 rounded-full border border-[#0284C7] shrink-0">
                                 Tersimpan
                               </span>
                             </div>
@@ -1039,10 +1039,10 @@ export default function ChatbotPage() {
                   <img
                     src="/WajahMaskot.png"
                     alt="Predi"
-                    className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-100 object-contain opacity-80 flex-shrink-0"
+                    className="w-8 h-8 rounded-full bg-[#F0F4F8] border border-[#DCE3EC] object-contain opacity-80 flex-shrink-0"
                   />
                   <div className="bg-white border border-slate-100 text-slate-400 px-4 py-2.5 rounded-2xl rounded-tl-none shadow-xs text-xs italic flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></div>
+                    <div className="w-2 h-2 rounded-full bg-[#0284C7] animate-ping"></div>
                     Menganalisis keamanan klinis & panduan PERKENI...
                   </div>
                 </div>
@@ -1066,7 +1066,7 @@ export default function ChatbotPage() {
                     type="button"
                     disabled={isTyping}
                     onClick={() => sendMessage(suggestion)}
-                    className="flex-shrink-0 bg-white hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 text-slate-600 border border-slate-200 rounded-full px-3.5 py-1.5 font-medium text-[11px] transition-all shadow-2xs cursor-pointer active:scale-95 disabled:opacity-50"
+                    className="flex-shrink-0 bg-white hover:bg-[#F0F4F8] hover:text-[#0369A1] hover:border-[#0284C7] text-slate-600 border border-slate-200 rounded-full px-3.5 py-1.5 font-medium text-[11px] transition-all shadow-2xs cursor-pointer active:scale-95 disabled:opacity-50"
                   >
                     {suggestion}
                   </button>
@@ -1086,12 +1086,12 @@ export default function ChatbotPage() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Tanyakan makanan atau nutrisi ramah prediabetes..."
-                  className="w-full pl-4 sm:pl-5 pr-12 sm:pr-14 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 transition"
+                  className="w-full pl-4 sm:pl-5 pr-12 sm:pr-14 py-3 sm:py-3.5 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0284C7]/20 focus:border-[#0284C7] text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 transition"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isTyping}
-                  className="absolute right-2 sm:right-2.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white flex items-center justify-center shadow-md shadow-emerald-500/30 transition disabled:opacity-40 cursor-pointer"
+                  className="absolute right-2 sm:right-2.5 w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[#102A43] hover:bg-[#0B1F33] text-white flex items-center justify-center shadow-md shadow-slate-900/10 transition disabled:opacity-40 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
@@ -1108,7 +1108,7 @@ export default function ChatbotPage() {
             {/* Header */}
             <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-[#E0F2FE] text-[#0369A1] flex items-center justify-center">
                   <Utensils className="w-5 h-5" />
                 </div>
                 <div>
@@ -1132,12 +1132,12 @@ export default function ChatbotPage() {
             {/* Body */}
             <div className="p-5 space-y-4">
               {/* Selected Food Overview */}
-              <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+              <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-[#F0F4F8] border border-[#DCE3EC]">
                 <img
                   src={selectedFoodForLog.gambar || "/food-images/sayur-bening.jpg"}
                   alt={selectedFoodForLog.nama_makanan}
                   referrerPolicy="no-referrer"
-                  className="w-14 h-14 rounded-xl object-cover border border-emerald-200"
+                  className="w-14 h-14 rounded-xl object-cover border border-[#BAE6FD]"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = "/food-images/sayur-bening.jpg";
@@ -1147,11 +1147,11 @@ export default function ChatbotPage() {
                   <div className="text-sm font-black text-slate-800 truncate">
                     {selectedFoodForLog.nama_makanan}
                   </div>
-                  <div className="text-xs text-emerald-700 font-semibold mt-0.5">
+                  <div className="text-xs text-[#0369A1] font-semibold mt-0.5">
                     Kategori: {selectedFoodForLog.kategori || "Bahan Pangan"}
                   </div>
                   {selectedFoodForLog.gi_category && (
-                    <span className="inline-block mt-1 text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">
+                    <span className="inline-block mt-1 text-[10px] font-bold text-[#102A43] bg-[#E0F2FE] px-2 py-0.5 rounded-md">
                       {selectedFoodForLog.gi_category}
                     </span>
                   )}
@@ -1171,7 +1171,7 @@ export default function ChatbotPage() {
                       onClick={() => setSelectedMealTime(time)}
                       className={`py-2 px-3 rounded-xl text-xs font-bold transition border cursor-pointer ${
                         selectedMealTime === time
-                          ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
+                          ? "bg-[#102A43] text-white border-emerald-600 shadow-xs"
                           : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                       }`}
                     >
@@ -1191,7 +1191,7 @@ export default function ChatbotPage() {
                         <label className="text-xs font-bold text-slate-700">
                           {cfg.unitLabel}
                         </label>
-                        <span className="text-xs font-mono font-bold text-emerald-700">
+                        <span className="text-xs font-mono font-bold text-[#0369A1]">
                           {portionGrams} {cfg.unitName}
                         </span>
                       </div>
@@ -1203,7 +1203,7 @@ export default function ChatbotPage() {
                             onClick={() => setPortionGrams(preset.value)}
                             className={`py-1.5 px-2 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
                               portionGrams === preset.value
-                                ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                                ? "bg-[#E0F2FE] text-[#102A43] border-[#0284C7]"
                                 : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                             }`}
                           >
@@ -1218,7 +1218,7 @@ export default function ChatbotPage() {
                         step={cfg.step}
                         value={portionGrams}
                         onChange={(e) => setPortionGrams(Math.max(1, Number(e.target.value) || 0))}
-                        className="mt-2 w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 bg-slate-50"
+                        className="mt-2 w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:border-[#0284C7] bg-slate-50"
                         placeholder={`Atau ketik porsi kustom dalam ${cfg.unitName}...`}
                       />
                     </div>
@@ -1227,7 +1227,7 @@ export default function ChatbotPage() {
                     <div className="bg-slate-50 rounded-2xl p-3 border border-slate-100">
                       <div className="text-[11px] font-bold text-slate-500 uppercase tracking-wide mb-2 flex items-center justify-between">
                         <span>Estimasi Gizi ({portionGrams}{cfg.unitShort}):</span>
-                        <span className="text-[10px] text-emerald-600 font-bold lowercase">sesuai takaran</span>
+                        <span className="text-[10px] text-[#0284C7] font-bold lowercase">sesuai takaran</span>
                       </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="bg-white p-2 rounded-xl border border-slate-100 shadow-2xs">
@@ -1237,12 +1237,12 @@ export default function ChatbotPage() {
                     </span>
                     <span className="text-[9px] text-slate-400 block">kkal</span>
                   </div>
-                  <div className="bg-emerald-50/50 p-2 rounded-xl border border-emerald-100 shadow-2xs">
-                    <span className="block text-[10px] text-emerald-600 font-bold uppercase">Protein</span>
-                    <span className="text-xs font-black text-emerald-800">
+                  <div className="bg-[#F0F4F8] p-2 rounded-xl border border-[#DCE3EC] shadow-2xs">
+                    <span className="block text-[10px] text-[#0284C7] font-bold uppercase">Protein</span>
+                    <span className="text-xs font-black text-[#102A43]">
                       {Math.round(((selectedFoodForLog.protein || 0) * portionGrams) / 10) / 10}g
                     </span>
-                    <span className="text-[9px] text-emerald-500 block">otot</span>
+                    <span className="text-[9px] text-[#0284C7] block">otot</span>
                   </div>
                   <div className="bg-amber-50/50 p-2 rounded-xl border border-amber-100 shadow-2xs">
                     <span className="block text-[10px] text-amber-600 font-bold uppercase">Karbo</span>
@@ -1278,7 +1278,7 @@ export default function ChatbotPage() {
                 type="button"
                 onClick={handleConfirmLogFood}
                 disabled={isLoggingFood}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 transition shadow-sm cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#102A43] hover:bg-[#0B1F33] transition shadow-sm cursor-pointer disabled:opacity-50"
               >
                 {isLoggingFood ? (
                   <span>Menyimpan ke Progres...</span>

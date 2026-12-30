@@ -282,7 +282,7 @@ export default function ProgressTrackerPage() {
         showCancelButton: true,
         confirmButtonText: "Simpan ke Jurnal",
         cancelButtonText: "Batal",
-        confirmButtonColor: "#059669",
+        confirmButtonColor: "#102A43",
         customClass: { popup: "rounded-[1.75rem]" },
         inputValidator: (v) => {
           const n = parseInt(v, 10);
@@ -356,7 +356,7 @@ export default function ProgressTrackerPage() {
               type="date"
               value={selectedDate}
               onChange={(e) => e.target.value && navigateToDate(e.target.value)}
-              className="text-xs font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 cursor-pointer"
+              className="text-xs font-extrabold text-[#102A43] bg-[#F0F4F8] border border-[#BAE6FD] rounded-xl px-3 py-1.5 cursor-pointer"
             />
             <button
               type="button"
@@ -496,9 +496,9 @@ export default function ProgressTrackerPage() {
 
                 {/* Stiker Ringkasan Kalori Hari Ini */}
                 <div className="grid grid-cols-3 gap-2.5 mb-5">
-                  <div className="bg-white/95 rounded-xl p-2.5 border border-emerald-200 shadow-2xs">
+                  <div className="bg-white/95 rounded-xl p-2.5 border border-[#BAE6FD] shadow-2xs">
                     <span className="text-[9px] font-black uppercase text-stone-400 block">Masuk</span>
-                    <span className="text-sm font-black text-emerald-700">{totalCaloriesIn} kkal</span>
+                    <span className="text-sm font-black text-[#0369A1]">{totalCaloriesIn} kkal</span>
                   </div>
                   <div className="bg-white/95 rounded-xl p-2.5 border border-orange-200 shadow-2xs">
                     <span className="text-[9px] font-black uppercase text-stone-400 block">Olahraga</span>
@@ -506,7 +506,7 @@ export default function ProgressTrackerPage() {
                   </div>
                   <div className="bg-white/95 rounded-xl p-2.5 border border-stone-200 shadow-2xs">
                     <span className="text-[9px] font-black uppercase text-stone-400 block">Sisa ({targetKalori})</span>
-                    <span className={`text-sm font-black ${remainingCalories >= 0 ? "text-teal-700" : "text-rose-600"}`}>
+                    <span className={`text-sm font-black ${remainingCalories >= 0 ? "text-[#0369A1]" : "text-rose-600"}`}>
                       {remainingCalories} kkal
                     </span>
                   </div>
@@ -515,7 +515,7 @@ export default function ProgressTrackerPage() {
                 {/* Daftar Catatan Makanan */}
                 <div className="mb-5">
                   <div className="flex items-center gap-2 mb-2.5">
-                    <Utensils className="w-4 h-4 text-emerald-700" />
+                    <Utensils className="w-4 h-4 text-[#0369A1]" />
                     <h3 className="text-xs font-black uppercase tracking-wider text-stone-700">
                       Catatan Makanan Tercatat
                     </h3>
@@ -536,10 +536,10 @@ export default function ProgressTrackerPage() {
                           className="flex items-center justify-between p-3 rounded-xl bg-white/95 border border-stone-200 shadow-2xs"
                         >
                           <div className="flex items-start gap-2.5">
-                            <div className="mt-1.5 w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+                            <div className="mt-1.5 w-2 h-2 rounded-full bg-[#102A43] shrink-0" />
                             <div>
                               <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-                                <span className="text-[10px] font-black text-emerald-800 uppercase bg-emerald-100 px-2 py-0.5 rounded">
+                                <span className="text-[10px] font-black text-[#102A43] uppercase bg-[#E0F2FE] px-2 py-0.5 rounded">
                                   {item.waktu}
                                 </span>
                                 {item.jam && (
@@ -552,7 +552,7 @@ export default function ProgressTrackerPage() {
                               <p className="font-bold text-stone-800 text-sm">{item.nama}</p>
                             </div>
                           </div>
-                          <span className="font-black text-emerald-700 text-sm shrink-0">{item.kalori} kkal</span>
+                          <span className="font-black text-[#0369A1] text-sm shrink-0">{item.kalori} kkal</span>
                         </div>
                       ))}
                     </div>
@@ -589,7 +589,7 @@ export default function ProgressTrackerPage() {
 
               <div className="sm:pl-6 mt-6 pt-3 border-t border-stone-300/70 flex justify-between items-center text-[11px] font-bold text-stone-400">
                 <span>Hal. 1 — Catatan Harian</span>
-                <span className="text-emerald-800 font-black">Total: {totalCaloriesIn} kkal</span>
+                <span className="text-[#102A43] font-black">Total: {totalCaloriesIn} kkal</span>
               </div>
             </div>
 
@@ -655,7 +655,7 @@ export default function ProgressTrackerPage() {
                   <>
                     {/* Form Catat Makanan + Auto-Kalori dari knowledge_base_new */}
                     <form onSubmit={handleAddFood} className="bg-white/95 rounded-2xl border border-stone-300/80 p-4 space-y-3 shadow-xs relative">
-                      <p className="text-xs font-black text-emerald-800 uppercase tracking-wider flex items-center gap-1.5">
+                      <p className="text-xs font-black text-[#102A43] uppercase tracking-wider flex items-center gap-1.5">
                         <Utensils className="w-3.5 h-3.5" />
                         <span>Catat Asupan Makanan</span>
                       </p>
@@ -728,16 +728,16 @@ export default function ProgressTrackerPage() {
 
                         {/* Dropdown Autocomplete Makanan dari knowledge_base_new */}
                         {showSuggestions && foodSuggestions.length > 0 && (
-                          <div className="absolute left-0 right-0 mt-1.5 bg-white border border-emerald-200 rounded-xl shadow-lg z-30 max-h-44 overflow-y-auto divide-y divide-stone-100">
+                          <div className="absolute left-0 right-0 mt-1.5 bg-white border border-[#BAE6FD] rounded-xl shadow-lg z-30 max-h-44 overflow-y-auto divide-y divide-stone-100">
                             {foodSuggestions.map((f, idx) => (
                               <button
                                 key={f.id || idx}
                                 type="button"
                                 onClick={() => handleSelectSuggestion(f)}
-                                className="w-full text-left px-3 py-2 hover:bg-emerald-50 flex items-center justify-between text-xs cursor-pointer"
+                                className="w-full text-left px-3 py-2 hover:bg-[#F0F4F8] flex items-center justify-between text-xs cursor-pointer"
                               >
                                 <span className="font-bold text-stone-800 truncate pr-2">{f.nama}</span>
-                                <span className="font-mono font-black text-emerald-700 shrink-0">
+                                <span className="font-mono font-black text-[#0369A1] shrink-0">
                                   {Math.round(f.kalori ?? f.energi ?? 0)} kkal
                                 </span>
                               </button>
@@ -795,7 +795,7 @@ export default function ProgressTrackerPage() {
                 {/* Arsip Pembatas Halaman 7 Hari Terakhir */}
                 <div className="bg-white/90 rounded-2xl border border-stone-300/80 p-4 shadow-2xs">
                   <div className="flex items-center gap-2 mb-2.5">
-                    <Calendar className="w-4 h-4 text-emerald-700" />
+                    <Calendar className="w-4 h-4 text-[#0369A1]" />
                     <h3 className="text-xs font-black uppercase tracking-wider text-stone-800">
                       Arsip Halaman 7 Hari Terakhir
                     </h3>
@@ -811,12 +811,12 @@ export default function ProgressTrackerPage() {
                           onClick={() => navigateToDate(wl.tanggal)}
                           className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border text-xs transition cursor-pointer ${
                             selectedDate === wl.tanggal
-                              ? "bg-emerald-50 border-emerald-400 text-emerald-900 font-bold"
+                              ? "bg-[#F0F4F8] border-emerald-400 text-emerald-900 font-bold"
                               : "bg-stone-50 border-stone-200 text-stone-700 hover:bg-amber-50"
                           }`}
                         >
                           <span className="flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
                             <span>{wl.tanggal}</span>
                           </span>
                           <span className="font-mono text-[11px]">
