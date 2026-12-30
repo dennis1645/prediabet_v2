@@ -132,8 +132,19 @@ class HybridGraphVectorFusion:
                     "is_followup_recipe_confirmed": True,
                 }
 
-        # 3. Penelusuran Bahan Makanan Spesifik dari Query / History (misal: "Berapa protein dada ayam", "berapa gram?")
-        if not specific_food:
+        # Deteksi permintaan alternatif / lanjutan singkat ("ada lagi?", "selain itu", "yang lain")
+        ql = (user_query or "").lower()
+        ql_clean = re.sub(r"[^\w\s]", " ", ql).strip()
+        is_alt_followup = (
+            len(ql_clean.split()) <= 5
+            and any(p in ql_clean for p in [
+                "ada lagi", "apa lagi", "selain itu", "opsi lain", "pilihan lain",
+                "menu lain", "yang lain", "rekomendasi lain", "kasih lagi", "ganti lain", "ganti yang lain"
+            ])
+        )
+
+        # 3. Penelusuran Bahan Makanan Spesifik dari Query / History (lewati jika hanya meminta alternatif baru agar "selain itu" tidak salah cocok)
+        if not specific_food and not is_alt_followup:
             specific_food = self.graph.find_specific_food(user_query, chat_history or [])
         if specific_food:
             rag_logger.info("Specific Food Matched: %s (Kalori: %s, Protein: %s)", specific_food.get("nama") or specific_food.get("nama_makanan"), specific_food.get("kalori"), specific_food.get("protein"))
@@ -141,18 +152,18 @@ class HybridGraphVectorFusion:
             rag_logger.debug("No specific single food matched for query.")
 
         # Deteksi apakah pengguna memang meminta resep / menu masakan (bukan sekadar tanya gizi per 100g)
-        ql = (user_query or "").lower()
         is_snack_request = any(k in ql for k in ["selingan", "cemilan", "camilan", "ngemil", "snack", "kudapan"])
         recipe_keywords = [
             "resep", "menu", "masak", "makanan apa", "saran makanan", "rekomendasi makanan",
             "saranin", "sarankan", "sarapan apa", "makan siang apa", "makan malam apa",
             "ide makan", "olah", "olahan", "selain itu", "yang lain", "ada menu lain", "opsi lain", "pilihan lain",
+            "ada lagi", "apa lagi", "menu lain", "rekomendasi lain", "kasih lagi", "ganti lain", "ganti yang lain",
             "pengen makan", "ingin makan", "berkuah", "hangat", "sop", "sup", "soto", "dikukus", "kukus", "rebus", "direbus",
             "basis", "bahan dasar", "enaknya dimasak apa", "punya bahan", "masak apa", "dimasak apa", "bikin apa",
             "kalau basis", "kalau bahan", "makan siang", "makan malam", "sarapan",
             "selingan", "cemilan", "camilan", "ngemil", "snack", "kudapan"
         ]
-        user_wants_recipe = any(k in ql for k in recipe_keywords)
+        user_wants_recipe = any(k in ql for k in recipe_keywords) or is_alt_followup
         user_asks_nutrient_only = any(k in ql for k in ["berapa", "gizi"]) and not any(k in ql for k in [
             "resep", "cara buat", "cara masak", "bikin", "langkah", "basis", "bahan dasar", "olahan", "masak apa", "dimasak apa", "menu", "saran"
         ])
@@ -270,9 +281,22 @@ class HybridGraphVectorFusion:
                         query_exclusions.append(term)
                 effective_allergens = list(dict.fromkeys(list(allergens or []) + query_exclusions))
 
+                # Jika user hanya bilang "ada lagi?" / "selain itu", warisi kriteria kuliner dari pesan user sebelumnya
+                effective_recipe_query = user_query
+                if is_alt_followup and chat_history:
+                    for h_msg in reversed(chat_history):
+                        if h_msg.get("role") == "user":
+                            h_txt = (h_msg.get("content") or "").strip()
+                            h_clean = re.sub(r"[^\w\s]", " ", h_txt.lower()).strip()
+                            if h_txt and len(h_clean.split()) >= 2 and not any(
+                                p in h_clean for p in ["ada lagi", "apa lagi", "selain itu", "opsi lain", "pilihan lain", "menu lain", "yang lain"]
+                            ):
+                                effective_recipe_query = h_txt
+                                break
+
                 patient_id_seed = f"{getattr(user_context, 'userId', '')}_{patient_name}"
                 chosen = self.vector.query_recipes(
-                    query=user_query,
+                    query=effective_recipe_query,
                     exclude_titles=already_suggested,
                     user_allergens=effective_allergens,
                     context_theme=context_theme,
