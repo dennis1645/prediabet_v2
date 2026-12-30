@@ -559,7 +559,7 @@ export default function LandingPage() {
         <div className="bg-white border border-[#DCE3EC] rounded-2xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
           <div className="w-full lg:w-5/12 flex justify-center">
             <img
-              src="/Hp.jpg"
+              src="/hp-mockup-v2.jpg"
               alt="Aplikasi PrediaBeat Mobile Mockup"
               className="w-64 sm:w-72 md:w-80 rounded-2xl object-contain"
             />
