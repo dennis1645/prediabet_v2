@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Footer from "./Footer";
@@ -11,13 +11,14 @@ import {
   TrendingUp,
   MessageSquareHeart,
   UserCheck,
+  ClipboardCheck,
   LogOut,
-  ChevronDown,
   Shield,
   Menu,
   X,
   Calendar,
   Clock,
+  ArrowRight,
 } from "lucide-react";
 
 const PAGE_TITLES = {
@@ -26,8 +27,8 @@ const PAGE_TITLES = {
   "/diet": { title: "Program Diet", subtitle: "Pilihan pola makan klinis terstruktur" },
   "/progress": { title: "Jurnal Harian", subtitle: "Catatan asupan makan dan aktivitas fisik harian" },
   "/chatbot": { title: "Sahabat Predi AI", subtitle: "Konsultasi nutrisi & keamanan pangan personal" },
-  "/profile": { title: "Profil & Rekam Medis", subtitle: "Data fisik, alergi, dan riwayat komorbiditas" },
-  "/questionnaire": { title: "Skrining Klinis", subtitle: "Pembaruan parameter kesehatan pengguna" },
+  "/profile": { title: "Profil & Pengaturan", subtitle: "Identitas akun, data fisik, alergi, dan preferensi" },
+  "/questionnaire": { title: "Skrining & Lab", subtitle: "Kuesioner klinis, GDP, HbA1c, dan parameter medis" },
   "/admin": { title: "Dashboard Admin", subtitle: "Manajemen pengguna dan pemantauan sistem" },
 };
 
@@ -36,26 +37,19 @@ export default function AppShell({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const [now, setNow] = useState(() => new Date());
-  const dropdownRef = useRef(null);
 
   const currentPath = location.pathname;
+  const isChatbotPage = currentPath.startsWith("/chatbot");
 
-  // Live Hari, Tanggal & Jam WIB
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.avatar_url]);
+
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const dateLabel = new Intl.DateTimeFormat("id-ID", {
@@ -86,7 +80,6 @@ export default function AppShell({ children }) {
     };
 
   const handleLogout = async () => {
-    setDropdownOpen(false);
     setSidebarOpen(false);
     const result = await Swal.fire({
       title: "Keluar dari PrediaBeat?",
@@ -111,43 +104,41 @@ export default function AppShell({ children }) {
   };
 
   const navItems = !profile
-    ? [{ to: "/chatbot", label: "Sahabat Predi AI", icon: MessageSquareHeart, match: (p) => p.startsWith("/chatbot") }]
+    ? [
+        { to: "/chatbot", label: "Sahabat Predi AI", icon: MessageSquareHeart, match: (p) => p.startsWith("/chatbot") },
+        { to: "/questionnaire", label: "Skrining & Lab", icon: ClipboardCheck, match: (p) => p.startsWith("/questionnaire") },
+      ]
     : [
         { to: "/dashboard", label: "Dashboard", icon: Home, match: (p) => p === "/dashboard" },
         { to: "/menu", label: "Daftar Makanan", icon: Utensils, match: (p) => p.startsWith("/menu") },
         { to: "/diet", label: "Program Diet", icon: Sprout, match: (p) => p.startsWith("/diet") },
         { to: "/progress", label: "Jurnal Harian", icon: TrendingUp, match: (p) => p.startsWith("/progress") },
         { to: "/chatbot", label: "Sahabat Predi AI", icon: MessageSquareHeart, match: (p) => p.startsWith("/chatbot") },
-        { to: "/profile", label: "Profil & Medis", icon: UserCheck, match: (p) => p.startsWith("/profile") },
+        { to: "/questionnaire", label: "Skrining & Lab", icon: ClipboardCheck, match: (p) => p.startsWith("/questionnaire") },
+        { to: "/profile", label: "Profil & Pengaturan", icon: UserCheck, match: (p) => p.startsWith("/profile") },
       ];
 
   const renderAvatar = (sizeCls = "w-9 h-9") => (
     <div
       className={`${sizeCls} rounded-lg bg-[#0284C7] flex items-center justify-center text-white font-extrabold uppercase overflow-hidden shrink-0`}
     >
-      {user?.avatar_url ? (
+      {user?.avatar_url && !avatarFailed ? (
         <img
           src={user.avatar_url}
           alt={displayName}
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-            if (e.currentTarget.nextElementSibling) {
-              e.currentTarget.nextElementSibling.style.display = "inline";
-            }
-          }}
+          onError={() => setAvatarFailed(true)}
           className="w-full h-full object-cover"
         />
-      ) : null}
-      <span style={{ display: user?.avatar_url ? "none" : "inline" }}>
-        {displayName[0] || "U"}
-      </span>
+      ) : (
+        <span>{displayName[0] || "U"}</span>
+      )}
     </div>
   );
 
   const SidebarBody = () => (
     <div className="flex flex-col h-full bg-[#0B192C] text-slate-200 select-none">
       {/* Brand Header */}
-      <div className="px-5 h-20 flex items-center justify-between border-b border-white/10 shrink-0">
+      <div className="px-5 h-16 md:h-20 flex items-center justify-between border-b border-white/10 shrink-0">
         <Link
           to={user ? (profile ? "/dashboard" : "/chatbot") : "/"}
           onClick={() => setSidebarOpen(false)}
@@ -175,8 +166,8 @@ export default function AppShell({ children }) {
         </button>
       </div>
 
-      {/* Jam & Tanggal Ringkas di Atas Menu Sidebar */}
-      <div className="px-4 pt-4 pb-2">
+      {/* Hari, Tanggal & Jam WIB di Atas Sidebar */}
+      <div className="px-4 pt-4 pb-2 shrink-0">
         <div className="rounded-xl bg-[#102A43] border border-white/10 px-3.5 py-2.5">
           <div className="flex items-center gap-2 text-[11px] font-semibold text-[#7DD3FC]">
             <Calendar className="w-3.5 h-3.5 shrink-0" />
@@ -230,7 +221,7 @@ export default function AppShell({ children }) {
         )}
       </div>
 
-      {/* Profil Pengguna di Bawah Sidebar */}
+      {/* Satu-satunya Profil Pengguna + Keluar di Bawah Sidebar */}
       {user && (
         <div className="p-3 border-t border-white/10 space-y-2 shrink-0">
           <Link
@@ -278,10 +269,10 @@ export default function AppShell({ children }) {
         </div>
       )}
 
-      {/* Right Column: Top Utility Bar + Page Content + Footer */}
+      {/* Right Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Top Utility Bar */}
-        <header className="sticky top-0 z-30 h-16 md:h-20 bg-white/95 backdrop-blur-md border-b border-[#DCE3EC] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        {/* Top Utility Bar (Bersih tanpa duplikasi Profil) */}
+        <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#DCE3EC] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -301,64 +292,24 @@ export default function AppShell({ children }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0" ref={dropdownRef}>
-            {/* Hari, Tanggal & Jam WIB di Topbar (Desktop) */}
-            <div className="hidden xl:flex items-center gap-2.5 bg-[#F6F8FB] border border-[#DCE3EC] rounded-lg px-3.5 py-2 text-xs">
-              <Calendar className="w-3.5 h-3.5 text-[#0284C7]" />
-              <span className="font-semibold text-slate-600">{dateLabel}</span>
-              <span className="text-slate-300">•</span>
-              <span className="font-extrabold text-[#102A43] tabular-nums">{timeLabel} WIB</span>
-            </div>
-
-            {user && (
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-2.5 rounded-xl bg-white border border-[#DCE3EC] p-1.5 pr-3 hover:border-[#0284C7] transition-colors cursor-pointer"
-                >
-                  {renderAvatar("w-8 h-8")}
-                  <div className="hidden sm:flex flex-col items-start text-left">
-                    <span className="text-xs font-extrabold text-[#102A43] leading-none max-w-[120px] truncate">
-                      {displayName}
-                    </span>
-                    <span className="text-[10px] font-semibold text-slate-400 mt-0.5">
-                      {user.role === "admin" ? "Administrator" : "Pasien Aktif"}
-                    </span>
-                  </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-                </button>
-
-                {dropdownOpen && (
-                  <div className="absolute right-0 top-13 w-60 rounded-xl bg-white border border-[#DCE3EC] shadow-lg p-2 z-50">
-                    <Link
-                      to="/profile"
-                      onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-bold text-[#102A43] hover:bg-[#F0F4F8]"
-                    >
-                      <UserCheck className="w-4 h-4 text-[#0284C7]" />
-                      <span>Profil &amp; Alergi</span>
-                    </Link>
-                    <Link
-                      to="/chatbot"
-                      onClick={() => setDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-bold text-[#102A43] hover:bg-[#F0F4F8]"
-                    >
-                      <MessageSquareHeart className="w-4 h-4 text-[#0284C7]" />
-                      <span>Sahabat Predi AI</span>
-                    </Link>
-                    <div className="my-1 border-t border-slate-100" />
-                    <button
-                      type="button"
-                      onClick={handleLogout}
-                      className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-bold text-[#D94E41] hover:bg-rose-50 cursor-pointer"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Keluar</span>
-                    </button>
-                  </div>
-                )}
-              </div>
+          <div className="flex items-center gap-2.5 shrink-0">
+            {!isChatbotPage ? (
+              <Link
+                to="/chatbot"
+                className="inline-flex items-center gap-1.5 bg-[#102A43] hover:bg-[#0B1F33] text-white text-xs font-bold px-3.5 py-2 rounded-lg transition-colors"
+              >
+                <MessageSquareHeart className="w-3.5 h-3.5 text-[#38BDF8]" />
+                <span>Tanya Sahabat Predi</span>
+                <ArrowRight className="w-3.5 h-3.5 hidden sm:inline" />
+              </Link>
+            ) : (
+              <Link
+                to="/dashboard"
+                className="inline-flex items-center gap-1.5 bg-[#F6F8FB] hover:bg-[#E0F2FE] text-[#102A43] border border-[#DCE3EC] text-xs font-bold px-3.5 py-2 rounded-lg transition-colors"
+              >
+                <Home className="w-3.5 h-3.5 text-[#0284C7]" />
+                <span>Ke Dashboard</span>
+              </Link>
             )}
           </div>
         </header>
@@ -366,8 +317,8 @@ export default function AppShell({ children }) {
         {/* Main Content */}
         <main className="flex-1 flex flex-col min-w-0">{children}</main>
 
-        {/* Footer */}
-        <Footer />
+        {/* Footer (disembunyikan di /chatbot agar workspace chat full-height & compact) */}
+        {!isChatbotPage && <Footer />}
       </div>
     </div>
   );

@@ -75,6 +75,7 @@ export default function ChatbotPage() {
   const [isLoggingFood, setIsLoggingFood] = useState(false);
 
   const chatBottomRef = useRef(null);
+  const messagesContainerRef = useRef(null);
   const inputRef = useRef(null);
 
   // Muat daftar sesi pengguna saat halaman pertama dibuka (hanya saat sudah ada profil)
@@ -240,9 +241,12 @@ export default function ChatbotPage() {
     }
   };
 
-  // Auto-scroll on new message
+  // Auto-scroll hanya di dalam container pesan (tidak menggulir seluruh halaman browser)
   useEffect(() => {
-    chatBottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    const el = messagesContainerRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    }
   }, [messages, isTyping]);
 
   if (!profile || isOnboardingMode) {
@@ -553,16 +557,10 @@ export default function ChatbotPage() {
     sessions.find((s) => s.id === activeSessionId)?.title || "Percakapan Baru";
 
   return (
-    <div className="relative min-h-[calc(100dvh-72px)] flex flex-col justify-between py-2.5 sm:py-6 overflow-x-hidden">
-      {/* Background Ambience */}
-      <div className="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#BAE6FD]/40 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
-        <div className="absolute top-1/2 right-[-100px] w-80 h-80 bg-[#BAE6FD]/40 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 w-full flex-grow flex flex-col relative z-10 min-w-0">
-        {/* Top Header Bar */}
-        <div className="mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="h-[calc(100dvh-4rem)] flex flex-col py-3 sm:py-4 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full flex-1 flex flex-col min-h-0 min-w-0">
+        {/* Compact Top Header Bar */}
+        <div className="mb-2.5 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             {/* Mobile Sidebar Toggle Button */}
             <button
@@ -610,23 +608,23 @@ export default function ChatbotPage() {
           </div>
         </div>
 
-        {/* 2-Column Chat Layout (ChatGPT / Gemini Model) */}
-        <div className="flex-grow flex gap-3 sm:gap-5 h-[calc(100dvh-165px)] min-h-[440px] sm:h-[620px] relative min-w-0">
+        {/* 2-Column Compact Chat Layout (Header & Input selalu terkunci di viewport) */}
+        <div className="flex-1 flex gap-3 sm:gap-4 min-h-0 relative min-w-0">
           {/* Overlay Backdrop for Mobile Sidebar */}
           {sidebarOpen && (
             <div
-              className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-30 lg:hidden"
+              className="fixed inset-0 bg-slate-900/40 z-30 lg:hidden"
               onClick={() => setSidebarOpen(false)}
             />
           )}
 
-          {/* LEFT SIDEBAR: Riwayat Konsultasi (ChatGPT-like) */}
+          {/* LEFT SIDEBAR: Riwayat Konsultasi */}
           <aside
             className={`
-              fixed lg:static top-0 left-0 h-full lg:h-auto z-40 lg:z-auto
-              w-72 sm:w-80 flex-shrink-0 flex flex-col
-              bg-white/95 lg:bg-white/80 backdrop-blur-xl border border-slate-200/80 rounded-none lg:rounded-[2rem]
-              p-4 shadow-xl lg:shadow-[0_10px_35px_rgb(0,0,0,0.03)] transition-transform duration-300 ease-in-out
+              fixed lg:static top-0 left-0 h-full lg:h-full z-40 lg:z-auto
+              w-72 flex-shrink-0 flex flex-col
+              bg-white border border-[#DCE3EC] rounded-none lg:rounded-xl
+              p-3.5 shadow-xl lg:shadow-xs transition-transform duration-300 ease-in-out
               ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
             `}
           >
@@ -718,19 +716,22 @@ export default function ChatbotPage() {
           </aside>
 
           {/* RIGHT PANEL: Ruang Chat Utama */}
-          <main className="flex-1 min-w-0 flex flex-col bg-white/85 backdrop-blur-xl border border-white rounded-2xl sm:rounded-[2rem] shadow-[0_10px_40px_rgb(0,0,0,0.04)] overflow-hidden">
+          <main className="flex-1 min-w-0 min-h-0 flex flex-col bg-white border border-[#DCE3EC] rounded-xl shadow-xs overflow-hidden">
             {/* Top Bar of Active Conversation */}
-            <div className="px-5 py-3.5 border-b border-slate-100/90 flex items-center justify-between bg-white/60">
+            <div className="px-4 py-3 border-b border-[#DCE3EC] flex items-center justify-between bg-white shrink-0">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="w-2 h-2 rounded-full bg-[#0284C7] animate-pulse flex-shrink-0"></span>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-800 truncate">
+                <h3 className="text-xs sm:text-sm font-bold text-[#102A43] truncate">
                   {activeSessionTitle}
                 </h3>
               </div>
             </div>
 
-            {/* Chat Messages Area */}
-            <div className="flex-grow p-4 sm:p-6 pb-8 overflow-y-auto flex flex-col gap-6 bg-slate-50/20">
+            {/* Chat Messages Area (Internal Scroll Only) */}
+            <div
+              ref={messagesContainerRef}
+              className="flex-1 p-4 sm:p-5 overflow-y-auto flex flex-col gap-5 bg-[#F6F8FB]/60 min-h-0"
+            >
               {loadingHistory ? (
                 <div className="flex items-center justify-center h-full text-xs text-slate-400 font-medium">
                   Memuat riwayat percakapan...

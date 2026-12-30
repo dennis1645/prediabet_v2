@@ -150,6 +150,11 @@ export default function ProfileJournalPage() {
   const { user, setUser, profile, analysis, setAnalysis, setProfile, updateAccount, updateProfileAndAnalysis } = useAuth();
   const avatarInputRef = useRef(null);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.avatar_url]);
 
   const [activePage, setActivePage] = useState(0);
   const [slideDir, setSlideDir] = useState("next");
@@ -657,32 +662,57 @@ export default function ProfileJournalPage() {
   const currentChapter = JOURNAL_CHAPTERS[activePage];
   const ChapterIcon = currentChapter.icon;
 
+  const isSettingsGroup = [2, 3, 5].includes(activePage);
+  const PROFILE_CHAPTERS = JOURNAL_CHAPTERS.filter((c) => [0, 1, 4].includes(c.id));
+  const SETTINGS_CHAPTERS = JOURNAL_CHAPTERS.filter((c) => [2, 3, 5].includes(c.id));
+  const visibleChapters = isSettingsGroup ? SETTINGS_CHAPTERS : PROFILE_CHAPTERS;
+
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 bg-[#F4F1EA]">
+    <div className="min-h-screen py-6 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB]">
       <div className="max-w-5xl mx-auto">
-        {/* Header Jurnal */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        {/* Header Profil & Pengaturan */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/10 text-emerald-900 text-xs font-extrabold uppercase tracking-wider mb-2">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Jurnal Profil Pribadi</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              Buku Catatan Kesehatan &amp; Akun
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#102A43] tracking-tight">
+              {isSettingsGroup ? "Pengaturan Akun & Preferensi" : "Profil Kesehatan & Medis"}
             </h1>
-            <p className="text-sm text-slate-600 mt-1">
-              Geser halaman atau pilih pembatas buku di bawah untuk memperbarui identitas, sandi, jadwal makan, serta alergi &amp; komorbiditas Anda.
+            <p className="text-sm text-slate-500 mt-1">
+              {isSettingsGroup
+                ? "Kelola keamanan kata sandi, frekuensi makan 3J, dan pengingat WhatsApp."
+                : "Kelola identitas akun, data fisik BMR/TDEE, serta alergi dan komorbiditas."}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-600 bg-white/80 px-3.5 py-2 rounded-2xl border border-stone-200 shadow-2xs self-start sm:self-auto">
-            <span>Halaman {activePage + 1} / {JOURNAL_CHAPTERS.length}</span>
+          {/* Segmented Switcher: Profil vs Pengaturan */}
+          <div className="inline-flex p-1 bg-white border border-[#DCE3EC] rounded-xl shadow-2xs self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => goToPage(0)}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                !isSettingsGroup
+                  ? "bg-[#102A43] text-white"
+                  : "text-slate-600 hover:text-[#102A43]"
+              }`}
+            >
+              Profil &amp; Medis
+            </button>
+            <button
+              type="button"
+              onClick={() => goToPage(2)}
+              className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                isSettingsGroup
+                  ? "bg-[#102A43] text-white"
+                  : "text-slate-600 hover:text-[#102A43]"
+              }`}
+            >
+              Pengaturan
+            </button>
           </div>
         </div>
 
-        {/* Bookmark Tabs */}
-        <div className="flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Bab Jurnal Profil">
-          {JOURNAL_CHAPTERS.map((ch) => {
+        {/* Sub-Tabs untuk Grup Aktif */}
+        <div className="flex flex-wrap gap-2 mb-5" role="tablist" aria-label="Sub Menu Profil">
+          {visibleChapters.map((ch) => {
             const isActive = ch.id === activePage;
             const Icon = ch.icon;
             return (
@@ -692,66 +722,64 @@ export default function ProfileJournalPage() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => goToPage(ch.id)}
-                className={`flex items-center gap-2 px-3.5 py-2.5 rounded-t-2xl rounded-b-lg text-xs sm:text-sm font-extrabold transition-all cursor-pointer border ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer border ${
                   isActive
-                    ? "bg-[#FCFBF7] text-emerald-900 border-stone-300 shadow-sm -translate-y-0.5 border-b-emerald-600 border-b-2"
-                    : "bg-[#EAE5D9]/80 text-slate-600 border-stone-300/60 hover:bg-[#FCFBF7]/70"
+                    ? "bg-[#E0F2FE] text-[#102A43] border-[#0284C7]"
+                    : "bg-white text-slate-600 border-[#DCE3EC] hover:border-[#0284C7]/50"
                 }`}
               >
-                <span className="text-[10px] font-black opacity-60">{ch.num}</span>
-                <Icon className="w-4 h-4 text-[#0369A1]" />
+                <Icon className="w-4 h-4 text-[#0284C7]" />
                 <span>{ch.tab}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Open Two-Page Journal Spread */}
+        {/* Clean Two-Column Clinical Card */}
         <div
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative rounded-[2rem] bg-[#FCFBF7] border border-stone-300/90 shadow-[0_24px_60px_-20px_rgba(30,41,59,0.22),0_4px_12px_rgba(30,41,59,0.06)] overflow-hidden"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(to bottom, transparent, transparent 31px, rgba(16, 185, 129, 0.06) 32px)",
-          }}
+          className="relative rounded-2xl bg-white border border-[#DCE3EC] shadow-xs overflow-hidden"
         >
           <div
             key={activePage}
-            className="grid grid-cols-1 md:grid-cols-[0.86fr_1.14fr] min-h-[490px]"
+            className="grid grid-cols-1 md:grid-cols-[0.86fr_1.14fr] min-h-[460px]"
             style={{
               animation: `${slideDir === "next" ? "journalSlideNext" : "journalSlidePrev"} 240ms cubic-bezier(0.22, 1, 0.36, 1)`,
             }}
           >
-            {/* LEFT PAGE */}
-            <div className="p-6 sm:p-8 lg:p-10 bg-gradient-to-br from-[#F7F4EB] to-[#EFEAE0] border-b md:border-b-0 md:border-r border-stone-300/80 relative flex flex-col justify-between">
-              <div className="hidden md:block absolute top-0 right-0 bottom-0 w-6 bg-gradient-to-l from-stone-400/15 to-transparent pointer-events-none" />
-
+            {/* LEFT PANEL */}
+            <div className="p-6 sm:p-8 bg-[#F6F8FB] border-b md:border-b-0 md:border-r border-[#DCE3EC] flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="text-xs font-black tracking-widest uppercase text-[#102A43] bg-[#E0F2FE] px-3 py-1 rounded-full border border-[#BAE6FD]">
-                    Bab {currentChapter.num}
+                <div className="flex items-center justify-between mb-5">
+                  <span className="text-xs font-bold tracking-wider uppercase text-[#0369A1] bg-[#E0F2FE] px-3 py-1 rounded-md border border-[#BAE6FD]">
+                    {isSettingsGroup ? "Pengaturan" : "Profil"}
                   </span>
-                  <span className="text-[11px] font-bold text-stone-500">PrediaBeat Journal</span>
+                  <span className="text-[11px] font-semibold text-slate-400">PrediaBeat</span>
                 </div>
 
-                <div className="w-14 h-14 rounded-2xl bg-[#102A43] text-white flex items-center justify-center shadow-md mb-5">
-                  <ChapterIcon className="w-7 h-7" />
+                <div className="w-12 h-12 rounded-xl bg-[#102A43] text-white flex items-center justify-center mb-4">
+                  <ChapterIcon className="w-6 h-6" />
                 </div>
 
-                <h2 className="text-2xl font-black text-slate-900 tracking-tight mb-2">
+                <h2 className="text-xl font-extrabold text-[#102A43] tracking-tight mb-2">
                   {currentChapter.title}
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed mb-6">
                   {currentChapter.subtitle}
                 </p>
 
-                <div className="rounded-2xl bg-white/85 border border-stone-200/90 p-4 space-y-2.5 shadow-2xs">
+                <div className="rounded-xl bg-white border border-[#DCE3EC] p-4 space-y-2.5">
                   <div className="flex items-center gap-3">
                     <div className="relative group shrink-0">
-                      <div className="w-12 h-12 rounded-xl bg-[#102A43] text-white font-black flex items-center justify-center uppercase overflow-hidden border border-stone-200">
-                        {user?.avatar_url ? (
-                          <img src={user.avatar_url} alt={user.username} className="w-full h-full object-cover" />
+                      <div className="w-12 h-12 rounded-xl bg-[#102A43] text-white font-extrabold flex items-center justify-center uppercase overflow-hidden border border-[#DCE3EC]">
+                        {user?.avatar_url && !avatarFailed ? (
+                          <img
+                            src={user.avatar_url}
+                            alt={user.username}
+                            onError={() => setAvatarFailed(true)}
+                            className="w-full h-full object-cover"
+                          />
                         ) : (
                           formatName(user?.username)[0]
                         )}
