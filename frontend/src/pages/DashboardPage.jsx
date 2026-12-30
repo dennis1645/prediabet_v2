@@ -29,6 +29,7 @@ export default function DashboardPage() {
   const [shuffling, setShuffling] = useState(false);
   const [liveData, setLiveData] = useState({ profile, analysis, needsUpdate: false });
   const [mealPlan, setMealPlan] = useState(analysis?.meal_plan || []);
+  const [activeMealSlot, setActiveMealSlot] = useState("ALL");
   const [shuffleToast, setShuffleToast] = useState("");
   const [editingFreq, setEditingFreq] = useState(false);
   const [savingFreq, setSavingFreq] = useState(false);
@@ -1048,22 +1049,21 @@ export default function DashboardPage() {
         })()}
 
         {/* ========================================================= */}
-        {/* 6. MEAL PLAN HARI INI (Sesuai dashboard.html Lengkap)     */}
+        {/* 6. MEAL PLAN HARI INI (Compact Clinical Cards & Slot Tabs) */}
         {/* ========================================================= */}
         {mealPlan.length > 0 && (
-          <section className="animate-fade-in">
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-7">
+          <section className="space-y-5">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
               <div>
-                <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
-                  Today's Meal Plan
+                <p className="text-[11px] font-bold text-[#0284C7] uppercase tracking-widest mb-1">
+                  Today's Meal Plan 3J
                 </p>
-                <h2 className="text-3xl font-black text-slate-800 flex items-center gap-3">
-                  <span>🍽️</span>
-                  <span>Rencana Makan Hari Ini</span>
+                <h2 className="text-2xl font-extrabold text-[#102A43]">
+                  Rencana Makan Hari Ini
                 </h2>
-                <p className="text-slate-500 text-sm mt-2 max-w-3xl leading-relaxed">
-                  Rekomendasi disesuaikan dengan target{" "}
-                  <b className="text-[#0369A1]">{analysis.target_kalori} kkal</b>, risiko klinis, pantangan, dan preferensi diet aktif Anda.
+                <p className="text-slate-500 text-xs sm:text-sm mt-1">
+                  Diselaraskan dengan target{" "}
+                  <b className="text-[#0369A1]">{analysis.target_kalori} kkal/hari</b>, indeks glikemik rendah, dan profil klinis Anda.
                 </p>
               </div>
 
@@ -1071,228 +1071,224 @@ export default function DashboardPage() {
                 type="button"
                 onClick={handleRegenerateMenu}
                 disabled={shuffling}
-                className="group inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-[#102A43] text-white px-5 py-3 rounded-2xl font-black shadow-xl shadow-slate-900/10 transition-all  cursor-pointer disabled:opacity-75 text-sm"
+                className="inline-flex items-center justify-center gap-2 bg-[#102A43] hover:bg-[#1E3A5F] text-white px-4 py-2.5 rounded-xl font-bold transition-colors cursor-pointer disabled:opacity-75 text-xs sm:text-sm shrink-0"
               >
-                <RotateCw className={`w-4 h-4 ${shuffling ? "animate-spin" : "group-hover:rotate-180 transition-transform duration-500"}`} />
+                <RotateCw className={`w-4 h-4 ${shuffling ? "animate-spin" : ""}`} />
                 <span>{shuffling ? "Mengacak Menu..." : "Ganti Menu"}</span>
               </button>
             </div>
 
-            {/* Toast feedback jika berhasil mengacak */}
+            {/* Slot Filter Tabs */}
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setActiveMealSlot("ALL")}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                  activeMealSlot === "ALL"
+                    ? "bg-[#102A43] text-white border-[#102A43]"
+                    : "bg-white text-slate-600 border-[#DCE3EC] hover:border-[#0284C7]"
+                }`}
+              >
+                Semua Slot ({mealPlan.length})
+              </button>
+              {mealPlan.map((slot, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveMealSlot(slot.waktu)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                    activeMealSlot === slot.waktu
+                      ? "bg-[#0284C7] text-white border-[#0284C7]"
+                      : "bg-white text-slate-600 border-[#DCE3EC] hover:border-[#0284C7]"
+                  }`}
+                >
+                  <span>{waktuIcons[slot.waktu] || "🍽️"}</span>
+                  <span>{slot.waktu}</span>
+                </button>
+              ))}
+            </div>
+
             {shuffleToast && (
-              <div className="mb-6 p-4 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] text-[#102A43] text-sm font-bold flex items-center gap-2 animate-fade-in">
-                <CheckCircle2 className="w-5 h-5 text-[#0284C7] shrink-0" />
+              <div className="p-3.5 rounded-xl bg-[#F0F4F8] border border-[#BAE6FD] text-[#102A43] text-xs sm:text-sm font-bold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0" />
                 <span>{shuffleToast}</span>
               </div>
             )}
 
-            <div className="space-y-8">
-              {mealPlan.map((slot, idx) => {
-                const totalSlotKal = slot.items.reduce((sum, item) => sum + (item.kalori || 0), 0);
-                const targetSlotKal = slot.target_kalori_slot || Math.round(analysis.target_kalori / mealPlan.length);
-                const slotPct = Math.min(100, Math.round((totalSlotKal / targetSlotKal) * 100));
+            <div className="space-y-4">
+              {mealPlan
+                .filter((slot) => activeMealSlot === "ALL" || slot.waktu === activeMealSlot)
+                .map((slot, idx) => {
+                  const totalSlotKal = slot.items.reduce((sum, item) => sum + (item.kalori || 0), 0);
+                  const targetSlotKal = slot.target_kalori_slot || Math.round(analysis.target_kalori / mealPlan.length);
+                  const slotPct = Math.min(100, Math.round((totalSlotKal / targetSlotKal) * 100));
 
-                const slotKey = mapSlotToKey(slot.waktu);
-                const loggedForThisSlot = loggedMeals[slotKey] || [];
-                const isConsumed = loggedForThisSlot.length > 0;
-                const loggedNames = loggedForThisSlot.map((l) => l.nama.toLowerCase());
-                const matchesPlanned = slot.items.some((item) =>
-                  loggedNames.some((lname) => lname.includes(item.nama.toLowerCase()) || item.nama.toLowerCase().includes(lname))
-                );
+                  const slotKey = mapSlotToKey(slot.waktu);
+                  const loggedForThisSlot = loggedMeals[slotKey] || [];
+                  const isConsumed = loggedForThisSlot.length > 0;
+                  const loggedNames = loggedForThisSlot.map((l) => l.nama.toLowerCase());
+                  const matchesPlanned = slot.items.some((item) =>
+                    loggedNames.some((lname) => lname.includes(item.nama.toLowerCase()) || item.nama.toLowerCase().includes(lname))
+                  );
 
-                return (
-                  <article
-                    key={idx}
-                    className={`bg-white  border rounded-xl p-5 md:p-6 shadow-xs  transition-all ${
-                      isConsumed
-                        ? matchesPlanned
-                          ? "border-[#0284C7] ring-1 ring-[#0284C7]/30"
-                          : "border-teal-300 ring-1 ring-teal-400/30"
-                        : "border-[#DCE3EC]"
-                    }`}
-                  >
-                    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
-                      <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-[#102A43] border border-[#DCE3EC] flex items-center justify-center text-2xl shadow-xs shrink-0">
-                          {waktuIcons[slot.waktu] || "🍽️"}
-                        </div>
-                        <div>
-                          <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="text-xl md:text-2xl font-black text-slate-800 flex items-center gap-2">
-                              <span>{slot.waktu}</span>
+                  return (
+                    <article
+                      key={idx}
+                      className={`bg-white border rounded-2xl p-4 sm:p-5 transition-all ${
+                        isConsumed ? "border-[#0284C7]" : "border-[#DCE3EC]"
+                      }`}
+                    >
+                      {/* Header Slot Ringkas */}
+                      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3.5 mb-4 border-b border-slate-100">
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 rounded-xl bg-[#102A43] flex items-center justify-center text-lg shrink-0">
+                            {waktuIcons[slot.waktu] || "🍽️"}
+                          </div>
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h3 className="text-base sm:text-lg font-extrabold text-[#102A43]">
+                                {slot.waktu}
+                              </h3>
                               {slot.jam && (
-                                <span className="text-xs bg-[#F0F4F8] text-[#0369A1] border border-[#BAE6FD] px-3 py-1 rounded-full font-black">
+                                <span className="text-[11px] bg-[#F0F4F8] text-[#0369A1] border border-[#BAE6FD] px-2.5 py-0.5 rounded-full font-bold tabular-nums">
                                   {slot.jam}
                                 </span>
                               )}
-                            </h3>
-
-                            {/* Badge Status Konsumsi Realtime */}
-                            {isConsumed ? (
-                              matchesPlanned ? (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#102A43] bg-[#E0F2FE] border border-[#0284C7] px-3 py-1 rounded-full shadow-2xs animate-fade-in">
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
-                                  Sudah Dikonsumsi (Sesuai Rencana)
+                              {isConsumed ? (
+                                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0369A1] bg-[#E0F2FE] border border-[#BAE6FD] px-2.5 py-0.5 rounded-full">
+                                  <CheckCircle2 className="w-3 h-3 text-[#0284C7]" />
+                                  {matchesPlanned ? "Sudah Dikonsumsi" : "Tercatat (Log Aktual)"}
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#0369A1] bg-[#E0F2FE] border border-teal-300 px-3 py-1 rounded-full shadow-2xs animate-fade-in">
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-[#0284C7]" />
-                                  Sudah Dikonsumsi (Menu Diperbarui Sesuai Log)
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                                  <Clock className="w-3 h-3 text-slate-400" />
+                                  Belum Dicatat
                                 </span>
-                              )
-                            ) : (
-                              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 bg-slate-100 border border-slate-200 px-3 py-1 rounded-full">
-                                <Clock className="w-3.5 h-3.5 text-slate-400" />
-                                Rencana Belum Dicatat
-                              </span>
-                            )}
+                              )}
+                            </div>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                              {slot.items.length} menu · target ~{targetSlotKal} kkal
+                            </p>
                           </div>
-                          <p className="text-xs text-slate-500 font-semibold mt-1">
-                            {slot.items.length} menu makanan · target sekitar {targetSlotKal} kkal
-                          </p>
+                        </div>
+
+                        <div className="min-w-[180px] tabular-nums">
+                          <div className="flex justify-between text-[11px] font-bold text-slate-500 mb-1.5">
+                            <span>{isConsumed ? "Terkonsumsi" : "Estimasi Slot"}</span>
+                            <span className="text-[#0369A1] font-extrabold">
+                              {isConsumed ? loggedForThisSlot.reduce((s, x) => s + (x.kalori || 0), 0) : totalSlotKal} kkal
+                            </span>
+                          </div>
+                          <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-[#0284C7] transition-all duration-500"
+                              style={{ width: `${slotPct}%` }}
+                            />
+                          </div>
                         </div>
                       </div>
 
-                      <div className="min-w-[210px]">
-                        <div className="flex justify-between text-xs font-black text-slate-500 mb-2">
-                          <span>{isConsumed ? "Kalori Terkonsumsi" : "Target Slot"}</span>
-                          <span className="text-[#0369A1] font-black">
-                            {isConsumed ? loggedForThisSlot.reduce((s, x) => s + (x.kalori || 0), 0) : totalSlotKal} kkal
+                      {/* Banner Log Aktual */}
+                      {isConsumed && !matchesPlanned && (
+                        <div className="mb-3.5 px-3.5 py-2.5 rounded-xl bg-[#F0F4F8] border border-[#BAE6FD] flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="text-[#102A43] font-bold">
+                            Tercatat di Progres:{" "}
+                            <span className="text-[#0369A1]">
+                              {loggedForThisSlot.map((l) => `${l.nama} (${l.kalori} kkal)`).join(" • ")}
+                            </span>
+                          </div>
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0369A1] bg-white px-2 py-0.5 rounded-md border border-[#BAE6FD]">
+                            Sinkron Progress
                           </span>
                         </div>
-                        <div className="h-2.5 rounded-full bg-slate-200/70 overflow-hidden">
-                          <div
-                            className="h-full rounded-full bg-[#102A43] transition-all duration-500"
-                            style={{ width: `${slotPct}%` }}
-                          ></div>
-                        </div>
-                      </div>
-                    </div>
+                      )}
 
-                    {/* Jika pengguna mengonsumsi menu lain, tampilkan banner menu aktual yang dicatat */}
-                    {isConsumed && !matchesPlanned && (
-                      <div className="mb-5 p-4 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-fade-in">
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-xl bg-[#0284C7] text-white flex items-center justify-center font-bold text-base shadow-xs shrink-0">
-                            ✓
-                          </div>
-                          <div>
-                            <div className="text-xs font-black text-teal-950">
-                              Menu Aktual yang Anda Konsumsi & Tercatat di Progres Hari Ini:
-                            </div>
-                            <div className="text-sm font-black text-[#102A43] mt-0.5">
-                              {loggedForThisSlot.map((l) => `${l.nama} (${l.kalori} kkal)`).join(" • ")}
-                            </div>
-                          </div>
-                        </div>
-                        <span className="text-[10px] font-black uppercase tracking-wider text-[#102A43] bg-[#BAE6FD]/40 px-2.5 py-1 rounded-full border border-teal-300 shrink-0">
-                          Sinkron dengan Progress
-                        </span>
-                      </div>
-                    )}
+                      {/* Compact Horizontal Meal Cards Grid */}
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                        {slot.items.map((item, itemIdx) => {
+                          const itemConsumed = isConsumed && loggedNames.some((l) => l.includes(item.nama.toLowerCase()));
 
-                    {/* Meal Item Cards */}
-                    <div
-                      className={`grid gap-4 ${
-                        slot.items.length === 1
-                          ? "grid-cols-1 max-w-md"
-                          : slot.items.length === 2
-                          ? "grid-cols-1 sm:grid-cols-2"
-                          : slot.items.length === 3
-                          ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-                          : "grid-cols-1 sm:grid-cols-2 xl:grid-cols-4"
-                      }`}
-                    >
-                      {slot.items.map((item, itemIdx) => {
-                        const itemConsumed = isConsumed && loggedNames.some((l) => l.includes(item.nama.toLowerCase()));
-
-                        return (
-                          <div
-                            key={itemIdx}
-                            className={`rounded-xl bg-white border overflow-hidden shadow-2xs hover:shadow-md  transition-all flex flex-col relative ${
-                              itemConsumed ? "border-[#0284C7] ring-2 ring-[#0284C7]/30" : "border-slate-200/80"
-                            }`}
-                          >
-                            {/* Image Box */}
-                            <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
-                              {item.gambar ? (
-                                <img
-                                  src={item.gambar}
-                                  alt={item.nama}
-                                  loading="lazy"
-                                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                                />
-                              ) : (
-                                <div className="absolute inset-0 flex items-center justify-center text-4xl bg-slate-50">
-                                  {item.kategori === "Buah" ? "🍎" : item.kategori === "Sayur" ? "🥦" : item.kategori === "Lauk" ? "🍗" : "🍚"}
-                                </div>
-                              )}
-                              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none"></div>
-                              
-                              <span className="absolute top-3 left-3 bg-slate-900/80  text-white text-[10px] font-black px-3 py-1 rounded-full">
-                                {slot.waktu}
-                              </span>
-
-                              {itemConsumed ? (
-                                <span className="absolute top-3 right-3 bg-[#102A43] text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1">
-                                  <Check className="w-3 h-3" />
-                                  <span>Sudah Dimakan</span>
-                                </span>
-                              ) : (
-                                <span className="absolute bottom-3 right-3 bg-white text-amber-600 border border-[#DCE3EC] text-[11px] font-black px-3 py-1.5 rounded-full shadow-xs">
-                                  {item.kalori} kkal
-                                </span>
-                              )}
-                            </div>
-
-                            {/* Content Box */}
-                            <div className="p-4 flex flex-col flex-1 justify-between">
-                              <div>
-                                <h4 className="text-base font-black text-slate-800 leading-snug mb-1">
-                                  {item.nama}
-                                </h4>
-                                <p className="text-xs text-slate-500 font-bold mb-3">{item.porsi}</p>
+                          return (
+                            <div
+                              key={itemIdx}
+                              className={`flex items-center gap-3.5 p-3 rounded-xl border transition-all ${
+                                itemConsumed
+                                  ? "bg-[#F0F9FF] border-[#0284C7]"
+                                  : "bg-[#F8FAFC] border-[#DCE3EC] hover:border-[#93C5FD]"
+                              }`}
+                            >
+                              {/* Thumbnail Kompak 76x76 */}
+                              <div className="w-20 h-20 rounded-xl bg-white border border-[#DCE3EC] overflow-hidden shrink-0 flex items-center justify-center">
+                                {item.gambar ? (
+                                  <img
+                                    src={item.gambar}
+                                    alt={item.nama}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover"
+                                  />
+                                ) : (
+                                  <span className="text-2xl">
+                                    {item.kategori === "Buah" ? "🍎" : item.kategori === "Sayur" ? "🥦" : item.kategori === "Lauk" ? "🍗" : "🍚"}
+                                  </span>
+                                )}
                               </div>
 
-                              {/* 3 Makronutrien Badges */}
-                              <div className="grid grid-cols-3 gap-1.5 mt-auto pt-2 border-t border-slate-100">
-                                <div className="rounded-xl bg-sky-50 border border-sky-100 p-1.5 text-center">
-                                  <p className="text-[9px] font-black text-sky-500 uppercase">Karbo</p>
-                                  <p className="text-xs font-black text-sky-700">{item.karbo || 15}g</p>
+                              {/* Info Hidangan & Makro */}
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="min-w-0">
+                                    <h4 className="text-sm font-extrabold text-[#102A43] truncate">
+                                      {item.nama}
+                                    </h4>
+                                    <p className="text-[11px] text-slate-500 font-semibold truncate">
+                                      {item.porsi}
+                                    </p>
+                                  </div>
+                                  <span className="px-2 py-0.5 rounded-md bg-white border border-[#DCE3EC] text-[11px] font-extrabold text-[#102A43] shrink-0 tabular-nums">
+                                    {item.kalori} kkal
+                                  </span>
                                 </div>
-                                <div className="rounded-xl bg-[#F0F4F8] border border-[#DCE3EC] p-1.5 text-center">
-                                  <p className="text-[9px] font-black text-[#0284C7] uppercase">Protein</p>
-                                  <p className="text-xs font-black text-[#0369A1]">{item.protein || 8}g</p>
-                                </div>
-                                <div className="rounded-xl bg-pink-50 border border-pink-100 p-1.5 text-center">
-                                  <p className="text-[9px] font-black text-pink-500 uppercase">Lemak</p>
-                                  <p className="text-xs font-black text-pink-700">{item.lemak || 4}g</p>
+
+                                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                                  <div className="flex items-center gap-1.5 text-[10px] font-bold tabular-nums">
+                                    <span className="px-2 py-0.5 rounded-md bg-sky-50 border border-sky-200 text-sky-800">
+                                      K {item.karbo || 15}g
+                                    </span>
+                                    <span className="px-2 py-0.5 rounded-md bg-white border border-[#DCE3EC] text-[#102A43]">
+                                      P {item.protein || 8}g
+                                    </span>
+                                    <span className="px-2 py-0.5 rounded-md bg-rose-50 border border-rose-200 text-rose-800">
+                                      L {item.lemak || 4}g
+                                    </span>
+                                  </div>
+
+                                  {itemConsumed ? (
+                                    <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#0284C7]">
+                                      <Check className="w-3.5 h-3.5" />
+                                      Sudah
+                                    </span>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleMarkMealConsumed(slot, item)}
+                                      className="inline-flex items-center gap-1 bg-white hover:bg-[#102A43] text-[#102A43] hover:text-white border border-[#DCE3EC] hover:border-[#102A43] rounded-lg py-1 px-2.5 text-[11px] font-bold transition-colors cursor-pointer"
+                                    >
+                                      <Check className="w-3 h-3" />
+                                      <span>Catat</span>
+                                    </button>
+                                  )}
                                 </div>
                               </div>
-
-                              {/* Tombol aksi cepat jika belum dikonsumsi */}
-                              {!itemConsumed && (
-                                <button
-                                  type="button"
-                                  onClick={() => handleMarkMealConsumed(slot, item)}
-                                  className="w-full mt-3 inline-flex items-center justify-center gap-1.5 bg-[#F0F4F8] hover:bg-[#102A43] text-[#0369A1] hover:text-white border border-[#BAE6FD] hover:border-emerald-600 rounded-xl py-2 px-3 text-xs font-bold transition shadow-2xs cursor-pointer active:scale-95"
-                                >
-                                  <Check className="w-3.5 h-3.5" />
-                                  <span>Tandai Sudah Makan</span>
-                                </button>
-                              )}
                             </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </article>
-                );
-              })}
+                          );
+                        })}
+                      </div>
+                    </article>
+                  );
+                })}
             </div>
 
-            {/* Disclaimer Medis Bawah */}
-            <div className="mt-8 bg-white  rounded-xl p-5 text-center border border-slate-200/70 shadow-2xs">
+            <div className="bg-white rounded-xl p-4 text-center border border-[#DCE3EC]">
               <p className="text-xs text-slate-500 font-medium leading-relaxed max-w-3xl mx-auto">
                 ⚠️ Rekomendasi nutrisi ini bersifat informatif berbasis dataset klinis metode 3J. Konsultasikan dengan dokter spesialis atau ahli gizi klinis untuk intervensi medis personal lebih lanjut.
               </p>

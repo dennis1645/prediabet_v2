@@ -689,6 +689,16 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
   if (initialMode === "profile") {
     const activeAllergiesList = selectedPantangan.filter((p) => p.toLowerCase() !== "tidak ada");
     const activeKomorbidList = selectedKomorbid.filter((k) => k.toLowerCase() !== "tidak ada");
+    const computedBbi =
+      analysis?.bbi ||
+      (profile?.tinggi_badan
+        ? Math.round((Number(profile.tinggi_badan) - 100) * (profile?.jenis_kelamin === "Perempuan" ? 0.85 : 0.9))
+        : null);
+    const ktpDate = new Date().toLocaleDateString("id-ID", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
 
     return (
       <div className="min-h-screen py-6 sm:py-8 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB]">
@@ -702,35 +712,169 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
             className="hidden"
           />
 
-          {/* KARTU IDENTITAS KLINIS (Gaya KTP Modern) */}
-          <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#071324] via-[#102A43] to-[#0C4A6E] text-white border border-[#1E3A5F] shadow-xl">
-            {/* Aksen Garis & Ring Halus */}
-            <div className="absolute -right-16 -bottom-16 w-64 h-64 rounded-full border border-white/10 pointer-events-none" />
-            <div className="absolute right-8 top-12 w-24 h-24 rounded-full bg-[#0284C7]/20 blur-2xl pointer-events-none" />
+          {/* KARTU IDENTITAS KLINIS (Gaya e-KTP Indonesia + Peta Nusantara & Motif Guilloche) */}
+          <section className="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#D7EEF9] via-[#BEE2F5] to-[#E5F4FC] text-[#0F172A] border-2 border-[#7EC4E8] shadow-[0_18px_40px_-15px_rgba(16,42,67,0.28)]">
+            {/* Motif Guilloche Gelombang Halus Ala e-KTP */}
+            <svg
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full opacity-35 pointer-events-none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <pattern id="ktp-guilloche" width="80" height="40" patternUnits="userSpaceOnUse">
+                  <path
+                    d="M0 20 Q 20 0 40 20 T 80 20"
+                    fill="none"
+                    stroke="#0284C7"
+                    strokeWidth="0.7"
+                    strokeOpacity="0.45"
+                  />
+                  <path
+                    d="M0 30 Q 20 10 40 30 T 80 30"
+                    fill="none"
+                    stroke="#0369A1"
+                    strokeWidth="0.5"
+                    strokeOpacity="0.3"
+                  />
+                  <path
+                    d="M0 10 Q 20 30 40 10 T 80 10"
+                    fill="none"
+                    stroke="#38BDF8"
+                    strokeWidth="0.5"
+                    strokeOpacity="0.35"
+                  />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#ktp-guilloche)" />
+            </svg>
 
-            {/* Header KTP */}
-            <div className="px-6 py-4 bg-black/20 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <img src="/WajahMaskot2.png" alt="PrediaBeat" className="w-7 h-7 object-contain" />
-                <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#7DD3FC]">
-                    Kartu Identitas Klinis • PrediaBeat
-                  </p>
-                  <p className="text-[10px] text-slate-300">
-                    ID Pasien: PB-{String(user?.id || 1).padStart(5, "0")}
-                  </p>
-                </div>
+            {/* Watermark Peta Kepulauan Indonesia di Latar Belakang */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 900 340"
+              className="absolute inset-x-0 bottom-4 w-full h-[78%] opacity-[0.14] text-[#0369A1] pointer-events-none select-none"
+              fill="currentColor"
+            >
+              {/* Sumatra */}
+              <path d="M55 78 L92 64 L132 102 L176 155 L210 198 L194 222 L152 195 L110 142 L68 106 Z" />
+              {/* Jawa */}
+              <path d="M225 232 L278 238 L345 245 L398 250 L404 266 L342 268 L272 260 L220 248 Z" />
+              {/* Bali & Nusa Tenggara */}
+              <path d="M418 256 L442 258 L444 268 L416 266 Z" />
+              <path d="M454 258 L484 260 L486 270 L452 268 Z" />
+              <path d="M498 260 L548 262 L552 274 L496 272 Z" />
+              {/* Kalimantan */}
+              <path d="M312 104 L366 86 L418 106 L432 146 L408 188 L352 194 L306 168 L296 132 Z" />
+              {/* Sulawesi */}
+              <path d="M472 112 L526 102 L542 122 L506 138 L528 164 L512 196 L486 184 L488 152 L462 146 Z" />
+              {/* Maluku */}
+              <path d="M578 124 L602 116 L608 144 L584 156 Z" />
+              <path d="M582 178 L624 172 L626 188 L584 192 Z" />
+              {/* Papua */}
+              <path d="M652 134 L708 128 L768 154 L832 172 L836 232 L788 236 L744 206 L696 196 L662 168 Z" />
+              {/* Lingkar Bola Dunia / Emblem Halus Ala e-KTP */}
+              <circle cx="450" cy="175" r="128" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
+              <ellipse cx="450" cy="175" rx="68" ry="128" fill="none" stroke="currentColor" strokeWidth="1" />
+              <line x1="322" y1="175" x2="578" y2="175" stroke="currentColor" strokeWidth="1" />
+            </svg>
+
+            {/* Header Resmi e-KTP */}
+            <div className="relative z-10 pt-5 pb-3 px-6 text-center border-b border-[#0284C7]/20 bg-white/25">
+              <div className="flex items-center justify-center gap-2">
+                <img src="/WajahMaskot2.png" alt="PrediaBeat" className="w-6 h-6 object-contain" />
+                <h2 className="text-sm sm:text-base font-black uppercase tracking-[0.14em] text-[#102A43]">
+                  Republik Kesehatan PrediaBeat
+                </h2>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/20 text-xs font-bold text-[#BAE6FD]">
-                <span>Kelengkapan {completenessPct}%</span>
-              </div>
+              <p className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] text-[#0369A1]">
+                Kartu Identitas Klinis Pasien
+              </p>
+              <span className="hidden sm:inline-flex items-center gap-1.5 absolute right-5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-full bg-[#102A43] text-white text-[10px] font-bold">
+                Kelengkapan {completenessPct}%
+              </span>
             </div>
 
-            {/* Body KTP: Foto Kiri + Data Lengkap Kanan */}
-            <div className="p-6 sm:p-7 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 items-start relative z-10">
-              {/* Kolom Foto KTP */}
+            {/* Body KTP: Kiri Data Kolom Titik Dua, Kanan Foto Merah/Biru + Stempel */}
+            <div className="relative z-10 p-5 sm:p-7 grid grid-cols-1 md:grid-cols-[1fr_185px] gap-6 items-start">
+              {/* Kolom Kiri: Format Baris KTP */}
+              <div className="space-y-2.5">
+                {/* Baris NIK / No. Rekam Medis */}
+                <div className="flex flex-wrap items-baseline gap-2 pb-1.5 border-b border-[#0284C7]/20">
+                  <span className="w-32 sm:w-36 text-xs sm:text-sm font-black tracking-wide text-[#102A43] uppercase">
+                    No. Rekam
+                  </span>
+                  <span className="text-sm sm:text-base font-black text-[#102A43] tracking-wider tabular-nums">
+                    : PB-{String(user?.id || 1).padStart(5, "0")}-3J
+                  </span>
+                </div>
+
+                {/* Tabel Biodata Klinis KTP */}
+                <dl className="grid grid-cols-1 gap-y-1.5 text-[11px] sm:text-xs font-bold text-[#0F172A] tabular-nums">
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Nama</dt>
+                    <dd className="font-black uppercase">: {formatName(profile?.nama || user?.username)}</dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Email / Kontak</dt>
+                    <dd className="truncate">: {user?.email || "-"} • {phoneNumber || "WA belum diisi"}</dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Usia / Kelamin</dt>
+                    <dd className="uppercase">: {profile?.usia ? `${profile.usia} TAHUN` : "-"} / {profile?.jenis_kelamin || "-"}</dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Fisik (TB/BB/LP)</dt>
+                    <dd>: {profile?.tinggi_badan || "-"} CM / {profile?.berat_badan || "-"} KG / LP {profile?.lingkar_pinggang || "-"} CM</dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Aktivitas Fisik</dt>
+                    <dd>: {ACTIVITY_LABELS[resolveActivityKey(profile?.aktivitas || profile?.frekuensi_olahraga)]}</dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">BMR / TDEE</dt>
+                    <dd>: {analysis?.bmr || "-"} KKAL / {analysis?.tdee || "-"} KKAL</dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Target Kalori</dt>
+                    <dd className="text-[#0369A1] font-black">: {analysis?.target_kalori || "-"} KKAL / HARI</dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">BMI / BBI Ideal</dt>
+                    <dd>: {analysis?.bmi || "-"} / {computedBbi ? `${computedBbi} KG` : "-"}</dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Alergi Aktif</dt>
+                    <dd className="text-[#B91C1C] font-extrabold uppercase">
+                      : {activeAllergiesList.length > 0 ? activeAllergiesList.join(", ") : "TIDAK ADA"}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Komorbiditas</dt>
+                    <dd className="text-[#92400E] font-extrabold uppercase">
+                      : {activeKomorbidList.length > 0 ? activeKomorbidList.join(", ") : "TIDAK ADA"}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-[120px_1fr] sm:grid-cols-[142px_1fr]">
+                    <dt className="text-[#1E3A5F]">Berlaku Hingga</dt>
+                    <dd className="uppercase">: SEUMUR HIDUP (POLA 3J)</dd>
+                  </div>
+                </dl>
+
+                {/* Chip & Micro-badge biar tidak kosong */}
+                <div className="pt-2 flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-200/70 border border-amber-500/40 text-[10px] font-black text-amber-950 tracking-wider">
+                    <span className="w-3 h-2.5 rounded-xs border border-amber-700/60 bg-amber-300/80 inline-block" />
+                    SMART CLINICAL ID
+                  </div>
+                  <span className="text-[10px] font-bold text-[#0369A1] uppercase tracking-wider">
+                    Tersinkron Otomatis ke Sahabat Predi AI
+                  </span>
+                </div>
+              </div>
+
+              {/* Kolom Kanan: Pas Foto Latar Merah/Biru KTP + Tanggal + Tanda Tangan */}
               <div className="flex flex-col items-center text-center">
-                <div className="w-36 h-44 rounded-xl bg-white/10 border-2 border-[#38BDF8]/50 overflow-hidden flex items-center justify-center shadow-lg">
+                <div className="w-32 h-40 sm:w-36 sm:h-44 rounded-lg bg-gradient-to-b from-[#DC2626] to-[#991B1B] border-2 border-white shadow-md overflow-hidden flex items-center justify-center">
                   {user?.avatar_url && !avatarFailed ? (
                     <img
                       src={user.avatar_url}
@@ -739,113 +883,61 @@ export default function ProfileJournalPage({ initialMode = "profile" }) {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="text-5xl font-extrabold text-white">
+                    <span className="text-5xl font-black text-white drop-shadow-xs">
                       {formatName(user?.username)[0]}
                     </span>
                   )}
                 </div>
-                <p className="mt-3 text-base font-extrabold tracking-tight">
-                  {formatName(profile?.nama || user?.username)}
+                <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-[#102A43]">
+                  PREDIABEAT KLINIS
                 </p>
-                <p className="text-xs text-slate-300 truncate max-w-full">{user?.email || "-"}</p>
-                <p className="text-[11px] text-[#7DD3FC] font-semibold mt-0.5 tabular-nums">
-                  {phoneNumber || "WhatsApp belum diisi"}
-                </p>
-              </div>
-
-              {/* Kolom Data Klinis KTP */}
-              <div className="space-y-4">
-                {/* Baris Utama Metrik (Gamification / Clinical Badges) */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 tabular-nums">
-                  <div className="rounded-xl bg-white/10 border border-white/15 p-3">
-                    <span className="text-[10px] font-bold uppercase text-[#BAE6FD] block">Target Kalori</span>
-                    <span className="text-lg font-extrabold">{analysis?.target_kalori || "-"} <span className="text-[11px] font-normal">kkal</span></span>
-                  </div>
-                  <div className="rounded-xl bg-white/10 border border-white/15 p-3">
-                    <span className="text-[10px] font-bold uppercase text-[#BAE6FD] block">BMR / TDEE</span>
-                    <span className="text-sm font-extrabold">{analysis?.bmr || "-"} / {analysis?.tdee || "-"}</span>
-                  </div>
-                  <div className="rounded-xl bg-white/10 border border-white/15 p-3">
-                    <span className="text-[10px] font-bold uppercase text-[#BAE6FD] block">BMI</span>
-                    <span className="text-lg font-extrabold">{analysis?.bmi || "-"}</span>
-                  </div>
-                  <div className="rounded-xl bg-white/10 border border-white/15 p-3">
-                    <span className="text-[10px] font-bold uppercase text-[#BAE6FD] block">BBI Ideal</span>
-                    <span className="text-lg font-extrabold">{analysis?.bbi ? `${analysis.bbi} kg` : "-"}</span>
-                  </div>
-                </div>
-
-                {/* Grid Biodata Fisik KTP */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-3 bg-black/20 border border-white/10 rounded-xl p-4 text-xs tabular-nums">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Usia</span>
-                    <span className="font-bold text-white">{profile?.usia ? `${profile.usia} tahun` : "-"}</span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Jenis Kelamin</span>
-                    <span className="font-bold text-white">{profile?.jenis_kelamin || "-"}</span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Tinggi / Berat</span>
-                    <span className="font-bold text-white">
-                      {profile?.tinggi_badan || "-"} cm / {profile?.berat_badan || "-"} kg
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Lingkar Pinggang</span>
-                    <span className="font-bold text-white">{profile?.lingkar_pinggang ? `${profile.lingkar_pinggang} cm` : "-"}</span>
-                  </div>
-                  <div className="col-span-2">
-                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Aktivitas Fisik</span>
-                    <span className="font-bold text-white">
-                      {ACTIVITY_LABELS[resolveActivityKey(profile?.aktivitas || profile?.frekuensi_olahraga)]}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Alergi Aktif</span>
-                    <span className="font-bold text-rose-300">
-                      {activeAllergiesList.length > 0 ? activeAllergiesList.join(", ") : "Tidak ada"}
-                    </span>
-                  </div>
-                  <div className="col-span-2">
-                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Komorbiditas Aktif</span>
-                    <span className="font-bold text-amber-200">
-                      {activeKomorbidList.length > 0 ? activeKomorbidList.join(", ") : "Tidak ada"}
-                    </span>
-                  </div>
-                </div>
+                <p className="text-[10px] font-bold text-[#1E3A5F] tabular-nums">{ktpDate}</p>
+                {/* Tanda tangan digital tipis */}
+                <svg viewBox="0 0 120 34" className="w-24 h-7 mt-0.5 text-[#102A43]" fill="none">
+                  <path
+                    d="M12 24 C 24 6, 32 30, 44 16 C 52 8, 56 26, 68 18 C 80 10, 92 22, 108 14"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </div>
             </div>
 
             {/* 3 TOMBOL AKSI KTP */}
-            <div className="px-6 py-4 bg-black/25 border-t border-white/10 flex flex-wrap items-center justify-end gap-3">
-              <button
-                type="button"
-                disabled={uploadingAvatar}
-                onClick={() => avatarInputRef.current?.click()}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer disabled:opacity-50"
-              >
-                <Camera className="w-4 h-4 text-[#38BDF8]" />
-                <span>{uploadingAvatar ? "Mengunggah Foto..." : "Upload Foto"}</span>
-              </button>
+            <div className="relative z-10 px-6 py-4 bg-white/55 backdrop-blur-xs border-t border-[#0284C7]/20 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-[11px] font-bold text-[#1E3A5F]">
+                Data fisik, alergi & lab dikelola di halaman <span className="font-black text-[#102A43]">Skrining & Lab</span>.
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  disabled={uploadingAvatar}
+                  onClick={() => avatarInputRef.current?.click()}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#93C5FD] text-[#102A43] text-xs sm:text-sm font-bold transition-colors cursor-pointer disabled:opacity-50 shadow-2xs"
+                >
+                  <Camera className="w-4 h-4 text-[#0284C7]" />
+                  <span>{uploadingAvatar ? "Mengunggah..." : "Upload Foto"}</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => navigate("/questionnaire")}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-              >
-                <Activity className="w-4 h-4" />
-                <span>Edit Data Diri (Lab &amp; Fisik)</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/questionnaire")}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-2xs"
+                >
+                  <Activity className="w-4 h-4" />
+                  <span>Edit Data Diri (Lab &amp; Fisik)</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => setShowEditProfileModal((v) => !v)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-[#102A43] hover:bg-[#E0F2FE] text-xs sm:text-sm font-extrabold transition-colors cursor-pointer"
-              >
-                <User className="w-4 h-4" />
-                <span>{showEditProfileModal ? "Tutup Form" : "Edit Profile"}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setShowEditProfileModal((v) => !v)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#102A43] hover:bg-[#1E3A5F] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer shadow-2xs"
+                >
+                  <User className="w-4 h-4" />
+                  <span>{showEditProfileModal ? "Tutup Form" : "Edit Profile"}</span>
+                </button>
+              </div>
             </div>
           </section>
 
