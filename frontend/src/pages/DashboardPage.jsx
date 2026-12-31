@@ -496,34 +496,45 @@ export default function DashboardPage() {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
                 <div className="rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
-                  <p className="text-[10px] font-bold text-slate-500 uppercase">Catatan Log</p>
-                  <p className="text-xl font-extrabold text-[#102A43] mt-1">
-                    {healthScore.metrics.days_logged}
-                    <span className="text-xs text-slate-400 font-semibold">/7 hari</span>
-                  </p>
-                </div>
-
-                <div className="rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
-                  <p className="text-[10px] font-bold text-slate-500 uppercase">Meal Plan</p>
+                  <div className="flex items-center justify-between gap-1">
+                    <p className="text-[10px] font-bold text-slate-500 uppercase">Kalori &amp; 3J</p>
+                    <span className="text-[10px] font-extrabold text-[#0284C7]">Bobot 50%</span>
+                  </div>
                   <p className="text-xl font-extrabold text-[#0284C7] mt-1">
                     {healthScore.metrics.avg_adherence}%
                   </p>
+                  <p className="text-[11px] font-semibold text-slate-500 mt-0.5">
+                    Skor {healthScore.breakdown?.calorie_adherence_50 ?? Math.round(0.5 * healthScore.metrics.avg_adherence)} / 50
+                  </p>
                 </div>
 
                 <div className="rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
-                  <p className="text-[10px] font-bold text-slate-500 uppercase">Aktivitas</p>
+                  <div className="flex items-center justify-between gap-1">
+                    <p className="text-[10px] font-bold text-slate-500 uppercase">Aktivitas</p>
+                    <span className="text-[10px] font-extrabold text-[#0284C7]">Bobot 30%</span>
+                  </div>
                   <p className="text-xl font-extrabold text-[#102A43] mt-1">
                     {healthScore.metrics.total_exercise_minutes}
                     <span className="text-xs text-slate-400 font-semibold">/150m</span>
                   </p>
+                  <p className="text-[11px] font-semibold text-slate-500 mt-0.5">
+                    Skor {healthScore.breakdown?.exercise_30 ?? Math.round(0.3 * Math.min(healthScore.metrics.total_exercise_minutes / 150, 1) * 100)} / 30
+                  </p>
                 </div>
 
                 <div className="rounded-xl bg-[#F6F8FB] border border-[#DCE3EC] p-3.5">
-                  <p className="text-[10px] font-bold text-slate-500 uppercase">Kualitas</p>
-                  <p className="text-sm font-extrabold text-[#102A43] mt-1.5">
-                    {Number(healthScore.breakdown?.food_quality || 0)}/10
+                  <div className="flex items-center justify-between gap-1">
+                    <p className="text-[10px] font-bold text-slate-500 uppercase">Konsistensi</p>
+                    <span className="text-[10px] font-extrabold text-[#0284C7]">Bobot 20%</span>
+                  </div>
+                  <p className="text-xl font-extrabold text-[#102A43] mt-1">
+                    {healthScore.metrics.days_logged}
+                    <span className="text-xs text-slate-400 font-semibold">/5 hari</span>
+                  </p>
+                  <p className="text-[11px] font-semibold text-slate-500 mt-0.5">
+                    Skor {healthScore.breakdown?.consistency_20 ?? Math.round(0.2 * Math.min(healthScore.metrics.days_logged / 5, 1) * 100)} / 20
                   </p>
                 </div>
               </div>
