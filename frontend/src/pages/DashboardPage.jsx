@@ -29,7 +29,10 @@ export default function DashboardPage() {
   const [shuffling, setShuffling] = useState(false);
   const [liveData, setLiveData] = useState({ profile, analysis, needsUpdate: false });
   const [mealPlan, setMealPlan] = useState(analysis?.meal_plan || []);
-  const [activeMealSlot, setActiveMealSlot] = useState("ALL");
+  const [hoveredCalIdx, setHoveredCalIdx] = useState(null);
+  const [hoveredExIdx, setHoveredExIdx] = useState(null);
+  const [hoveredPlateSlice, setHoveredPlateSlice] = useState(null);
+  const [activeChartTab, setActiveChartTab] = useState("kalori");
   const [shuffleToast, setShuffleToast] = useState("");
   const [editingFreq, setEditingFreq] = useState(false);
   const [savingFreq, setSavingFreq] = useState(false);
@@ -787,7 +790,7 @@ export default function DashboardPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 5B. GRAFIK KALORI, ISI PIRINGKU & PANDUAN OLAHRAGA        */}
+        {/* 5B. ANALYTICS HUB DINAMIS (3 GRAFIK INTERAKTIF + PIRINGKU) */}
         {/* ========================================================= */}
         {(() => {
           const todayData = liveData?.todayLog;
@@ -805,240 +808,402 @@ export default function DashboardPage() {
           const targetP = Math.max(currentAnalysis.target_protein || 90, 1);
           const targetL = Math.max(currentAnalysis.target_lemak || 65, 1);
 
+          const trend =
+            Array.isArray(liveData?.weeklyTrend) && liveData.weeklyTrend.length > 0
+              ? liveData.weeklyTrend
+              : [{ label: "Hari Ini", kalori: actualCal, olahraga_menit: weeklyExMin, target_kalori: targetCal }];
+
+          const plateSlices = [
+            {
+              id: "sayur",
+              label: "Sayuran & Lalapan",
+              portion: "⅓ piring",
+              desc: "Serat tinggi untuk memperlambat lonjakan glukosa darah.",
+              color: "#0284C7",
+              d: "M80,80 L80,10 A70,70 0 0,0 19.4,115 Z",
+            },
+            {
+              id: "buah",
+              label: "Buah Segar Rendah GI",
+              portion: "⅙ piring",
+              desc: "Pilih apel, pir, jambu biji, atau alpukat tanpa gula tambahan.",
+              color: "#F59E0B",
+              d: "M80,80 L19.4,115 A70,70 0 0,0 80,150 Z",
+            },
+            {
+              id: "pokok",
+              label: "Makanan Pokok GI Rendah",
+              portion: "⅓ piring",
+              desc: "Nasi merah, oat, jagung, atau ubi rebus dalam porsi terukur.",
+              color: "#0EA5E9",
+              d: "M80,80 L80,10 A70,70 0 0,1 140.6,115 Z",
+            },
+            {
+              id: "lauk",
+              label: "Lauk Pauk Protein",
+              portion: "⅙ piring",
+              desc: "Ikan, dada ayam tanpa kulit, tahu, tempe kukus/pepes.",
+              color: "#102A43",
+              d: "M80,80 L140.6,115 A70,70 0 0,1 80,150 Z",
+            },
+          ];
+
+          const activePlate = plateSlices.find((s) => s.id === hoveredPlateSlice) || plateSlices[0];
+
           return (
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 animate-fade-in">
-              {/* Kiri: Grafik Kalori, Makro & Pengingat Olahraga 150 mnt/minggu */}
-              <div className="lg:col-span-7 bg-white  border border-[#DCE3EC] rounded-xl p-6 md:p-7 shadow-xs flex flex-col justify-between gap-5">
-                <div>
-                  <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
-                    Grafik Nutrisi &amp; Aktivitas
-                  </p>
-                  <h3 className="text-xl font-black text-slate-800">
-                    Keseimbangan Energi &amp; Olahraga Mingguan
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-1">
-                    Pantau perbandingan asupan hari ini terhadap target klinis dan progres olahraga 150 menit/minggu (PERKENI &amp; WHO).
-                  </p>
+              {/* Kiri: Interactive Multi-Chart Hub */}
+              <div className="lg:col-span-7 bg-white border border-[#DCE3EC] rounded-2xl p-6 md:p-7 shadow-2xs flex flex-col justify-between gap-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-bold text-[#0284C7] uppercase tracking-widest mb-1">
+                      Interactive Analytics Hub
+                    </p>
+                    <h3 className="text-xl font-extrabold text-[#102A43]">
+                      Grafik Nutrisi, Kalori &amp; Olahraga
+                    </h3>
+                  </div>
+
+                  {/* Switcher 3 Grafik Dinamis */}
+                  <div className="inline-flex rounded-xl bg-[#F0F4F8] p-1 border border-[#DCE3EC] self-start">
+                    {[
+                      { id: "kalori", label: "Tren Kalori" },
+                      { id: "olahraga", label: "Aktivitas Fisik" },
+                      { id: "makro", label: "Target Makro" },
+                    ].map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveChartTab(tab.id)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                          activeChartTab === tab.id
+                            ? "bg-[#102A43] text-white shadow-2xs"
+                            : "text-slate-600 hover:text-[#102A43]"
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                {/* Bar Chart Asupan vs Target */}
-                <div className="space-y-3 bg-slate-50/90 border border-slate-200/70 rounded-2xl p-4">
-                  <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="text-slate-700">Kalori Hari Ini</span>
+                {/* Progress Bar Kalori Hari Ini */}
+                <div className="bg-[#F8FAFC] border border-[#DCE3EC] rounded-2xl p-4 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-bold tabular-nums">
+                    <span className="text-[#102A43]">Asupan Kalori Hari Ini</span>
                     <span className={surplusCal > 0 ? "text-amber-700 font-black" : "text-[#0369A1] font-black"}>
                       {actualCal} / {targetCal} kkal ({calPct}%)
                     </span>
                   </div>
-                  <div className="h-3 rounded-full bg-slate-200 overflow-hidden">
+                  <div className="h-2.5 rounded-full bg-slate-200 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${surplusCal > 0 ? "bg-amber-500" : "bg-[#102A43]"}`}
+                      className={`h-full rounded-full transition-all duration-500 ${surplusCal > 0 ? "bg-amber-500" : "bg-[#0284C7]"}`}
                       style={{ width: `${calPct}%` }}
                     />
                   </div>
+                </div>
 
-                  {/* Grafik Naik-Turun Kalori Realtime (7 Hari Terakhir) */}
-                  {(() => {
-                    const trend = Array.isArray(liveData?.weeklyTrend) && liveData.weeklyTrend.length > 0
-                      ? liveData.weeklyTrend
-                      : [{ label: "Hari Ini", kalori: actualCal, olahraga_menit: weeklyExMin, target_kalori: targetCal }];
-                    const maxVal = Math.max(targetCal * 1.15, ...trend.map((t) => t.kalori || 0), 500);
-                    const w = 360;
-                    const h = 115;
-                    const padX = 24;
-                    const padY = 16;
-                    const usableW = w - padX * 2;
-                    const usableH = h - padY * 2;
-                    const pts = trend.map((pt, idx) => {
-                      const x = trend.length === 1 ? w / 2 : padX + (idx / (trend.length - 1)) * usableW;
-                      const y = padY + usableH - ((pt.kalori || 0) / maxVal) * usableH;
-                      return { ...pt, x, y };
-                    });
-                    const targetY = padY + usableH - (targetCal / maxVal) * usableH;
-                    const polylinePts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-                    const areaPts = pts.length > 1
+                {/* GRAFIK 1: INTERACTIVE AREA/LINE CHART KALORI 7 HARI */}
+                {activeChartTab === "kalori" && (() => {
+                  const maxVal = Math.max(targetCal * 1.2, ...trend.map((t) => t.kalori || 0), 600);
+                  const w = 440;
+                  const h = 175;
+                  const padX = 32;
+                  const padY = 22;
+                  const usableW = w - padX * 2;
+                  const usableH = h - padY * 2;
+                  const pts = trend.map((pt, idx) => {
+                    const x = trend.length === 1 ? w / 2 : padX + (idx / (trend.length - 1)) * usableW;
+                    const y = padY + usableH - ((pt.kalori || 0) / maxVal) * usableH;
+                    return { ...pt, x, y, idx };
+                  });
+                  const targetY = padY + usableH - (targetCal / maxVal) * usableH;
+                  const polylinePts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+                  const areaPts =
+                    pts.length > 1
                       ? `${pts[0].x.toFixed(1)},${(h - padY).toFixed(1)} ${polylinePts} ${pts[pts.length - 1].x.toFixed(1)},${(h - padY).toFixed(1)}`
                       : "";
+                  const activePt = hoveredCalIdx !== null ? pts[hoveredCalIdx] : pts[pts.length - 1];
 
-                    return (
-                      <div className="bg-white rounded-xl p-3 border border-slate-200/80">
-                        <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-[11px] font-black text-slate-700">
-                            Grafik Naik-Turun Kalori (7 Hari Terakhir)
+                  return (
+                    <div className="bg-white rounded-2xl p-4 border border-[#DCE3EC] space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-extrabold text-[#102A43]">
+                          Tren Kalori Masuk (7 Hari Terakhir)
+                        </span>
+                        {activePt && (
+                          <span className="px-2.5 py-1 rounded-lg bg-[#102A43] text-white text-[11px] font-bold tabular-nums">
+                            {activePt.label}: {activePt.kalori} kkal (Target {targetCal})
                           </span>
-                          <span className="text-[10px] font-bold text-[#0369A1]">
-                            Garis putus-putus = Target {targetCal} kkal
-                          </span>
-                        </div>
-                        <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-28 overflow-visible" role="img" aria-label="Grafik tren kalori 7 hari">
-                          {/* Garis Target Kalori */}
-                          <line
-                            x1={padX}
-                            y1={targetY}
-                            x2={w - padX}
-                            y2={targetY}
-                            stroke="#0284C7"
-                            strokeWidth="1.2"
-                            strokeDasharray="4 3"
-                            opacity="0.7"
+                        )}
+                      </div>
+                      <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-44 overflow-visible" role="img" aria-label="Grafik tren kalori 7 hari">
+                        <defs>
+                          <linearGradient id="calAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#0284C7" stopOpacity="0.28" />
+                            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.02" />
+                          </linearGradient>
+                        </defs>
+                        {[0.25, 0.5, 0.75].map((r) => {
+                          const gy = padY + usableH * r;
+                          return <line key={r} x1={padX} y1={gy} x2={w - padX} y2={gy} stroke="#E2E8F0" strokeWidth="1" />;
+                        })}
+                        <line
+                          x1={padX}
+                          y1={targetY}
+                          x2={w - padX}
+                          y2={targetY}
+                          stroke="#0284C7"
+                          strokeWidth="1.5"
+                          strokeDasharray="5 4"
+                        />
+                        {areaPts && <polygon points={areaPts} fill="url(#calAreaGrad)" />}
+                        {pts.length > 1 && (
+                          <polyline
+                            fill="none"
+                            stroke="#102A43"
+                            strokeWidth="2.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            points={polylinePts}
                           />
-                          {/* Area di bawah kurva */}
-                          {areaPts && (
-                            <polygon points={areaPts} fill="#0284C7" opacity="0.12" />
-                          )}
-                          {/* Garis Tren Naik-Turun */}
-                          {pts.length > 1 && (
-                            <polyline
-                              fill="none"
-                              stroke="#102A43"
-                              strokeWidth="2.4"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              points={polylinePts}
-                            />
-                          )}
-                          {/* Titik Data + Label Tanggal & Kalori */}
-                          {pts.map((p, i) => (
-                            <g key={i}>
-                              <circle cx={p.x} cy={p.y} r="3.8" fill="#ffffff" stroke="#102A43" strokeWidth="2" />
-                              <text x={p.x} y={p.y - 7} textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#0f172a">
+                        )}
+                        {pts.map((p) => {
+                          const isHover = hoveredCalIdx === p.idx;
+                          return (
+                            <g
+                              key={p.idx}
+                              onMouseEnter={() => setHoveredCalIdx(p.idx)}
+                              onMouseLeave={() => setHoveredCalIdx(null)}
+                              className="cursor-pointer"
+                            >
+                              <circle cx={p.x} cy={p.y} r="14" fill="transparent" />
+                              <circle
+                                cx={p.x}
+                                cy={p.y}
+                                r={isHover ? "6" : "4.2"}
+                                fill={isHover ? "#0284C7" : "#ffffff"}
+                                stroke="#102A43"
+                                strokeWidth="2.2"
+                              />
+                              <text x={p.x} y={p.y - 10} textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#102A43">
                                 {p.kalori}
                               </text>
-                              <text x={p.x} y={h - 2} textAnchor="middle" fontSize="8" fontWeight="600" fill="#64748b">
+                              <text x={p.x} y={h - 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748B">
                                 {p.label}
                               </text>
                             </g>
-                          ))}
-                        </svg>
+                          );
+                        })}
+                      </svg>
+                    </div>
+                  );
+                })()}
+
+                {/* GRAFIK 2: INTERACTIVE BAR CHART AKTIVITAS OLAHRAGA 7 HARI */}
+                {activeChartTab === "olahraga" && (() => {
+                  const maxMin = Math.max(45, ...trend.map((t) => t.olahraga_menit || 0));
+                  const w = 440;
+                  const h = 175;
+                  const padX = 30;
+                  const padY = 22;
+                  const usableW = w - padX * 2;
+                  const usableH = h - padY * 2;
+                  const barW = Math.min(34, usableW / Math.max(trend.length * 1.6, 1));
+                  const goalY = padY + usableH - (30 / maxMin) * usableH;
+                  const activeEx = hoveredExIdx !== null ? trend[hoveredExIdx] : trend[trend.length - 1];
+
+                  return (
+                    <div className="bg-white rounded-2xl p-4 border border-[#DCE3EC] space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-extrabold text-[#102A43]">
+                          Durasi Olahraga Harian (Target 30 mnt/hari)
+                        </span>
+                        {activeEx && (
+                          <span className="px-2.5 py-1 rounded-lg bg-[#0284C7] text-white text-[11px] font-bold tabular-nums">
+                            {activeEx.label}: {activeEx.olahraga_menit || 0} menit
+                          </span>
+                        )}
                       </div>
-                    );
-                  })()}
+                      <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-44 overflow-visible" role="img" aria-label="Grafik aktivitas olahraga 7 hari">
+                        <line x1={padX} y1={goalY} x2={w - padX} y2={goalY} stroke="#0284C7" strokeWidth="1.5" strokeDasharray="5 4" />
+                        {trend.map((pt, idx) => {
+                          const xCenter = trend.length === 1 ? w / 2 : padX + (idx / (trend.length - 1)) * usableW;
+                          const val = pt.olahraga_menit || 0;
+                          const barH = Math.max(4, (val / maxMin) * usableH);
+                          const y = padY + usableH - barH;
+                          const isHover = hoveredExIdx === idx;
+                          return (
+                            <g
+                              key={idx}
+                              onMouseEnter={() => setHoveredExIdx(idx)}
+                              onMouseLeave={() => setHoveredExIdx(null)}
+                              className="cursor-pointer"
+                            >
+                              <rect
+                                x={xCenter - barW / 2}
+                                y={y}
+                                width={barW}
+                                height={barH}
+                                rx="6"
+                                fill={isHover ? "#0284C7" : val >= 30 ? "#102A43" : "#93C5FD"}
+                              />
+                              <text x={xCenter} y={y - 6} textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#102A43">
+                                {val}m
+                              </text>
+                              <text x={xCenter} y={h - 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748B">
+                                {pt.label}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </svg>
+                    </div>
+                  );
+                })()}
 
-                  {/* Mini Bar Chart 3 Makro */}
-                  <div className="grid grid-cols-3 gap-3 pt-2">
-                    {[
-                      { label: "Karbo", val: actualK, tgt: targetK, color: "bg-[#0284C7]" },
-                      { label: "Protein", val: actualP, tgt: targetP, color: "bg-[#0284C7]" },
-                      { label: "Lemak", val: actualL, tgt: targetL, color: "bg-amber-500" },
-                    ].map((m) => {
-                      const pct = Math.min(100, Math.round((m.val / m.tgt) * 100));
-                      return (
-                        <div key={m.label} className="bg-white rounded-xl p-2.5 border border-slate-200/80">
-                          <div className="flex justify-between text-[11px] font-bold text-slate-600 mb-1">
-                            <span>{m.label}</span>
-                            <span>{pct}%</span>
+                {/* GRAFIK 3: INTERACTIVE GROUPED BAR CHART MAKRO (AKTUAL VS TARGET) */}
+                {activeChartTab === "makro" && (
+                  <div className="bg-white rounded-2xl p-4 border border-[#DCE3EC] space-y-3.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-extrabold text-[#102A43]">Perbandingan Makronutrisi Hari Ini (Gram)</span>
+                      <span className="text-[11px] font-bold text-[#0369A1]">Aktual vs Target Klinis</span>
+                    </div>
+                    <div className="space-y-3">
+                      {[
+                        { label: "Karbohidrat", val: actualK, tgt: targetK, bar: "bg-[#0284C7]" },
+                        { label: "Protein", val: actualP, tgt: targetP, bar: "bg-[#102A43]" },
+                        { label: "Lemak Sehat", val: actualL, tgt: targetL, bar: "bg-amber-500" },
+                      ].map((m) => {
+                        const pct = Math.min(100, Math.round((m.val / m.tgt) * 100));
+                        return (
+                          <div key={m.label} className="space-y-1.5">
+                            <div className="flex justify-between text-xs font-bold tabular-nums">
+                              <span className="text-[#102A43]">{m.label}</span>
+                              <span className="text-slate-600">
+                                <b className="text-[#102A43]">{m.val}g</b> / {m.tgt}g ({pct}%)
+                              </span>
+                            </div>
+                            <div className="h-3 rounded-full bg-slate-100 overflow-hidden">
+                              <div className={`h-full rounded-full ${m.bar} transition-all duration-500`} style={{ width: `${pct}%` }} />
+                            </div>
                           </div>
-                          <div className="h-2 rounded-full bg-slate-100 overflow-hidden mb-1">
-                            <div className={`h-full rounded-full ${m.color}`} style={{ width: `${pct}%` }} />
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-semibold">{m.val}g / {m.tgt}g</div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
+                )}
+
+                {/* Ringkasan Olahraga Mingguan */}
+                <div className="rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] p-4 space-y-2">
+                  <div className="flex items-center justify-between text-xs font-black text-[#102A43] tabular-nums">
+                    <span>Progres Olahraga Mingguan (WHO &amp; PERKENI)</span>
+                    <span className="text-[#0369A1]">{weeklyExMin} / 150 menit ({weeklyExPct}%)</span>
+                  </div>
+                  <div className="h-2 rounded-full bg-[#E0F2FE] overflow-hidden">
+                    <div className="h-full rounded-full bg-[#0284C7] transition-all" style={{ width: `${weeklyExPct}%` }} />
+                  </div>
+                  <p className="text-[11px] text-slate-600 leading-relaxed">
+                    {isOverExercise
+                      ? "Durasi minggu ini >300 menit — pastikan cukup istirahat untuk mencegah hipoglikemia."
+                      : weeklyExMin < 150
+                      ? `Tersisa ${150 - weeklyExMin} menit lagi minggu ini (mis. jalan cepat 30 menit × 5 hari).`
+                      : "Target minimal 150 menit/minggu sudah tercapai!"}
+                  </p>
                 </div>
 
-                {/* Olahraga Mingguan & Saran Jika Kalori Berlebih */}
-                <div className="space-y-3">
-                  <div className="rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] p-4">
-                    <div className="flex items-center justify-between text-xs font-black text-emerald-900 mb-1.5">
-                      <span>Target Olahraga Mingguan (Bebas Atur Jadwal)</span>
-                      <span>{weeklyExMin} / 150 menit</span>
-                    </div>
-                    <div className="h-2.5 rounded-full bg-[#E0F2FE] overflow-hidden mb-2">
-                      <div className="h-full rounded-full bg-[#102A43] transition-all" style={{ width: `${weeklyExPct}%` }} />
-                    </div>
-                    <p className="text-[11px] text-[#102A43] leading-relaxed">
-                      {weeklyExMin < 150
-                        ? `Tersisa ${150 - weeklyExMin} menit lagi untuk mencapai anjuran minimal 150 menit/minggu (misal 30 menit × 5 hari atau sesuai jadwalmu).`
-                        : "Target minimal 150 menit/minggu sudah tercapai! Pertahankan ritme yang nyaman untuk tubuh."}
+                {surplusCal > 0 && (
+                  <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900">
+                    <p className="font-black mb-1">
+                      Kalori berlebih +{surplusCal} kkal — Saran Aktivitas Penyeimbang:
                     </p>
-                    <p className="text-[11px] text-slate-600 mt-1.5">
-                      <strong>Batas Aman:</strong>{" "}
-                      {isOverExercise
-                        ? "Durasi olahraga minggu ini sudah di atas 300 menit — pastikan cukup istirahat agar tidak kelelahan atau hipoglikemia."
-                        : "Hindari olahraga berlebihan (>300 menit/minggu atau intensitas berat mendadak) agar terhindar dari kelelahan dan risiko gula darah drop."}
+                    <p className="text-[11px] leading-relaxed">
+                      Jalan Kaki Cepat (~{Math.max(15, Math.min(60, Math.round(surplusCal / 5)))} mnt) atau Bersepeda Santai (~{Math.max(15, Math.min(50, Math.round(surplusCal / 6)))} mnt).
                     </p>
                   </div>
-
-                  {surplusCal > 0 && (
-                    <div className="rounded-2xl bg-amber-50 border border-amber-200 p-4 text-xs text-amber-900">
-                      <p className="font-black mb-1">
-                        Kalori hari ini berlebih +{surplusCal} kkal — Rekomendasi Aktivitas Penyeimbang:
-                      </p>
-                      <p className="text-[11px] leading-relaxed">
-                        Kamu bisa memilih salah satu aktivitas ringan–sedang berikut secara bertahap: <strong>Jalan Kaki Cepat</strong> (~{Math.max(15, Math.min(60, Math.round(surplusCal / 5)))} menit), <strong>Bersepeda Santai</strong> (~{Math.max(15, Math.min(50, Math.round(surplusCal / 6)))} menit), atau <strong>Senam / Aerobik Ringan</strong> (~{Math.max(15, Math.min(45, Math.round(surplusCal / 5.5)))} menit).
-                      </p>
-                    </div>
-                  )}
-                </div>
+                )}
               </div>
 
-              {/* Kanan: Isi Piringku (Kemenkes RI) & Referensi Porsi Harian */}
-              <div className="lg:col-span-5 bg-white  border border-[#DCE3EC] rounded-xl p-6 md:p-7 shadow-xs flex flex-col justify-between gap-4">
+              {/* Kanan: Interactive Isi Piringku & Pembagian Kalori 3J */}
+              <div className="lg:col-span-5 bg-white border border-[#DCE3EC] rounded-2xl p-6 md:p-7 shadow-2xs flex flex-col justify-between gap-4">
                 <div>
-                  <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
-                    Panduan Kemenkes RI
+                  <p className="text-[11px] font-bold text-[#0284C7] uppercase tracking-widest mb-1">
+                    Panduan Interaktif Kemenkes RI
                   </p>
-                  <h3 className="text-xl font-black text-slate-800">
+                  <h3 className="text-xl font-extrabold text-[#102A43]">
                     Isi Piringku &amp; Porsi Harian
                   </h3>
                   <p className="text-xs text-slate-500 mt-1">
-                    Acuan porsi sekali makan (Isi Piringku) dan pembagian energi harian 3J (PERKENI 2021).
+                    Arahkan kursor atau klik bagian piring untuk melihat fungsi klinisnya.
                   </p>
                 </div>
 
-                {/* Visual Piring SVG + Legenda */}
-                <div className="flex flex-col sm:flex-row items-center gap-4 bg-slate-50/90 border border-slate-200/70 rounded-2xl p-4">
+                <div className="flex flex-col sm:flex-row items-center gap-4 bg-[#F8FAFC] border border-[#DCE3EC] rounded-2xl p-4">
                   <svg viewBox="0 0 160 160" className="w-36 h-36 shrink-0" role="img" aria-label="Diagram Isi Piringku Kemenkes RI">
                     <circle cx="80" cy="80" r="76" fill="#ffffff" stroke="#cbd5e1" strokeWidth="3" />
-                    {/* Kiri Atas: Sayuran (1/3 piring = 120 deg: 150..270) */}
-                    <path d="M80,80 L80,10 A70,70 0 0,0 19.4,115 Z" fill="#0284C7" opacity="0.88" />
-                    {/* Kiri Bawah: Buah (1/6 piring = 60 deg: 90..150) */}
-                    <path d="M80,80 L19.4,115 A70,70 0 0,0 80,150 Z" fill="#f59e0b" opacity="0.88" />
-                    {/* Kanan Atas: Makanan Pokok (1/3 piring = 120 deg) */}
-                    <path d="M80,80 L80,10 A70,70 0 0,1 140.6,115 Z" fill="#0ea5e9" opacity="0.82" />
-                    {/* Kanan Bawah: Lauk Pauk (1/6 piring = 60 deg) */}
-                    <path d="M80,80 L140.6,115 A70,70 0 0,1 80,150 Z" fill="#f97316" opacity="0.85" />
-                    <circle cx="80" cy="80" r="70" fill="none" stroke="#ffffff" strokeWidth="2.5" />
-                    <line x1="80" y1="10" x2="80" y2="150" stroke="#ffffff" strokeWidth="2.5" />
-                    <line x1="80" y1="80" x2="19.4" y2="115" stroke="#ffffff" strokeWidth="2" />
-                    <line x1="80" y1="80" x2="140.6" y2="115" stroke="#ffffff" strokeWidth="2" />
+                    {plateSlices.map((s) => {
+                      const isSel = activePlate.id === s.id;
+                      return (
+                        <path
+                          key={s.id}
+                          d={s.d}
+                          fill={s.color}
+                          opacity={isSel ? 1 : 0.72}
+                          className="cursor-pointer transition-opacity"
+                          onMouseEnter={() => setHoveredPlateSlice(s.id)}
+                          onClick={() => setHoveredPlateSlice(s.id)}
+                        />
+                      );
+                    })}
+                    <circle cx="80" cy="80" r="70" fill="none" stroke="#ffffff" strokeWidth="2.5" pointerEvents="none" />
+                    <line x1="80" y1="10" x2="80" y2="150" stroke="#ffffff" strokeWidth="2.5" pointerEvents="none" />
+                    <line x1="80" y1="80" x2="19.4" y2="115" stroke="#ffffff" strokeWidth="2" pointerEvents="none" />
+                    <line x1="80" y1="80" x2="140.6" y2="115" stroke="#ffffff" strokeWidth="2" pointerEvents="none" />
                   </svg>
-                  <div className="space-y-2 text-xs w-full">
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-[#0284C7] shrink-0" />
-                      <span className="font-bold text-slate-700">Sayuran &amp; Lalapan (⅓ piring)</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-amber-500 shrink-0" />
-                      <span className="font-bold text-slate-700">Buah Segar (⅙ piring)</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-sky-500 shrink-0" />
-                      <span className="font-bold text-slate-700">Makanan Pokok GI Rendah (⅓ piring)</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-3 h-3 rounded-full bg-orange-500 shrink-0" />
-                      <span className="font-bold text-slate-700">Lauk Pauk Protein (⅙ piring)</span>
-                    </div>
+
+                  <div className="space-y-1.5 text-xs w-full">
+                    {plateSlices.map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onMouseEnter={() => setHoveredPlateSlice(s.id)}
+                        onClick={() => setHoveredPlateSlice(s.id)}
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
+                          activePlate.id === s.id ? "bg-[#E0F2FE] text-[#102A43]" : "hover:bg-white text-slate-700"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 font-bold">
+                          <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: s.color }} />
+                          <span>{s.label}</span>
+                        </span>
+                        <span className="text-[11px] font-extrabold text-[#0369A1]">{s.portion}</span>
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                {/* Referensi Pembagian Porsi Harian */}
-                <div>
-                  <p className="text-[11px] font-black text-slate-500 uppercase tracking-wider mb-2">
-                    Referensi Pembagian Kalori Harian ({targetCal} kkal)
+                {/* Detail Slice Aktif */}
+                <div className="rounded-xl bg-[#F0F4F8] border border-[#BAE6FD] p-3.5 text-xs">
+                  <p className="font-extrabold text-[#102A43]">
+                    {activePlate.label} ({activePlate.portion})
                   </p>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
+                  <p className="text-slate-600 mt-0.5 leading-relaxed">{activePlate.desc}</p>
+                </div>
+
+                <div>
+                  <p className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+                    Pembagian Kalori Harian ({targetCal} kkal)
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 text-xs tabular-nums">
                     {[
                       { name: "Sarapan (25%)", kal: Math.round(targetCal * 0.25) },
                       { name: "Makan Siang (30%)", kal: Math.round(targetCal * 0.30) },
                       { name: "Makan Malam (25%)", kal: Math.round(targetCal * 0.25) },
                       { name: "2x Selingan (20%)", kal: Math.round(targetCal * 0.20) },
                     ].map((ref) => (
-                      <div key={ref.name} className="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2 flex items-center justify-between">
+                      <div key={ref.name} className="rounded-xl bg-[#F8FAFC] border border-[#DCE3EC] px-3 py-2 flex items-center justify-between">
                         <span className="font-bold text-slate-700">{ref.name}</span>
-                        <span className="font-black text-[#0369A1]">{ref.kal} kkal</span>
+                        <span className="font-extrabold text-[#0369A1]">{ref.kal} kkal</span>
                       </div>
                     ))}
                   </div>

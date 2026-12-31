@@ -328,26 +328,26 @@ export default function ProgressTrackerPage() {
   };
 
   return (
-    <div className="relative min-h-screen py-8 px-4 sm:px-6 lg:px-8 bg-[#EAE4D7]">
+    <div className="relative min-h-screen py-8 px-4 sm:px-6 lg:px-8 bg-[#F6F8FB]">
       <div className="max-w-7xl mx-auto">
 
         {/* BAR ATAS: JUDUL & NAVIGATOR TANGGAL BUKU */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-900/10 text-amber-950 text-xs font-black uppercase tracking-wider mb-1.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] text-xs font-black uppercase tracking-wider mb-1.5">
               <BookOpen className="w-3.5 h-3.5" />
               <span>Buku Jurnal Harian 3J</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-black text-stone-900 tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-black text-[#102A43] tracking-tight">
               Jurnal Makan &amp; Aktivitas Harian
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 bg-white/90 border border-stone-300 rounded-2xl p-2 shadow-xs self-start md:self-auto">
+          <div className="flex items-center gap-2 bg-white border border-[#DCE3EC] rounded-2xl p-2 shadow-xs self-start md:self-auto">
             <button
               type="button"
               onClick={() => shiftDate(-1)}
-              className="w-8 h-8 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-xl bg-[#F0F4F8] hover:bg-[#E0F2FE] text-[#102A43] flex items-center justify-center transition cursor-pointer"
               title="Buka Lembaran Hari Sebelumnya"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -361,7 +361,7 @@ export default function ProgressTrackerPage() {
             <button
               type="button"
               onClick={() => shiftDate(1)}
-              className="w-8 h-8 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 flex items-center justify-center transition cursor-pointer"
+              className="w-8 h-8 rounded-xl bg-[#F0F4F8] hover:bg-[#E0F2FE] text-[#102A43] flex items-center justify-center transition cursor-pointer"
               title="Buka Lembaran Hari Berikutnya"
             >
               <ChevronRight className="w-4 h-4" />
@@ -378,18 +378,18 @@ export default function ProgressTrackerPage() {
           </div>
         </div>
 
-        {/* SAMPUL BUKU KULIT & BUKU TERBUKA 2 HALAMAN (OPEN BOOK SPREAD) */}
+        {/* SAMPUL BUKU CLINICAL NAVY & BUKU TERBUKA 2 HALAMAN */}
         <div
-          className="bg-[#5C4033] p-2.5 sm:p-4 rounded-[2.2rem] shadow-[0_28px_70px_rgba(41,25,15,0.28)] border-b-8 border-[#3E2723] relative"
+          className="bg-[#102A43] p-2.5 sm:p-4 rounded-[2.2rem] shadow-[0_24px_60px_rgba(16,42,67,0.18)] border-b-8 border-[#0B192C] relative"
         >
           {/* Pita Pembatas Buku */}
-          <div className="hidden sm:flex absolute -top-2 right-14 z-30 items-center gap-1 bg-rose-700 text-white px-3 py-1.5 rounded-b-xl shadow-md text-[10px] font-black uppercase tracking-wider">
+          <div className="hidden sm:flex absolute -top-2 right-14 z-30 items-center gap-1 bg-[#0284C7] text-white px-3 py-1.5 rounded-b-xl shadow-md text-[10px] font-black uppercase tracking-wider">
             <Bookmark className="w-3 h-3" />
             <span>{dateInfo.tanggal} {dateInfo.bulan.slice(0, 3)}</span>
           </div>
 
           <div
-            className="grid grid-cols-1 lg:grid-cols-2 bg-[#FCF9F2] rounded-[1.7rem] overflow-hidden relative shadow-inner"
+            className="grid grid-cols-1 lg:grid-cols-2 bg-white rounded-[1.7rem] overflow-hidden relative shadow-inner"
             style={{ perspective: "2200px" }}
           >
             {/* LEMBARAN KERTAS MELENTIK SAAT PINDAH TANGGAL (HANYA KERTASNYA, BUKAN BUKUNYA) */}
@@ -748,8 +748,8 @@ export default function ProgressTrackerPage() {
                     </form>
 
                     {/* Form Catat Olahraga */}
-                    <form onSubmit={handleAddActivity} className="bg-white/95 rounded-2xl border border-stone-300/80 p-4 space-y-2.5 shadow-xs">
-                      <p className="text-xs font-black text-orange-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <form onSubmit={handleAddActivity} className="bg-white rounded-2xl border border-[#DCE3EC] p-4 space-y-2.5 shadow-xs">
+                      <p className="text-xs font-black text-[#0284C7] uppercase tracking-wider flex items-center gap-1.5">
                         <Activity className="w-3.5 h-3.5" />
                         <span>Catat Aktivitas Fisik</span>
                       </p>
