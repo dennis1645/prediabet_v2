@@ -615,12 +615,91 @@ export default function LandingPage() {
       >
         <Reveal>
         <div className="bg-white border border-[#DCE3EC] rounded-2xl p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
-          <div className="w-full lg:w-5/12 flex justify-center">
-            <img
-              src="/hp-mockup-v2.jpg"
-              alt="Aplikasi PrediaBeat Mobile Mockup"
-              className="w-64 sm:w-72 md:w-80 rounded-2xl object-contain"
-            />
+          <div className="w-full lg:w-5/12 flex justify-center relative py-2">
+            {/* Soft Clinical Backdrop */}
+            <div className="absolute inset-4 rounded-3xl bg-gradient-to-br from-[#E0F2FE] via-[#F0F4F8] to-[#DBEAFE] pointer-events-none" />
+
+            {/* Realistic Coded Smartphone Mockup (No Blurry AI Image) */}
+            <div className="relative z-10 w-[276px] sm:w-[292px] rounded-[42px] bg-[#0B192C] p-2.5 shadow-[0_25px_55px_-15px_rgba(16,42,67,0.38)] border-[3px] border-[#1E3A5F]">
+              {/* Dynamic Island Notch */}
+              <div className="w-24 h-5 bg-[#071324] rounded-full mx-auto mb-1.5 flex items-center justify-end pr-2">
+                <span className="w-2 h-2 rounded-full bg-[#0284C7]/60" />
+              </div>
+
+              {/* Screen */}
+              <div className="rounded-[32px] bg-[#F6F8FB] overflow-hidden border border-white/10">
+                {/* Mobile Topbar */}
+                <div className="bg-gradient-to-r from-[#102A43] to-[#0369A1] px-4 py-3.5 text-white flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <img src="/WajahMaskot2.png" alt="PrediaBeat" className="w-6 h-6 object-contain" />
+                    <div>
+                      <p className="text-xs font-extrabold leading-none">PrediaBeat</p>
+                      <p className="text-[9px] text-[#BAE6FD] mt-0.5">Pendamping 3J Harian</p>
+                    </div>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-white/15 text-[9px] font-bold">
+                    Live 3J
+                  </span>
+                </div>
+
+                <div className="p-3.5 space-y-3">
+                  {/* Health Score Card */}
+                  <div className="bg-white rounded-2xl p-3.5 border border-[#DCE3EC] shadow-2xs">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+                          Health Score Minggu Ini
+                        </p>
+                        <p className="text-2xl font-black text-[#102A43] leading-tight mt-0.5 tabular-nums">
+                          88 <span className="text-xs font-bold text-slate-400">/100</span>
+                        </p>
+                      </div>
+                      <span className="px-2 py-1 rounded-lg bg-[#E0F2FE] text-[#0369A1] text-[9px] font-extrabold">
+                        Stabil &amp; Baik
+                      </span>
+                    </div>
+
+                    <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-center tabular-nums">
+                      <div className="rounded-lg bg-[#F6F8FB] p-1.5 border border-[#DCE3EC]">
+                        <p className="text-[8px] font-bold text-slate-400">KALORI 3J</p>
+                        <p className="text-[11px] font-extrabold text-[#0284C7]">90%</p>
+                      </div>
+                      <div className="rounded-lg bg-[#F6F8FB] p-1.5 border border-[#DCE3EC]">
+                        <p className="text-[8px] font-bold text-slate-400">OLAHRAGA</p>
+                        <p className="text-[11px] font-extrabold text-[#102A43]">150m</p>
+                      </div>
+                      <div className="rounded-lg bg-[#F6F8FB] p-1.5 border border-[#DCE3EC]">
+                        <p className="text-[8px] font-bold text-slate-400">CATATAN</p>
+                        <p className="text-[11px] font-extrabold text-[#102A43]">5/5 hr</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Jadwal Makan 3J */}
+                  <div className="bg-white rounded-2xl p-3 border border-[#DCE3EC] space-y-2">
+                    <p className="text-[9px] font-extrabold uppercase tracking-wider text-[#0284C7]">
+                      Jadwal Makan 3J Hari Ini
+                    </p>
+                    <div className="flex items-center justify-between text-[11px] pb-1.5 border-b border-slate-100">
+                      <span className="font-bold text-[#102A43]">🌅 Sarapan · Bubur Oat</span>
+                      <span className="text-[10px] font-bold text-[#0284C7]">07:00 ✓</span>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-bold text-[#102A43]">☀️ Siang · Pepes Ikan</span>
+                      <span className="text-[10px] font-semibold text-slate-500">12:30</span>
+                    </div>
+                  </div>
+
+                  {/* Mini Sahabat Predi AI */}
+                  <div className="rounded-2xl bg-[#102A43] text-white p-3 flex items-center gap-2.5">
+                    <img src="/WajahMaskot2.png" alt="AI" className="w-7 h-7 object-contain shrink-0" />
+                    <p className="text-[10px] leading-snug text-slate-200">
+                      <b className="text-[#7DD3FC]">Sahabat Predi:</b> Asupan GI rendah hari ini aman. Target kalori 1.850 kkal terjaga!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="w-full lg:w-7/12 space-y-5 text-left">
