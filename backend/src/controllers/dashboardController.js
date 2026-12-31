@@ -109,38 +109,34 @@ export function getDashboard(req, res) {
       weeklyLogs.reduce((sum, l) => sum + (parseFloat(l.duration_minutes) || 0), 0)
     );
 
+    // Hitung Health Score (Model 3 Pilar Klinis — MCDA Weighted Sum)
+    // Referensi: PERKENI (2021), WHO (2020), DPP (Knowler et al., 2002), & Burke et al. (2011)
+    // Rumus: 0.50 * Kepatuhan Kalori/3J + 0.30 * Aktivitas Fisik (150 mnt/mgg) + 0.20 * Konsistensi (>=5 hr/mgg)
     const targetKal = analysis.target_kalori || 1850;
     let avgAdherence = 0;
-    let foodQuality = 0;
 
     if (daysLogged > 0) {
       const adherenceList = activeLogs.map((l) => {
         if (l.meal_plan_adherence_percent > 0) return Math.min(100, l.meal_plan_adherence_percent);
         if ((l.actual_kalori || 0) > 0) {
           const diffRatio = Math.abs(l.actual_kalori - targetKal) / Math.max(targetKal, 1);
-          return Math.max(40, Math.round((1 - Math.min(diffRatio, 0.6)) * 100));
+          return Math.max(0, Math.round((1 - Math.min(diffRatio, 1)) * 100));
         }
-        return 70;
+        return 0;
       });
       avgAdherence = Math.round(adherenceList.reduce((a, b) => a + b, 0) / adherenceList.length);
-
-      const sweetAvg =
-        activeLogs.reduce((sum, l) => sum + (parseFloat(l.sweet_drink_count) || 0), 0) / daysLogged;
-      const baseQuality = (avgAdherence / 100) * 9.5 - Math.min(sweetAvg * 1.2, 3);
-      foodQuality = Math.max(4.0, Math.min(10.0, Math.round(baseQuality * 10) / 10));
     }
+
+    const exerciseScore = Math.min(totalExerciseMinutes / 150, 1) * 100;
+    const consistencyScore = Math.min(daysLogged / 5, 1) * 100;
+    const foodQuality = Math.round((avgAdherence / 10) * 10) / 10;
 
     const scoreVal =
       daysLogged === 0
         ? 0
         : Math.min(
             100,
-            Math.round(
-              (Math.min(daysLogged, 7) / 7) * 25 +
-                (avgAdherence / 100) * 35 +
-                Math.min(totalExerciseMinutes / 150, 1) * 25 +
-                (foodQuality / 10) * 15
-            )
+            Math.round(0.5 * avgAdherence + 0.3 * exerciseScore + 0.2 * consistencyScore)
           );
 
     let scoreStatus = "Belum Ada Catatan Minggu Ini";
@@ -173,7 +169,12 @@ export function getDashboard(req, res) {
         avg_adherence: avgAdherence,
         total_exercise_minutes: totalExerciseMinutes,
       },
-      breakdown: { food_quality: foodQuality },
+      breakdown: {
+        food_quality: foodQuality,
+        calorie_adherence_50: Math.round(0.5 * avgAdherence),
+        exercise_30: Math.round(0.3 * exerciseScore),
+        consistency_20: Math.round(0.2 * consistencyScore),
+      },
     };
     analysis.weekly_insight = {
       message: insightMsg,
