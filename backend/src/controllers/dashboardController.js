@@ -150,12 +150,40 @@ export function getDashboard(req, res) {
       else scoreStatus = "Perlu Konsistensi";
 
       insightMsg = `Tercatat ${daysLogged} hari log aktif pada minggu ini dengan rata-rata kepatuhan ${avgAdherence}% dan total aktivitas fisik ${totalExerciseMinutes} menit.`;
+
+      const todayCal = Math.round(todayLog?.actual_kalori || 0);
+      const exercisePct = Math.min(100, Math.round((totalExerciseMinutes / 150) * 100));
+      const consistencyPct = Math.min(100, Math.round((daysLogged / 5) * 100));
+
+      const pillarGaps = [];
+      if (avgAdherence < 85) {
+        const calGapMsg =
+          todayCal < targetKal * 0.6
+            ? `Kepatuhan kalori & pola 3J minggu ini baru ${avgAdherence}% (hari ini ${todayCal}/${targetKal} kkal). Lengkapi catatan makan utama & selingan di Jurnal Harian agar mendekati target.`
+            : `Kepatuhan kalori & pola 3J minggu ini ${avgAdherence}%. Pertahankan porsi sesuai target ${targetKal} kkal/hari agar skor pilar utama (50%) semakin optimal.`;
+        pillarGaps.push({ pct: avgAdherence, msg: calGapMsg });
+      }
       if (totalExerciseMinutes < 150) {
-        priorities.push(
-          `Tambahkan ${150 - totalExerciseMinutes} menit aktivitas fisik ringan-sedang minggu ini untuk mencapai target 150 menit/minggu PERKENI.`
-        );
-      } else {
-        priorities.push("Target 150 menit olahraga mingguan sudah tercapai! Pertahankan konsistensi Anda.");
+        const remMin = 150 - totalExerciseMinutes;
+        const estDays = Math.max(1, Math.ceil(remMin / 30));
+        pillarGaps.push({
+          pct: exercisePct,
+          msg: `Aktivitas fisik minggu ini ${totalExerciseMinutes}/150 menit. Tambahkan ${remMin} menit (mis. jalan cepat 30 menit × ${estDays} hari) untuk mencapai target PERKENI & WHO.`,
+        });
+      }
+      if (daysLogged < 5) {
+        const remDays = 5 - daysLogged;
+        pillarGaps.push({
+          pct: consistencyPct,
+          msg: `Konsistensi pencatatan baru ${daysLogged}/5 hari minggu ini. Catat jurnal ${remDays} hari lagi agar pilar pemantauan diri mencapai poin penuh.`,
+        });
+      }
+
+      pillarGaps.sort((a, b) => a.pct - b.pct);
+      for (const g of pillarGaps) priorities.push(g.msg);
+
+      if (priorities.length === 0) {
+        priorities.push("Ketiga pilar (Kalori 3J, Aktivitas 150 menit, dan Konsistensi 5 hari) sudah optimal! Pertahankan ritme sehat Anda.");
       }
     } else {
       priorities.push("Catat menu makan hari ini di Dashboard atau Jurnal Harian untuk mengaktifkan perhitungan Health Score.");

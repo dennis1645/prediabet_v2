@@ -555,140 +555,110 @@ export default function DashboardPage() {
         </section>
 
         {/* ========================================================= */}
-        {/* 5. NUTRITION CONTROL CENTER & ASIDE (Sesuai dashboard.html) */}
+        {/* 5. NUTRITION CONTROL CENTER & SAHABAT PREDI AI            */}
         {/* ========================================================= */}
-        <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-          
-          {/* Kiri (2 Kolom): Target Makro & Pola Makan */}
-          <div className="lg:col-span-2 bg-white  border border-[#DCE3EC] rounded-xl p-6 md:p-8 shadow-xs">
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-7">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+          {/* Kiri (8 Kolom): Target Makro & Pola Makan */}
+          <div className="lg:col-span-8 bg-white border border-[#DCE3EC] rounded-2xl p-6 md:p-7 shadow-2xs flex flex-col justify-between gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-black text-[#0284C7] uppercase tracking-widest mb-1">
+                <p className="text-[11px] font-bold text-[#0284C7] uppercase tracking-widest mb-1">
                   Nutrition Control Center
                 </p>
-                <h2 className="text-2xl font-black text-slate-800">Target Makro & Pola Makan</h2>
-                <p className="text-sm text-slate-500 mt-1 max-w-2xl">
-                  Pantau komposisi target harian dan pengaturan diet/pola makan yang sedang aktif.
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#102A43]">
+                  Target Makro &amp; Pola Makan
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  Komposisi makronutrien harian serta pengaturan frekuensi &amp; jenis diet aktif Anda.
                 </p>
               </div>
-              <div className="inline-flex items-center gap-2 bg-white border border-slate-200/80 rounded-2xl px-4 py-2 text-xs font-extrabold text-slate-600 shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#0284C7] animate-pulse"></span>
-                <span>Live Profile</span>
-              </div>
+              <span className="inline-flex items-center gap-2 bg-[#F0F4F8] border border-[#BAE6FD] rounded-full px-3.5 py-1.5 text-xs font-bold text-[#0369A1] self-start">
+                <span className="w-2 h-2 rounded-full bg-[#0284C7] animate-pulse" />
+                Live Profile
+              </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-              {/* Pola Waktu Makan */}
-              <div className="rounded-3xl bg-slate-50/80 border border-slate-200/70 p-5">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white text-[#0284C7] flex items-center justify-center text-xl shadow-xs shrink-0">
-                    <Clock className="w-6 h-6 text-[#0284C7]" />
+            {/* 2 Baris Pengaturan Pola & Diet */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-2xl bg-[#F8FAFC] border border-[#DCE3EC] p-4 space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#102A43] text-white flex items-center justify-center shrink-0">
+                      <Clock className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Pola Waktu Makan</p>
+                      <h3 className="font-extrabold text-[#102A43] text-sm sm:text-base leading-tight">
+                        {!analysis.pola_waktu_makan || analysis.pola_waktu_makan === "makan_biasa"
+                          ? "Makan Biasa Teratur (3J)"
+                          : String(analysis.pola_waktu_makan).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+                      </h3>
+                    </div>
                   </div>
-                  <div className="flex-1">
-                    <p className="text-xs font-black text-slate-400 uppercase tracking-wider mb-1">
-                      Pola Waktu Makan
-                    </p>
-                    <h3 className="font-black text-slate-800 text-lg">
-                      {!analysis.pola_waktu_makan || analysis.pola_waktu_makan === "makan_biasa"
-                        ? "Pola Makan Teratur (3J)"
-                        : String(analysis.pola_waktu_makan).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {analysis.frekuensi_makan || "3 kali makan utama + 2 kali selingan sehat."}
-                    </p>
-                    <div className="mt-3">
+                  <button
+                    type="button"
+                    onClick={() => setEditingFreq((v) => !v)}
+                    className="text-[11px] bg-white border border-[#DCE3EC] hover:border-[#0284C7] text-[#102A43] font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer shrink-0"
+                  >
+                    {editingFreq ? "Tutup" : "Ubah"}
+                  </button>
+                </div>
+                <p className="text-xs text-slate-500">
+                  {analysis.frekuensi_makan || "3 kali makan utama + 2 kali selingan sehat."}
+                </p>
+                {editingFreq && (
+                  <div className="pt-2 border-t border-slate-200/80 grid grid-cols-1 gap-1.5">
+                    {[
+                      { id: "normal_3j", label: "3x Utama + 2x Selingan (Normal 3J)" },
+                      { id: "3_kali", label: "3x Makan Utama (Tanpa Selingan)" },
+                      { id: "2_kali", label: "2x Makan Utama + 1x Selingan" },
+                      { id: "2_kali_ketat", label: "2x Makan Utama (Tanpa Selingan)" },
+                    ].map((opt) => (
                       <button
+                        key={opt.id}
                         type="button"
-                        onClick={() => setEditingFreq((v) => !v)}
-                        className="text-[11px] bg-white border border-slate-200 text-slate-700 font-black px-3.5 py-1.5 rounded-xl hover:bg-slate-100 transition shadow-2xs cursor-pointer"
+                        disabled={savingFreq}
+                        onClick={() => handleUpdateFrequency(opt.id)}
+                        className={`text-left px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                          (analysis.meal_frequency || "normal_3j") === opt.id
+                            ? "bg-[#0284C7] text-white border-[#0284C7]"
+                            : "bg-white text-slate-700 border-[#DCE3EC] hover:bg-[#F0F4F8]"
+                        }`}
                       >
-                        {editingFreq ? "Tutup Pilihan" : "Ubah Frekuensi Makan"}
+                        {opt.label}
                       </button>
-                    </div>
-                    {editingFreq && (
-                      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {[
-                          { id: "normal_3j", label: "3x Utama + 2x Selingan (Normal 3J)" },
-                          { id: "3_kali", label: "3x Makan Utama (Tanpa Selingan)" },
-                          { id: "2_kali", label: "2x Makan Utama + 1x Selingan" },
-                          { id: "2_kali_ketat", label: "2x Makan Utama (Tanpa Selingan)" },
-                        ].map((opt) => (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            disabled={savingFreq}
-                            onClick={() => handleUpdateFrequency(opt.id)}
-                            className={`text-left px-3 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                              (analysis.meal_frequency || "normal_3j") === opt.id
-                                ? "bg-[#0284C7] text-white border-teal-600"
-                                : "bg-white text-slate-700 border-slate-200 hover:bg-[#F0F4F8]"
-                            }`}
-                          >
-                            {opt.label}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                    ))}
                   </div>
-                </div>
+                )}
               </div>
 
-              {/* Diet Aktif */}
-              <div className="rounded-3xl bg-[#F0F4F8] border border-[#DCE3EC] p-5">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white text-[#0284C7] flex items-center justify-center text-xl shadow-xs">
-                    <Utensils className="w-6 h-6 text-[#0284C7]" />
-                  </div>
-                  <div className="flex-1">
-                    <p className="text-xs font-black text-[#0284C7] uppercase tracking-wider mb-1">
-                      Diet Aktif
-                    </p>
-                    <h3 className="font-black text-slate-800 text-lg">{analysis.active_diet_label || "Diet Mediterania"}</h3>
-                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                      Pola makan seimbang kaya asam lemak tak jenuh dan serat larut penahan glukosa.
-                    </p>
-                    <div className="flex flex-wrap gap-2 mt-4">
-                      <Link
-                        to="/diet"
-                        className="text-[11px] bg-white border border-[#BAE6FD] text-[#0369A1] font-black px-3.5 py-1.5 rounded-xl hover:bg-[#F0F4F8] transition shadow-2xs"
-                      >
-                        Ganti Program Diet
-                      </Link>
+              <div className="rounded-2xl bg-[#F8FAFC] border border-[#DCE3EC] p-4 space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#0284C7] text-white flex items-center justify-center shrink-0">
+                      <Utensils className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-bold text-[#0284C7] uppercase tracking-wider">Diet Aktif</p>
+                      <h3 className="font-extrabold text-[#102A43] text-sm sm:text-base leading-tight">
+                        {analysis.active_diet_label || "Pola Seimbang 3J"}
+                      </h3>
                     </div>
                   </div>
+                  <Link
+                    to="/diet"
+                    className="text-[11px] bg-white border border-[#DCE3EC] hover:border-[#0284C7] text-[#0369A1] font-bold px-3 py-1.5 rounded-lg transition-colors shrink-0"
+                  >
+                    Ganti
+                  </Link>
                 </div>
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Pola makan seimbang kaya serat larut &amp; indeks glikemik rendah untuk menjaga kurva glukosa.
+                </p>
               </div>
             </div>
 
-            {/* Catatan Adaptasi Box (Sesuai dashboard.html) */}
-            {analysis.catatan_pola_makan && (
-              <div className="rounded-3xl bg-amber-50/80 border border-amber-200/80 p-5 mb-7">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white text-amber-600 flex items-center justify-center shadow-xs shrink-0">
-                    <Lightbulb className="w-5 h-5 text-amber-600" />
-                  </div>
-                  <div>
-                    <h4 className="text-sm font-black text-amber-900 mb-2">Catatan Adaptasi Klinis</h4>
-                    <ul className="space-y-1.5">
-                      {analysis.catatan_pola_makan.map((catatan, i) => {
-                        const displayNote =
-                          !analysis.active_diet && typeof catatan === "string" && catatan.startsWith("Diet ")
-                            ? "Pola seimbang 3J standar aktif: Atur jadwal teratur, jumlah kalori terukur, dan pilih jenis makanan rendah indeks glikemik."
-                            : catatan;
-                        return (
-                          <li key={i} className="text-xs text-amber-800 leading-relaxed flex items-start gap-2">
-                            <span className="text-amber-500 font-bold">•</span>
-                            <span>{displayNote}</span>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* 3 Makronutrien Bar Cards (Realisasi Tercatat vs Target Harian) */}
+            {/* 3 Makronutrien Bar Cards */}
             {(() => {
               const actualKarbo = Math.round(liveData.todayLog?.actual_karbo || 0);
               const actualProtein = Math.round(liveData.todayLog?.actual_protein || 0);
@@ -701,100 +671,108 @@ export default function DashboardPage() {
               const lemakProgress = Math.min(100, Math.round((actualLemak / targetLemak) * 100));
 
               return (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="rounded-3xl bg-white border border-slate-200/80 p-5 shadow-2xs">
-                    <div className="flex justify-between items-end mb-2">
-                      <div>
-                        <p className="text-xs font-black text-slate-400 uppercase tracking-wider">Karbohidrat Hari Ini</p>
-                        <h4 className="text-2xl font-black text-slate-800">
-                          {actualKarbo}g <span className="text-sm font-bold text-slate-400">/ {targetKarbo}g</span>
-                        </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 tabular-nums">
+                  {[
+                    { label: "Karbohidrat", val: actualKarbo, tgt: targetKarbo, prog: karboProgress, share: karboPct, bar: "bg-[#0284C7]" },
+                    { label: "Protein", val: actualProtein, tgt: targetProtein, prog: proteinProgress, share: proteinPct, bar: "bg-[#102A43]" },
+                    { label: "Lemak Sehat", val: actualLemak, tgt: targetLemak, prog: lemakProgress, share: lemakPct, bar: "bg-amber-500" },
+                  ].map((m) => (
+                    <div key={m.label} className="rounded-2xl bg-[#F8FAFC] border border-[#DCE3EC] p-4">
+                      <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                        <span>{m.label}</span>
+                        <span className="text-[#0369A1] font-extrabold">{m.prog}%</span>
                       </div>
-                      <span className="text-xs font-black text-[#0284C7]">{karboProgress}%</span>
-                    </div>
-                    <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-1.5">
-                      <div className="h-full rounded-full bg-[#102A43] transition-all" style={{ width: `${karboProgress}%` }}></div>
-                    </div>
-                    <p className="text-[11px] text-slate-400 font-medium">Porsi target: {karboPct}% energi harian</p>
-                  </div>
-
-                  <div className="rounded-3xl bg-white border border-slate-200/80 p-5 shadow-2xs">
-                    <div className="flex justify-between items-end mb-2">
-                      <div>
-                        <p className="text-xs font-black text-slate-400 uppercase tracking-wider">Protein Hari Ini</p>
-                        <h4 className="text-2xl font-black text-slate-800">
-                          {actualProtein}g <span className="text-sm font-bold text-slate-400">/ {targetProtein}g</span>
-                        </h4>
+                      <p className="text-lg font-extrabold text-[#102A43]">
+                        {m.val}g <span className="text-xs font-semibold text-slate-400">/ {m.tgt}g</span>
+                      </p>
+                      <div className="h-2 rounded-full bg-slate-200/80 overflow-hidden my-2">
+                        <div className={`h-full rounded-full ${m.bar} transition-all`} style={{ width: `${m.prog}%` }} />
                       </div>
-                      <span className="text-xs font-black text-[#0284C7]">{proteinProgress}%</span>
+                      <p className="text-[11px] text-slate-500">Porsi target {m.share}% energi</p>
                     </div>
-                    <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-1.5">
-                      <div className="h-full rounded-full bg-[#0284C7] transition-all" style={{ width: `${proteinProgress}%` }}></div>
-                    </div>
-                    <p className="text-[11px] text-slate-400 font-medium">Porsi target: {proteinPct}% energi harian</p>
-                  </div>
-
-                  <div className="rounded-3xl bg-white border border-slate-200/80 p-5 shadow-2xs">
-                    <div className="flex justify-between items-end mb-2">
-                      <div>
-                        <p className="text-xs font-black text-slate-400 uppercase tracking-wider">Lemak Sehat Hari Ini</p>
-                        <h4 className="text-2xl font-black text-slate-800">
-                          {actualLemak}g <span className="text-sm font-bold text-slate-400">/ {targetLemak}g</span>
-                        </h4>
-                      </div>
-                      <span className="text-xs font-black text-[#0284C7]">{lemakProgress}%</span>
-                    </div>
-                    <div className="h-2.5 rounded-full bg-slate-200/80 overflow-hidden mb-1.5">
-                      <div className="h-full rounded-full bg-[#102A43] transition-all" style={{ width: `${lemakProgress}%` }}></div>
-                    </div>
-                    <p className="text-[11px] text-slate-400 font-medium">Porsi target: {lemakPct}% energi harian</p>
-                  </div>
+                  ))}
                 </div>
               );
             })()}
+
+            {/* Catatan Adaptasi Klinis */}
+            {analysis.catatan_pola_makan && (
+              <div className="rounded-xl bg-[#F0F4F8] border-l-4 border-[#0284C7] p-4">
+                <div className="flex items-start gap-2.5">
+                  <Lightbulb className="w-4 h-4 text-[#0284C7] shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="text-xs font-extrabold text-[#102A43] uppercase tracking-wider mb-1.5">
+                      Catatan Adaptasi Klinis
+                    </h4>
+                    <ul className="space-y-1">
+                      {analysis.catatan_pola_makan.map((catatan, i) => {
+                        const displayNote =
+                          !analysis.active_diet && typeof catatan === "string" && catatan.startsWith("Diet ")
+                            ? "Pola seimbang 3J standar aktif: Atur jadwal teratur, jumlah kalori terukur, dan pilih jenis makanan rendah indeks glikemik."
+                            : catatan;
+                        return (
+                          <li key={i} className="text-xs text-slate-700 leading-relaxed flex items-start gap-2">
+                            <span className="text-[#0284C7] font-bold">•</span>
+                            <span>{displayNote}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {analysis.active_diet === "rendah_karbo" && (
-              <div className="mt-4 p-3.5 rounded-2xl bg-[#F0F4F8] border border-[#BAE6FD] text-xs text-emerald-900 font-medium">
+              <div className="p-3.5 rounded-xl bg-[#F0F4F8] border border-[#BAE6FD] text-xs text-[#102A43] font-medium">
                 <strong>Info Makro Diet Rendah Karbohidrat:</strong> Karbohidrat dibatasi ≤130g/hari (&lt;26% energi), protein ditingkatkan ke ~30%, dan lemak sehat mengisi sisa target kalori. Komposisi ini <strong>normal secara klinis</strong> agar kebutuhan energi tetap terpenuhi tanpa lonjakan glukosa darah.
               </div>
             )}
           </div>
 
-          {/* Kanan (1 Kolom): ASIDE MASCOT & CHAT (Sesuai aside dashboard.html) */}
-          <aside className="bg-white  border border-[#DCE3EC] rounded-xl p-6 md:p-7 flex flex-col justify-between overflow-hidden relative shadow-xs">
-            
-            
-            <div className="relative flex-1 flex flex-col">
-              <div className="rounded-xl bg-[#102A43] p-6 text-white text-center overflow-hidden relative mb-5 shadow-lg shadow-slate-900/10">
-                <div className="relative">
-                  <img
-                    src="/WajahMaskot2.png"
-                    alt="Sahabat Predi"
-                    className="w-32 h-32 object-contain mx-auto drop-shadow-2xl"
-                  />
-                  <h3 className="text-xl font-black mt-2">Sahabat Predi AI</h3>
-                  <p className="text-xs sm:text-sm text-emerald-50 mt-2 leading-relaxed">
-                    Sebagai pendamping nutrisi pribadimu, aku siap bantu evaluasi menu harian dan menjaga gula darah tetap stabil.
-                  </p>
-                </div>
+          {/* Kanan (4 Kolom): Kartu Terpadu Sahabat Predi AI */}
+          <aside className="lg:col-span-4 rounded-2xl bg-gradient-to-br from-[#0B192C] via-[#102A43] to-[#0369A1] text-white p-6 md:p-7 flex flex-col justify-between shadow-lg relative overflow-hidden">
+            <div className="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-[#38BDF8]/15 blur-2xl pointer-events-none" />
+            <div className="relative z-10 text-center space-y-3">
+              <div className="w-24 h-24 rounded-2xl bg-white/10 border border-white/15 mx-auto flex items-center justify-center p-2">
+                <img
+                  src="/WajahMaskot2.png"
+                  alt="Sahabat Predi"
+                  className="w-full h-full object-contain drop-shadow-lg"
+                />
               </div>
+              <div>
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#7DD3FC] bg-white/10 px-2.5 py-1 rounded-full">
+                  Asisten Klinis 24/7
+                </span>
+                <h3 className="text-xl font-extrabold mt-2">Sahabat Predi AI</h3>
+                <p className="text-xs text-slate-200 mt-1.5 leading-relaxed">
+                  Tanya kalori makanan, cek keamanan alergi &amp; komorbiditas, atau minta rekomendasi menu 3J secara real-time.
+                </p>
+              </div>
+            </div>
 
+            <div className="relative z-10 mt-6 space-y-2.5">
               <Link
                 to="/chatbot"
-                className="w-full inline-flex justify-center items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-black py-3.5 px-5 rounded-2xl shadow-lg transition-all  text-sm"
+                className="w-full inline-flex justify-center items-center gap-2 bg-white hover:bg-[#E0F2FE] text-[#102A43] font-extrabold py-3 px-4 rounded-xl transition-colors text-sm shadow-sm"
               >
                 <span>Mulai Konsultasi Chat</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-
-              <div className="grid grid-cols-2 gap-3 mt-5">
-                <div className="rounded-2xl bg-white border border-slate-200/80 p-4">
-                  <p className="text-[10px] font-black text-slate-400 uppercase">Frekuensi</p>
-                  <p className="font-black text-slate-800 mt-1 text-sm">{analysis.frekuensi_makan || "3x makan"}</p>
-                </div>
-                <div className="rounded-2xl bg-white border border-slate-200/80 p-4">
-                  <p className="text-[10px] font-black text-slate-400 uppercase">Slot Waktu</p>
-                  <p className="font-black text-slate-800 mt-1 text-sm">{mealPlan.length} Waktu Makan</p>
-                </div>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  to="/meal-plan"
+                  className="text-center py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white transition-colors"
+                >
+                  Rencana Makan
+                </Link>
+                <Link
+                  to="/progress"
+                  className="text-center py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-bold text-white transition-colors"
+                >
+                  Jurnal Harian
+                </Link>
               </div>
             </div>
           </aside>
